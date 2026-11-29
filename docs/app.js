@@ -181,7 +181,8 @@
   if (nextSlideBtn) nextSlideBtn.addEventListener('click', nextSlide);
   if (brandHomeBtn) brandHomeBtn.addEventListener('click', () => goToSlide(0));
 
-  const installSlideIndex = totalSlides - 1;
+  const detectedInstallIdx = slides.findIndex((s) => (s.dataset.title || '').includes('Install'));
+  const installSlideIndex = detectedInstallIdx !== -1 ? detectedInstallIdx : Math.max(0, totalSlides - 2);
 
   // Opening the step-by-step install guide pauses auto-slide so readers can follow along.
   function openInstallGuide() {
