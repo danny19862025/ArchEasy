@@ -99,7 +99,10 @@ pub fn splash(app: &gtk::Application, title: &gtk::Label, done: impl FnOnce() + 
         .title("ArchEasy")
         .build();
     window.add_css_class("archeasy-splash");
-    let canvas = gtk::DrawingArea::builder().hexpand(true).vexpand(true).build();
+    let canvas = gtk::DrawingArea::builder()
+        .hexpand(true)
+        .vexpand(true)
+        .build();
     let elapsed = Rc::new(Cell::new(0.0_f64));
     let progress = elapsed.clone();
     canvas.set_draw_func(move |_, cr, width, height| {
@@ -227,9 +230,27 @@ fn draw_starfield(
     cr.set_source_rgb(0.024, 0.039, 0.078); // #060A14
     let _ = cr.paint();
     for (cx, cy, radius, (r, g, b), alpha) in [
-        (width * 0.82, height * 0.18, width.max(height) * 0.55, (0.62, 0.84, 1.0), 0.09),
-        (width * 0.12, height * 0.95, width.max(height) * 0.5, (1.0, 0.48, 0.40), 0.07),
-        (width * 0.55, height * 0.6, width.max(height) * 0.35, (0.45, 0.35, 0.85), 0.05),
+        (
+            width * 0.82,
+            height * 0.18,
+            width.max(height) * 0.55,
+            (0.62, 0.84, 1.0),
+            0.09,
+        ),
+        (
+            width * 0.12,
+            height * 0.95,
+            width.max(height) * 0.5,
+            (1.0, 0.48, 0.40),
+            0.07,
+        ),
+        (
+            width * 0.55,
+            height * 0.6,
+            width.max(height) * 0.35,
+            (0.45, 0.35, 0.85),
+            0.05,
+        ),
     ] {
         let wash = gtk::cairo::RadialGradient::new(cx, cy, 0.0, cx, cy, radius);
         wash.add_color_stop_rgba(0.0, r, g, b, alpha);
@@ -300,7 +321,11 @@ struct LiveOrbits {
 
 impl LiveOrbits {
     // (radius, flatten, tilt) per orbit: CPU, memory, network.
-    const ORBITS: [(f64, f64, f64); 3] = [(150.0, 0.34, -0.35), (195.0, 0.28, 0.40), (240.0, 0.22, -0.10)];
+    const ORBITS: [(f64, f64, f64); 3] = [
+        (150.0, 0.34, -0.35),
+        (195.0, 0.28, 0.40),
+        (240.0, 0.22, -0.10),
+    ];
     const COLOURS: [(f64, f64, f64); 3] = [(1.0, 0.478, 0.4), (0.62, 0.84, 1.0), (0.5, 0.88, 0.71)];
 
     fn new() -> Self {
@@ -329,7 +354,10 @@ impl LiveOrbits {
                 r.mem_used_kib as f64 / 1_048_576.0,
                 r.mem_total_kib as f64 / 1_048_576.0
             ),
-            format!("NET {}", crate::live_stats::format_rate(r.net_bytes_per_sec)),
+            format!(
+                "NET {}",
+                crate::live_stats::format_rate(r.net_bytes_per_sec)
+            ),
         ];
     }
 
@@ -408,7 +436,11 @@ impl LiveOrbits {
         }
         if front {
             // Fixed legend under the logo: one row per moon, never colliding.
-            cr.select_font_face("Sans", gtk::cairo::FontSlant::Normal, gtk::cairo::FontWeight::Bold);
+            cr.select_font_face(
+                "Sans",
+                gtk::cairo::FontSlant::Normal,
+                gtk::cairo::FontWeight::Bold,
+            );
             cr.set_font_size(11.5);
             for (i, label) in self.labels.iter().enumerate() {
                 let (r, g, b) = Self::COLOURS[i];
@@ -434,14 +466,18 @@ pub fn background(content: &gtk::Box) -> gtk::Overlay {
     overlay.set_child(Some(&glow));
     let live = Rc::new(std::cell::RefCell::new(LiveOrbits::new()));
     let behind = live.clone();
-    let sky: Rc<std::cell::RefCell<Option<((i32, i32), gtk::cairo::ImageSurface)>>> =
-        Rc::default();
+    let sky: Rc<std::cell::RefCell<Option<((i32, i32), gtk::cairo::ImageSurface)>>> = Rc::default();
     glow.set_draw_func(move |area, cr, width, height| {
         let (w, h) = (f64::from(width), f64::from(height));
-        if area.root().is_some_and(|root| root.has_css_class("stellar")) {
+        if area
+            .root()
+            .is_some_and(|root| root.has_css_class("stellar"))
+        {
             // Rendered once per window size, then just blitted.
             let mut cache = sky.borrow_mut();
-            if cache.as_ref().is_none_or(|(size, _)| *size != (width, height))
+            if cache
+                .as_ref()
+                .is_none_or(|(size, _)| *size != (width, height))
                 && let Ok(surface) =
                     gtk::cairo::ImageSurface::create(gtk::cairo::Format::Rgb24, width, height)
                 && let Ok(sky_cr) = gtk::cairo::Context::new(&surface)
@@ -470,7 +506,8 @@ pub fn background(content: &gtk::Box) -> gtk::Overlay {
             .can_target(false)
             .build();
         area.set_draw_func(move |_, cr, width, height| {
-            live.borrow().draw(cr, f64::from(width), f64::from(height), front);
+            live.borrow()
+                .draw(cr, f64::from(width), f64::from(height), front);
         });
         area
     };
@@ -506,9 +543,11 @@ pub fn background(content: &gtk::Box) -> gtk::Overlay {
     let mut idle_ticks = 0_u32;
     let weak_logo = logo_picture.map(|logo| logo.downgrade());
     glib::timeout_add_local(Duration::from_millis(50), move || {
-        let (Some(glow), Some(behind), Some(front)) =
-            (weak_glow.upgrade(), weak_behind.upgrade(), weak_front.upgrade())
-        else {
+        let (Some(glow), Some(behind), Some(front)) = (
+            weak_glow.upgrade(),
+            weak_behind.upgrade(),
+            weak_front.upgrade(),
+        ) else {
             return glib::ControlFlow::Break;
         };
         if !glow.is_mapped() {
@@ -524,8 +563,8 @@ pub fn background(content: &gtk::Box) -> gtk::Overlay {
         if !active && idle_ticks % 20 != 1 {
             return glib::ControlFlow::Continue;
         }
-        let animate = active
-            && gtk::Settings::default().is_none_or(|s| s.is_gtk_enable_animations());
+        let animate =
+            active && gtk::Settings::default().is_none_or(|s| s.is_gtk_enable_animations());
         let pulse = live.borrow_mut().advance(animate);
         if let Some(logo) = weak_logo.as_ref().and_then(|logo| logo.upgrade()) {
             logo.set_opacity(pulse);

@@ -32,7 +32,11 @@ pub struct Sampler {
 
 impl Sampler {
     pub fn new() -> Self {
-        let mut sampler = Self { cpu: None, net: None, latest: Reading::default() };
+        let mut sampler = Self {
+            cpu: None,
+            net: None,
+            latest: Reading::default(),
+        };
         sampler.sample();
         sampler
     }
@@ -45,8 +49,9 @@ impl Sampler {
             if let Some((last_busy, last_total)) = self.cpu
                 && total > last_total
             {
-                self.latest.cpu =
-                    (busy.saturating_sub(last_busy) as f64 / (total - last_total) as f64).clamp(0.0, 1.0);
+                self.latest.cpu = (busy.saturating_sub(last_busy) as f64
+                    / (total - last_total) as f64)
+                    .clamp(0.0, 1.0);
             }
             self.cpu = Some((busy, total));
         }
@@ -77,7 +82,11 @@ impl Sampler {
 /// (busy, total) jiffies from the aggregate `cpu` line.
 pub fn parse_cpu(text: &str) -> Option<(u64, u64)> {
     let line = text.lines().find(|line| line.starts_with("cpu "))?;
-    let values: Vec<u64> = line.split_whitespace().skip(1).filter_map(|v| v.parse().ok()).collect();
+    let values: Vec<u64> = line
+        .split_whitespace()
+        .skip(1)
+        .filter_map(|v| v.parse().ok())
+        .collect();
     if values.len() < 4 {
         return None;
     }
@@ -107,7 +116,10 @@ pub fn parse_net_bytes(text: &str) -> u64 {
         .filter_map(|line| line.split_once(':'))
         .filter(|(name, _)| name.trim() != "lo")
         .map(|(_, data)| {
-            let fields: Vec<u64> = data.split_whitespace().filter_map(|v| v.parse().ok()).collect();
+            let fields: Vec<u64> = data
+                .split_whitespace()
+                .filter_map(|v| v.parse().ok())
+                .collect();
             fields.first().copied().unwrap_or(0) + fields.get(8).copied().unwrap_or(0)
         })
         .sum()
@@ -137,7 +149,11 @@ mod tests {
         assert_eq!(format_rate(2_097_152.0), "2.0 MB/s");
         assert_eq!(format_rate(2048.0), "2 KB/s");
         assert_eq!(format_rate(12.0), "12 B/s");
-        let reading = Reading { mem_used_kib: 4, mem_total_kib: 16, ..Default::default() };
+        let reading = Reading {
+            mem_used_kib: 4,
+            mem_total_kib: 16,
+            ..Default::default()
+        };
         assert_eq!(reading.mem_fraction(), 0.25);
         assert_eq!(Reading::default().mem_fraction(), 0.0);
     }
