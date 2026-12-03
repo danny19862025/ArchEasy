@@ -42,6 +42,8 @@ For linked parent directories, the conflict resolver offers **Overwrite**, **Mer
 
 ## Community preset store
 
+**Fastfetch configs** is the first section on the Configs page. It lists curated layouts from [LierB/fastfetch](https://github.com/LierB/fastfetch), [Maheswara660/fastfetch](https://github.com/Maheswara660/fastfetch), [iamanuclearwarhead/fastfetch-configs](https://github.com/iamanuclearwarhead/fastfetch-configs) and the [official fastfetch examples](https://github.com/fastfetch-cli/fastfetch/tree/dev/presets/examples), grouped by source. The catalog is `presets/fastfetch-gallery.json`. Each entry is pinned to a commit and downloaded only when you click **Download & review**, so third-party files are not bundled. Only configs that need no extra image or ASCII files are listed. Applying one replaces `~/.config/fastfetch/config.jsonc` through the usual diff and backup flow.
+
 **Community presets…** reads `presets/community.json`, or your override at `~/.config/archeasy/community.json`. The starter catalog includes official Catppuccin Mocha/Latte Kitty themes and the bundled Danny Hyprland preset. Entries can be ArchEasy Gist URLs or objects with `name`, `description`, `url`, and optional GitHub file `target` and `dependencies`. Downloaded files are saved as local presets and reviewed through the same diff, dependency, backup and conflict flows. Kitty themes add an include to the existing Kitty config. Downloads do not execute remote scripts. GitHub file entries require a full commit SHA, and downloads use that exact revision. The bundled Catppuccin entries are pinned. Community Gist/JSON entries require a `sha256` of the canonical imported plan JSON; a mismatch stops the download before saving or applying.
 
 

@@ -1,0 +1,116 @@
+[
+  {
+    "group": "LierB/fastfetch",
+    "repo": "https://github.com/LierB/fastfetch",
+    "entries": [
+      {
+        "id": "fastfetch-lierb-minimal",
+        "name": "LierB · Minimal",
+        "description": "Six essentials (OS, kernel, WM, shell, terminal, packages) with › separators.",
+        "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/presets/minimal.jsonc"
+      },
+      {
+        "id": "fastfetch-lierb-os",
+        "name": "LierB · OS (small Arch logo)",
+        "description": "Compact host, kernel, uptime, packages and memory next to the small Arch logo.",
+        "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/presets/os.jsonc"
+      },
+      {
+        "id": "fastfetch-lierb-full-info",
+        "name": "LierB · Full info",
+        "description": "Long hardware and software listing using fastfetch's built-in module names.",
+        "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/presets/full-info.jsonc"
+      }
+    ]
+  },
+  {
+    "group": "Maheswara660/fastfetch",
+    "repo": "https://github.com/Maheswara660/fastfetch",
+    "entries": [
+      {
+        "id": "fastfetch-maheswara-09",
+        "name": "Maheswara660 · Preset 09",
+        "description": "Text-only preset from the collection with a full system module list; no image files needed.",
+        "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/presets/09.jsonc"
+      }
+    ]
+  },
+  {
+    "group": "iamanuclearwarhead/fastfetch-configs",
+    "repo": "https://github.com/iamanuclearwarhead/fastfetch-configs",
+    "entries": [
+      {
+        "id": "fastfetch-nuke-catppuccin",
+        "name": "Catppuccin",
+        "description": "Catppuccin Mocha colors with Nerd Font icons, hardware block and color strip.",
+        "url": "https://github.com/iamanuclearwarhead/fastfetch-configs/blob/83eb287ef20d3b015f2f89e006f6b79338c2f1c1/catppuccin/config.jsonc"
+      },
+      {
+        "id": "fastfetch-nuke-tokyo-night",
+        "name": "Tokyo Night",
+        "description": "Tokyo Night purple/blue palette with icon separators.",
+        "url": "https://github.com/iamanuclearwarhead/fastfetch-configs/blob/83eb287ef20d3b015f2f89e006f6b79338c2f1c1/tokyo-night/config.jsonc"
+      },
+      {
+        "id": "fastfetch-nuke-gruvbox",
+        "name": "Gruvbox",
+        "description": "Warm Gruvbox colors with :: separators and disk usage.",
+        "url": "https://github.com/iamanuclearwarhead/fastfetch-configs/blob/83eb287ef20d3b015f2f89e006f6b79338c2f1c1/gruvbox/config.jsonc"
+      },
+      {
+        "id": "fastfetch-nuke-nordic",
+        "name": "Nordic",
+        "description": "Cool Nord cyan accents and a clean, compact layout.",
+        "url": "https://github.com/iamanuclearwarhead/fastfetch-configs/blob/83eb287ef20d3b015f2f89e006f6b79338c2f1c1/nordic/config.jsonc"
+      },
+      {
+        "id": "fastfetch-nuke-matrix",
+        "name": "Matrix",
+        "description": "Green-on-black hacker style with >> separators and local IP.",
+        "url": "https://github.com/iamanuclearwarhead/fastfetch-configs/blob/83eb287ef20d3b015f2f89e006f6b79338c2f1c1/matrix/config.jsonc"
+      }
+    ]
+  },
+  {
+    "group": "Official fastfetch examples",
+    "repo": "https://github.com/fastfetch-cli/fastfetch/tree/dev/presets/examples",
+    "entries": [
+      {
+        "id": "fastfetch-example-8",
+        "name": "Example 8 · Tiny",
+        "description": "Small logo, title and color blocks only.",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/8.jsonc"
+      },
+      {
+        "id": "fastfetch-example-10",
+        "name": "Example 10 · Arrows",
+        "description": "Detailed hardware and software sections with -> separators.",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/10.jsonc"
+      },
+      {
+        "id": "fastfetch-example-13",
+        "name": "Example 13 · Boxed",
+        "description": "Every row framed in a box-drawing table with colored keys.",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/13.jsonc"
+      },
+      {
+        "id": "fastfetch-example-20",
+        "name": "Example 20 · Sysadmin",
+        "description": "Network, DNS, load average and disk details in a bordered layout.",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/20.jsonc"
+      },
+      {
+        "id": "fastfetch-example-22",
+        "name": "Example 22 · Arch3",
+        "description": "Alternative Arch logo with battery, disk and colors.",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/22.jsonc"
+      },
+      {
+        "id": "fastfetch-example-27",
+        "name": "Example 27 · Compact",
+        "description": "Small logo with OS, host, kernel, uptime, packages and memory.",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/27.jsonc"
+      }
+    ]
+  }
+]

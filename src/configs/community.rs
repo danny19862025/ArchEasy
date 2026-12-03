@@ -1,6 +1,6 @@
 use super::*;
 use serde_json::{Value, json};
-fn pinned_raw_url(entry: &Value) -> Result<String, String> {
+pub(super) fn pinned_raw_url(entry: &Value) -> Result<String, String> {
     let url = entry["url"].as_str().ok_or("Missing community URL")?;
     let path = url
         .strip_prefix("https://github.com/")
@@ -145,10 +145,68 @@ pub(super) fn button(
         for entry in catalog() {
             let card=gtk::Box::new(gtk::Orientation::Vertical,8);card.add_css_class("card");card.append(&super::super::label(entry["name"].as_str().unwrap_or("Community preset"),"name"));let desc=super::super::label(entry["description"].as_str().unwrap_or_default(),"subtitle");desc.set_wrap(true);card.append(&desc);
             if let Some(url)=entry["url"].as_str() && (url.starts_with("https://github.com/") || url.starts_with("https://gist.github.com/")) { card.append(&gtk::LinkButton::with_label(url,"View source ↗")); }
-            let download=gtk::Button::with_label("Download & review");download.set_halign(gtk::Align::Start);let weak=parent.downgrade();let status=status.clone();let refresh=refresh.clone();let message=message.clone();download.connect_clicked(move |_| { let entry=entry.clone(); let weak=weak.clone();let status=status.clone();let refresh=refresh.clone();message.set_text("Downloading community preset…"); crate::system_tools::task(&message,move||{ let plan=self::download(&entry)?; let dir=glib::user_data_dir().join("archeasy/presets").join(&plan.id); fs::create_dir_all(&dir).map_err(|e|e.to_string())?; fs::set_permissions(&dir,fs::Permissions::from_mode(0o700)).map_err(|e|e.to_string())?; write_atomic(&dir.join("preset.json"),plan.json().to_string().as_bytes(),0o600)?; Ok(plan) },move|plan|{if let Some(parent)=weak.upgrade(){workflow::review_dialog(&parent,plan,workflow::Mode::Setup,&status,&refresh,None);}}); });card.append(&download);list.append(&card);
+            let download=download_button(&parent,entry,&message,&status,&refresh);download.set_halign(gtk::Align::Start);card.append(&download);list.append(&card);
         }
         window.set_child(Some(&gtk::ScrolledWindow::builder().child(&list).build()));window.present();
     });
+}
+
+/// "Download & review" button: fetches the pinned entry, saves it as a local
+/// preset, then opens the usual diff/backup review dialog. Nothing applies
+/// without confirmation.
+pub(super) fn download_button(
+    parent: &gtk::ApplicationWindow,
+    entry: Value,
+    message: &gtk::Label,
+    status: &gtk::Label,
+    refresh: &gtk::Button,
+) -> gtk::Button {
+    let download = gtk::Button::with_label("Download & review");
+    let weak = parent.downgrade();
+    let status = status.clone();
+    let refresh = refresh.clone();
+    let message = message.clone();
+    download.connect_clicked(move |_| {
+        let entry = entry.clone();
+        let weak = weak.clone();
+        let status = status.clone();
+        let refresh = refresh.clone();
+        message.set_text(&format!(
+            "Downloading {}…",
+            entry["name"].as_str().unwrap_or("community preset")
+        ));
+        crate::system_tools::task(
+            &message,
+            move || {
+                let plan = self::download(&entry)?;
+                let dir = glib::user_data_dir()
+                    .join("archeasy/presets")
+                    .join(&plan.id);
+                fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+                fs::set_permissions(&dir, fs::Permissions::from_mode(0o700))
+                    .map_err(|e| e.to_string())?;
+                write_atomic(
+                    &dir.join("preset.json"),
+                    plan.json().to_string().as_bytes(),
+                    0o600,
+                )?;
+                Ok(plan)
+            },
+            move |plan| {
+                if let Some(parent) = weak.upgrade() {
+                    workflow::review_dialog(
+                        &parent,
+                        plan,
+                        workflow::Mode::Setup,
+                        &status,
+                        &refresh,
+                        None,
+                    );
+                }
+            },
+        );
+    });
+    download
 }
 
 #[cfg(test)]
