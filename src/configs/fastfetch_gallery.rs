@@ -18,6 +18,10 @@ struct Item {
     group: String,
     description: String,
     url: Option<String>,
+    /// Extra files (logo images, ASCII art): (pinned GitHub URL, target).
+    extras: Vec<(String, String)>,
+    /// Path rewrites so the config finds its extras under ~/.config/fastfetch.
+    replace: Vec<(String, String)>,
     builtin: Option<&'static Preset>,
 }
 
@@ -36,18 +40,33 @@ fn items() -> Vec<Item> {
             group: "Danny’s presets".into(),
             description: p.description.into(),
             url: None,
+            extras: vec![],
+            replace: vec![],
             builtin: Some(p),
         })
         .collect();
+    let text = |v: &Value| v.as_str().unwrap_or_default().to_owned();
     for source in catalog() {
         let group = source["group"].as_str().unwrap_or("Community").to_owned();
         for entry in source["entries"].as_array().cloned().unwrap_or_default() {
             items.push(Item {
-                id: entry["id"].as_str().unwrap_or_default().into(),
+                id: text(&entry["id"]),
                 name: entry["name"].as_str().unwrap_or("Fastfetch config").into(),
                 group: group.clone(),
-                description: entry["description"].as_str().unwrap_or_default().into(),
+                description: text(&entry["description"]),
                 url: entry["url"].as_str().map(str::to_owned),
+                extras: entry["files"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .map(|f| (text(&f["url"]), text(&f["target"])))
+                    .collect(),
+                replace: entry["replace"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .map(|r| (text(&r[0]), text(&r[1])))
+                    .collect(),
                 builtin: None,
             });
         }
@@ -55,11 +74,73 @@ fn items() -> Vec<Item> {
     items
 }
 
-/// Turn a gallery entry into a community-style pinned GitHub file entry.
-fn community_entry(item: &Item) -> Value {
-    let url = item.url.as_deref().unwrap_or_default();
-    let commit = url.split('/').nth(6).unwrap_or_default();
-    json!({"id":item.id,"name":item.name,"url":url,"commit":commit,"target":TARGET,"dependencies":["fastfetch"]})
+/// Download a pinned GitHub file as raw bytes, caching it by URL.
+fn fetch(url: &str) -> Result<Vec<u8>, String> {
+    let raw = community::pinned_raw_url(&json!({ "url": url }))?;
+    let key = glib::compute_checksum_for_string(glib::ChecksumType::Sha256, &raw)
+        .ok_or("Checksum unavailable")?;
+    let cache = glib::user_cache_dir().join("archeasy/fastfetch-gallery/files");
+    let path = cache.join(format!("v2-{key}"));
+    if let Ok(bytes) = fs::read(&path) {
+        return Ok(bytes);
+    }
+    let mut bytes = curl(&raw)?;
+    // Git LFS files come back as a pointer; fetch the real file from GitHub's
+    // LFS media host at the same commit and check it against the pointer.
+    if let Some(oid) = lfs_oid(&bytes) {
+        let media = raw.replacen(
+            "https://raw.githubusercontent.com/",
+            "https://media.githubusercontent.com/media/",
+            1,
+        );
+        bytes = curl(&media)?;
+        let actual = glib::compute_checksum_for_data(glib::ChecksumType::Sha256, &bytes)
+            .ok_or("Checksum unavailable")?;
+        if !actual.as_str().eq_ignore_ascii_case(&oid) {
+            return Err("Downloaded image does not match its Git LFS checksum.".into());
+        }
+    }
+    fs::create_dir_all(&cache).map_err(|e| e.to_string())?;
+    write_atomic(&path, &bytes, 0o600)?;
+    Ok(bytes)
+}
+
+/// The sha256 from a Git LFS pointer file, if `bytes` is one.
+fn lfs_oid(bytes: &[u8]) -> Option<String> {
+    let text = std::str::from_utf8(bytes.get(..bytes.len().min(512))?).ok()?;
+    if !text.starts_with("version https://git-lfs.github.com/spec/v1") {
+        return None;
+    }
+    text.lines()
+        .find_map(|l| l.strip_prefix("oid sha256:"))
+        .map(|oid| oid.trim().to_owned())
+        .filter(|oid| oid.len() == 64 && oid.bytes().all(|c| c.is_ascii_hexdigit()))
+}
+
+fn curl(url: &str) -> Result<Vec<u8>, String> {
+    let output = std::process::Command::new("curl")
+        .args([
+            "--fail",
+            "--silent",
+            "--show-error",
+            "--location",
+            "--proto",
+            "=https",
+            "--max-time",
+            "60",
+            "--max-filesize",
+            "16777216",
+        ])
+        .arg(url)
+        .output()
+        .map_err(|e| e.to_string())?;
+    if !output.status.success() {
+        return Err(format!(
+            "Download failed: {}",
+            String::from_utf8_lossy(&output.stderr).trim()
+        ));
+    }
+    Ok(output.stdout)
 }
 
 /// The files this item writes, downloading (and caching) community configs.
@@ -67,27 +148,16 @@ fn files(item: &Item) -> Result<Vec<(String, Vec<u8>)>, String> {
     if let Some(preset) = item.builtin {
         return Ok(workflow::Plan::builtin(preset).files);
     }
-    let entry = community_entry(item);
-    let commit = entry["commit"].as_str().unwrap_or_default();
-    let cache = glib::user_cache_dir().join("archeasy/fastfetch-gallery");
-    let path = cache.join(format!(
-        "{}-{}.jsonc",
-        item.id,
-        &commit[..commit.len().min(12)]
-    ));
-    if let Ok(bytes) = fs::read(&path) {
-        return Ok(vec![(TARGET.into(), bytes)]);
+    let url = item.url.as_deref().ok_or("Missing config URL")?;
+    let mut config = fetch(url)?;
+    for (from, to) in &item.replace {
+        config = substitute_text(&config, from, to);
     }
-    let plan = community::download(&entry)?;
-    let bytes = plan
-        .files
-        .into_iter()
-        .find(|(p, _)| p == TARGET)
-        .ok_or("Download contained no fastfetch config")?
-        .1;
-    fs::create_dir_all(&cache).map_err(|e| e.to_string())?;
-    write_atomic(&path, &bytes, 0o600)?;
-    Ok(vec![(TARGET.into(), bytes)])
+    let mut files = vec![(TARGET.to_owned(), config)];
+    for (url, target) in &item.extras {
+        files.push((target.clone(), fetch(url)?));
+    }
+    Ok(files)
 }
 
 fn plan(item: &Item, files: Vec<(String, Vec<u8>)>) -> Result<workflow::Plan, String> {
@@ -109,21 +179,35 @@ fn fastfetch_installed() -> bool {
 }
 
 /// Run fastfetch with this config and return its colored text output.
-fn render(item: &Item) -> Result<String, String> {
+fn render(item: &Item) -> Result<(String, Option<PathBuf>), String> {
     let files = files(item)?;
     let dir = glib::user_cache_dir()
         .join("archeasy/fastfetch-gallery/preview")
         .join(&item.id);
     fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    let mut image = None;
     for (name, bytes) in &files {
         let rel = name.trim_start_matches("fastfetch/");
-        // The bundled image preset points at __CONFIG_DIR__/fastfetch/arch.png.
+        // Configs point at __CONFIG_DIR__/fastfetch/...; use the preview copy.
         let bytes = substitute_text(bytes, "__CONFIG_DIR__/fastfetch", &dir.to_string_lossy());
-        write_atomic(&dir.join(rel), &bytes, 0o600)?;
+        let path = dir.join(rel);
+        if let Some(parent) = path.parent() {
+            fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+        }
+        write_atomic(&path, &bytes, 0o600)?;
+        if rel.ends_with(".png") {
+            image = Some(path);
+        }
     }
-    let mut child = std::process::Command::new("fastfetch")
+    let mut command = std::process::Command::new("fastfetch");
+    command
         .args(["--pipe", "false", "-c"])
-        .arg(dir.join("config.jsonc"))
+        .arg(dir.join("config.jsonc"));
+    if image.is_some() {
+        // Image logos can't print as text; the card shows the image beside it.
+        command.args(["--logo", "none"]);
+    }
+    let mut child = command
         .stdin(std::process::Stdio::null())
         .stdout(std::process::Stdio::piped())
         .stderr(std::process::Stdio::piped())
@@ -139,10 +223,10 @@ fn render(item: &Item) -> Result<String, String> {
     }
     let output = child.wait_with_output().map_err(|e| e.to_string())?;
     let text = String::from_utf8_lossy(&output.stdout).into_owned();
-    if text.trim().is_empty() {
+    if text.trim().is_empty() && image.is_none() {
         return Err(String::from_utf8_lossy(&output.stderr).trim().to_owned());
     }
-    Ok(text)
+    Ok((text, image))
 }
 
 const PALETTE: [&str; 16] = [
@@ -449,15 +533,17 @@ pub fn page(parent: &gtk::ApplicationWindow) -> gtk::Box {
     page.append(&message);
 
     let list = gtk::Box::new(gtk::Orientation::Vertical, 14);
-    let mut pending: Vec<(Item, gtk::TextView)> = vec![];
-    let mut last_group = String::new();
+    let mut pending: Vec<(Item, gtk::TextView, gtk::Picture)> = vec![];
+    let mut sections: Vec<(String, gtk::Widget)> = vec![];
+    let mut groups: Vec<String> = vec![];
     for item in items() {
-        if item.group != last_group {
-            last_group = item.group.clone();
+        if groups.last() != Some(&item.group) {
+            groups.push(item.group.clone());
             let heading = crate::label(&item.group, "name");
             heading.set_margin_top(8);
             heading.set_halign(gtk::Align::Start);
             list.append(&heading);
+            sections.push((item.group.clone(), heading.upcast()));
         }
         let card = gtk::Box::new(gtk::Orientation::Vertical, 8);
         card.add_css_class("card");
@@ -465,17 +551,28 @@ pub fn page(parent: &gtk::ApplicationWindow) -> gtk::Box {
         let desc = crate::label(&item.description, "subtitle");
         desc.set_wrap(true);
         card.append(&desc);
+        let preview = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+        let picture = gtk::Picture::new();
+        picture.set_can_shrink(true);
+        picture.set_size_request(220, 220);
+        picture.set_valign(gtk::Align::Center);
+        picture.set_tooltip_text(Some(
+            "Image logo · shown in Kitty-compatible terminals (Kitty, Ghostty, WezTerm, Konsole)",
+        ));
+        picture.set_visible(false);
+        preview.append(&picture);
         let view = preview_view();
-        card.append(
+        preview.append(
             &gtk::ScrolledWindow::builder()
                 .child(&view)
+                .hexpand(true)
                 .hscrollbar_policy(gtk::PolicyType::Automatic)
                 .vscrollbar_policy(gtk::PolicyType::Automatic)
                 .min_content_height(340)
                 .max_content_height(340)
-                .propagate_natural_height(true)
                 .build(),
         );
+        card.append(&preview);
         let actions = gtk::Box::new(gtk::Orientation::Horizontal, 8);
         let apply = gtk::Button::with_label("Apply");
         apply.add_css_class("suggested-action");
@@ -497,8 +594,30 @@ pub fn page(parent: &gtk::ApplicationWindow) -> gtk::Box {
         }
         card.append(&actions);
         list.append(&card);
-        pending.push((item, view));
+        sections.push((item.group.clone(), card.upcast()));
+        pending.push((item, view, picture));
     }
+
+    // Source filter, shown in the top bar.
+    let mut choices = vec!["All sources".to_owned()];
+    choices.extend(groups.iter().map(|g| {
+        let count = sections
+            .iter()
+            .filter(|(group, w)| group == g && w.has_css_class("card"))
+            .count();
+        format!("{g} ({count})")
+    }));
+    let filter =
+        gtk::DropDown::from_strings(&choices.iter().map(String::as_str).collect::<Vec<_>>());
+    filter.set_widget_name("fastfetch-source-filter");
+    filter.connect_selected_notify(move |filter| {
+        let selected = filter.selected() as usize;
+        for (group, widget) in &sections {
+            widget.set_visible(selected == 0 || groups.get(selected - 1) == Some(group));
+        }
+    });
+    bar.prepend(&filter);
+
     page.append(
         &gtk::ScrolledWindow::builder()
             .vexpand(true)
@@ -507,39 +626,64 @@ pub fn page(parent: &gtk::ApplicationWindow) -> gtk::Box {
             .build(),
     );
 
-    // Render previews the first time the page is shown, not at startup.
+    // Render previews the first time the page is shown, a few at a time.
     let pending = Rc::new(RefCell::new(Some(pending)));
     page.connect_map(move |_| {
         let Some(pending) = pending.borrow_mut().take() else {
             return;
         };
         if !fastfetch_installed() {
-            for (_, view) in pending {
+            for (_, view, _) in pending {
                 view.buffer().set_text(
                     "Install fastfetch to see a live preview. Apply will offer to install it.",
                 );
             }
             return;
         }
-        for (item, view) in pending {
-            let errors = gtk::Label::new(None);
-            let shown = view.clone();
-            let failed = view.clone();
-            let errors_done = errors.clone();
-            crate::system_tools::task_with_finish(
-                &errors,
-                move || render(&item),
-                move |text: String| show_ansi(&shown, &text),
-                move || {
-                    let buffer = failed.buffer();
-                    if buffer.text(&buffer.start_iter(), &buffer.end_iter(), false) == LOADING {
-                        buffer.set_text(&format!("Preview unavailable. {}", errors_done.text()));
-                    }
-                },
-            );
+        let queue = Rc::new(RefCell::new(std::collections::VecDeque::from(pending)));
+        for _ in 0..4 {
+            next_preview(queue.clone());
         }
     });
     page
+}
+
+type Queue = Rc<RefCell<std::collections::VecDeque<(Item, gtk::TextView, gtk::Picture)>>>;
+
+fn next_preview(queue: Queue) {
+    let Some((item, view, picture)) = queue.borrow_mut().pop_front() else {
+        return;
+    };
+    let errors = gtk::Label::new(None);
+    let shown = view.clone();
+    let errors_done = errors.clone();
+    crate::system_tools::task_with_finish(
+        &errors,
+        move || render(&item),
+        move |(text, image): (String, Option<PathBuf>)| {
+            if text.trim().is_empty() {
+                shown
+                    .buffer()
+                    .set_text("(This config shows only its image logo.)");
+            } else {
+                show_ansi(&shown, &text);
+            }
+            if let Some(image) = image
+                && let Ok(pixbuf) =
+                    gtk::gdk_pixbuf::Pixbuf::from_file_at_scale(&image, 440, 440, true)
+            {
+                picture.set_paintable(Some(&gtk::gdk::Texture::for_pixbuf(&pixbuf)));
+                picture.set_visible(true);
+            }
+        },
+        move || {
+            let buffer = view.buffer();
+            if buffer.text(&buffer.start_iter(), &buffer.end_iter(), false) == LOADING {
+                buffer.set_text(&format!("Preview unavailable. {}", errors_done.text()));
+            }
+            next_preview(queue.clone());
+        },
+    );
 }
 
 #[cfg(test)]
@@ -551,12 +695,67 @@ mod tests {
         let mut ids = std::collections::HashSet::new();
         for item in items() {
             assert!(ids.insert(item.id.clone()), "duplicate {}", item.id);
-            if item.builtin.is_none() {
-                let entry = community_entry(&item);
-                assert!(community::pinned_raw_url(&entry).is_ok(), "{entry}");
+            for url in item.url.iter().chain(item.extras.iter().map(|(u, _)| u)) {
+                assert!(
+                    community::pinned_raw_url(&json!({ "url": url })).is_ok(),
+                    "{url}"
+                );
+            }
+            for (_, target) in &item.extras {
+                assert!(target.starts_with("fastfetch/") && !target.contains(".."));
+                assert!(
+                    item.replace
+                        .iter()
+                        .any(|(_, to)| to.ends_with(target.as_str()))
+                );
             }
         }
-        assert!(ids.len() >= 17);
+        assert!(ids.len() >= 60);
+    }
+    #[test]
+    fn apply_writes_config_and_logo_with_backup() {
+        let base = std::env::temp_dir().join(format!("archeasy-ff-{}", std::process::id()));
+        let (root, backups) = (base.join("config"), base.join("backups"));
+        fs::create_dir_all(root.join("fastfetch")).unwrap();
+        fs::write(root.join("fastfetch/config.jsonc"), "old").unwrap();
+        let item = items()
+            .into_iter()
+            .find(|i| i.id == "fastfetch-maheswara-01")
+            .unwrap();
+        let mut config = br#"{"logo":{"source":"~/.config/fastfetch/image/image.png"}}"#.to_vec();
+        for (from, to) in &item.replace {
+            config = substitute_text(&config, from, to);
+        }
+        let files = vec![
+            (TARGET.to_owned(), config),
+            (item.extras[0].1.clone(), b"\x89PNG fake".to_vec()),
+        ];
+        let backup = apply_plan(&plan(&item, files).unwrap(), &root, &backups).unwrap();
+        let written = fs::read_to_string(root.join("fastfetch/config.jsonc")).unwrap();
+        assert!(written.contains(&format!("{}/fastfetch/image/image.png", root.display())));
+        assert_eq!(
+            fs::read(root.join("fastfetch/image/image.png")).unwrap(),
+            b"\x89PNG fake"
+        );
+        assert_eq!(latest_backup(BACKUP_ID, &backups), Some(backup.clone()));
+        restore_snapshot(&backup, &root).unwrap();
+        assert_eq!(
+            fs::read_to_string(root.join("fastfetch/config.jsonc")).unwrap(),
+            "old"
+        );
+        let _ = fs::remove_dir_all(&base);
+    }
+    #[test]
+    fn lfs_pointers_are_detected() {
+        let oid = "c96db050ea14f643097983ef88a64d40f0e2ad2b4d4a77f3545802a052d1a329";
+        let pointer =
+            format!("version https://git-lfs.github.com/spec/v1\noid sha256:{oid}\nsize 1316077\n");
+        assert_eq!(lfs_oid(pointer.as_bytes()).as_deref(), Some(oid));
+        assert_eq!(lfs_oid(b"\x89PNG\r\n"), None);
+        assert_eq!(
+            lfs_oid(b"version https://git-lfs.github.com/spec/v1\noid sha256:xyz\n"),
+            None
+        );
     }
     #[test]
     fn ansi_colors_become_runs() {
@@ -588,18 +787,70 @@ mod tests {
         window.present();
         let ctx = glib::MainContext::default();
         let start = std::time::Instant::now();
-        while start.elapsed() < std::time::Duration::from_secs(25) {
+        while start.elapsed() < std::time::Duration::from_secs(30) {
             ctx.iteration(false);
             std::thread::sleep(std::time::Duration::from_millis(10));
         }
-        let paintable = gtk::WidgetPaintable::new(Some(&window));
-        let snapshot = gtk::Snapshot::new();
-        paintable.snapshot(
-            &snapshot,
-            f64::from(window.width()),
-            f64::from(window.height()),
+        fn walk(w: &gtk::Widget, out: &mut Vec<gtk::Widget>) {
+            out.push(w.clone());
+            let mut child = w.first_child();
+            while let Some(c) = child {
+                walk(&c, out);
+                child = c.next_sibling();
+            }
+        }
+        let mut all = vec![];
+        walk(window.upcast_ref(), &mut all);
+        let mut bad = vec![];
+        let mut count = 0;
+        for view in all.iter().filter_map(|w| w.downcast_ref::<gtk::TextView>()) {
+            count += 1;
+            let b = view.buffer();
+            let text = b.text(&b.start_iter(), &b.end_iter(), false).to_string();
+            if text == LOADING || text.starts_with("Preview unavailable") {
+                bad.push(text);
+            }
+        }
+        eprintln!("previews: {count}, not rendered: {bad:?}");
+        if let Ok(index) = std::env::var("ARCHEASY_FILTER")
+            && let Some(filter) = all
+                .iter()
+                .find(|w| w.widget_name() == "fastfetch-source-filter")
+                .and_then(|w| w.downcast_ref::<gtk::DropDown>())
+        {
+            filter.set_selected(index.parse().unwrap());
+            let start = std::time::Instant::now();
+            while start.elapsed() < std::time::Duration::from_secs(2) {
+                ctx.iteration(false);
+                std::thread::sleep(std::time::Duration::from_millis(10));
+            }
+        }
+        eprintln!(
+            "window {}x{} mapped={}",
+            window.width(),
+            window.height(),
+            window.is_mapped()
         );
-        let node = snapshot.to_node().unwrap();
+        window.present();
+        let paintable = gtk::WidgetPaintable::new(Some(&window));
+        let start = std::time::Instant::now();
+        let node = loop {
+            ctx.iteration(false);
+            let snapshot = gtk::Snapshot::new();
+            paintable.snapshot(
+                &snapshot,
+                f64::from(window.width()),
+                f64::from(window.height()),
+            );
+            if let Some(node) = snapshot.to_node() {
+                break node;
+            }
+            assert!(
+                start.elapsed() < std::time::Duration::from_secs(10),
+                "no frame"
+            );
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        };
         let path = std::env::var("ARCHEASY_SHOT").unwrap_or("/tmp/archeasy-fastfetch.png".into());
         window
             .renderer()

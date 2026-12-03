@@ -16,10 +16,100 @@
         "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/presets/os.jsonc"
       },
       {
+        "id": "fastfetch-lierb-arch",
+        "name": "LierB · Arch (ASCII)",
+        "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/presets/arch.jsonc",
+        "description": "9 modules: OS, kernel, packages, shell, terminal, WM, uptime and 2 more.",
+        "files": [
+          {
+            "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/ascii/arch.txt",
+            "target": "fastfetch/ascii/arch.txt"
+          }
+        ],
+        "replace": [
+          [
+            "~/.local/share/fastfetch/ascii/arch.txt",
+            "__CONFIG_DIR__/fastfetch/ascii/arch.txt"
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-lierb-ascii-art",
+        "name": "LierB · ASCII cat",
+        "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/presets/ascii-art.jsonc",
+        "description": "7 modules: OS, kernel, packages, shell, terminal, WM, color strip.",
+        "files": [
+          {
+            "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/ascii/cat.txt",
+            "target": "fastfetch/ascii/cat.txt"
+          }
+        ],
+        "replace": [
+          [
+            "~/.local/share/fastfetch/ascii/cat.txt",
+            "__CONFIG_DIR__/fastfetch/ascii/cat.txt"
+          ]
+        ]
+      },
+      {
         "id": "fastfetch-lierb-full-info",
         "name": "LierB · Full info",
         "description": "Long hardware and software listing using fastfetch's built-in module names.",
         "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/presets/full-info.jsonc"
+      },
+      {
+        "id": "fastfetch-lierb-groups",
+        "name": "LierB · Groups (image)",
+        "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/presets/groups.jsonc",
+        "description": "Kitty image logo. 17 modules: OS, kernel, packages, shell, WM, wmtheme, icons and 10 more.",
+        "files": [
+          {
+            "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/images/penrose-sky-wp.png",
+            "target": "fastfetch/images/penrose-sky-wp.png"
+          }
+        ],
+        "replace": [
+          [
+            "~/.local/share/fastfetch/images/penrose-sky-wp.png",
+            "__CONFIG_DIR__/fastfetch/images/penrose-sky-wp.png"
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-lierb-hypr",
+        "name": "LierB · Hypr (image)",
+        "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/presets/hypr.jsonc",
+        "description": "Kitty image logo. 12 modules: OS, kernel, packages, shell, terminal, WM, cursor and 5 more.",
+        "files": [
+          {
+            "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/images/hypr.png",
+            "target": "fastfetch/images/hypr.png"
+          }
+        ],
+        "replace": [
+          [
+            "~/.local/share/fastfetch/images/hypr.png",
+            "__CONFIG_DIR__/fastfetch/images/hypr.png"
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-lierb-nyarch",
+        "name": "LierB · Nyarch (image)",
+        "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/presets/nyarch.jsonc",
+        "description": "Kitty image logo. 9 modules: OS, kernel, packages, shell, terminal, WM, uptime and 2 more.",
+        "files": [
+          {
+            "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/images/nyarch.png",
+            "target": "fastfetch/images/nyarch.png"
+          }
+        ],
+        "replace": [
+          [
+            "~/.config/fastfetch/images/nyarch.png",
+            "__CONFIG_DIR__/fastfetch/images/nyarch.png"
+          ]
+        ]
       }
     ]
   },
@@ -28,10 +118,244 @@
     "repo": "https://github.com/Maheswara660/fastfetch",
     "entries": [
       {
+        "id": "fastfetch-maheswara-01",
+        "name": "Maheswara660 · Preset 01",
+        "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/presets/01.jsonc",
+        "description": "Image logo 001.png. 9 modules: OS, kernel, packages, shell, terminal, WM, uptime and 2 more.",
+        "files": [
+          {
+            "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/001.png",
+            "target": "fastfetch/image/image.png"
+          }
+        ],
+        "replace": [
+          [
+            "~/.config/fastfetch/image/image.png",
+            "__CONFIG_DIR__/fastfetch/image/image.png"
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-maheswara-02",
+        "name": "Maheswara660 · Preset 02",
+        "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/presets/02.jsonc",
+        "description": "Image logo 002.png. 7 modules: OS, kernel, packages, shell, terminal, WM, color strip.",
+        "files": [
+          {
+            "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/002.png",
+            "target": "fastfetch/image/image.png"
+          }
+        ],
+        "replace": [
+          [
+            "~/.config/fastfetch/image/image.png",
+            "__CONFIG_DIR__/fastfetch/image/image.png"
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-maheswara-03",
+        "name": "Maheswara660 · Preset 03",
+        "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/presets/03.jsonc",
+        "description": "Image logo 003.png. 23 modules: OS, kernel, packages, shell, WM, wmtheme, icons and 16 more.",
+        "files": [
+          {
+            "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/003.png",
+            "target": "fastfetch/image/image.png"
+          }
+        ],
+        "replace": [
+          [
+            "~/.config/fastfetch/image/image.png",
+            "__CONFIG_DIR__/fastfetch/image/image.png"
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-maheswara-04",
+        "name": "Maheswara660 · Preset 04",
+        "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/presets/04.jsonc",
+        "description": "Image logo 004.png. 7 modules: kernel, WM, shell, packages, terminal, memory, uptime.",
+        "files": [
+          {
+            "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/004.png",
+            "target": "fastfetch/image/image.png"
+          }
+        ],
+        "replace": [
+          [
+            "~/.config/fastfetch/image/image.png",
+            "__CONFIG_DIR__/fastfetch/image/image.png"
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-maheswara-05",
+        "name": "Maheswara660 · Preset 05",
+        "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/presets/05.jsonc",
+        "description": "Image logo 005.png. 6 modules: kernel, WM, shell, terminal, memory, uptime.",
+        "files": [
+          {
+            "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/005.png",
+            "target": "fastfetch/image/image.png"
+          }
+        ],
+        "replace": [
+          [
+            "~/.config/fastfetch/image/image.png",
+            "__CONFIG_DIR__/fastfetch/image/image.png"
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-maheswara-06",
+        "name": "Maheswara660 · Preset 06",
+        "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/presets/06.jsonc",
+        "description": "Image logo 006.png. 17 modules: OS, kernel, packages, shell, WM, wmtheme, icons and 10 more.",
+        "files": [
+          {
+            "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/006.png",
+            "target": "fastfetch/image/image.png"
+          }
+        ],
+        "replace": [
+          [
+            "~/.config/fastfetch/image/image.png",
+            "__CONFIG_DIR__/fastfetch/image/image.png"
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-maheswara-07",
+        "name": "Maheswara660 · Preset 07",
+        "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/presets/07.jsonc",
+        "description": "Image logo 007.png. 20 modules: OS, kernel, packages, shell, WM, wmtheme, icons and 13 more.",
+        "files": [
+          {
+            "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/007.png",
+            "target": "fastfetch/image/image.png"
+          }
+        ],
+        "replace": [
+          [
+            "~/.config/fastfetch/image/image.png",
+            "__CONFIG_DIR__/fastfetch/image/image.png"
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-maheswara-08",
+        "name": "Maheswara660 · Preset 08",
+        "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/presets/08.jsonc",
+        "description": "Image logo 008.png. 13 modules: board, CPU, GPU, memory, display, OS, kernel and 6 more.",
+        "files": [
+          {
+            "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/008.png",
+            "target": "fastfetch/image/image.png"
+          }
+        ],
+        "replace": [
+          [
+            "~/.config/fastfetch/image/image.png",
+            "__CONFIG_DIR__/fastfetch/image/image.png"
+          ]
+        ]
+      },
+      {
         "id": "fastfetch-maheswara-09",
         "name": "Maheswara660 · Preset 09",
         "description": "Text-only preset from the collection with a full system module list; no image files needed.",
         "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/presets/09.jsonc"
+      },
+      {
+        "id": "fastfetch-maheswara-10",
+        "name": "Maheswara660 · Preset 10",
+        "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/presets/10.jsonc",
+        "description": "Image logo 010.png. 17 modules: OS, kernel, packages, shell, WM, wmtheme, icons and 10 more.",
+        "files": [
+          {
+            "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/010.png",
+            "target": "fastfetch/image/image.png"
+          }
+        ],
+        "replace": [
+          [
+            "~/.config/fastfetch/image/image.png",
+            "__CONFIG_DIR__/fastfetch/image/image.png"
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-maheswara-11",
+        "name": "Maheswara660 · Preset 11",
+        "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/presets/11.jsonc",
+        "description": "Image logo 011.png. 12 modules: OS, kernel, packages, shell, terminal, WM, cursor and 5 more.",
+        "files": [
+          {
+            "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/011.png",
+            "target": "fastfetch/image/image.png"
+          }
+        ],
+        "replace": [
+          [
+            "~/.config/fastfetch/image/image.png",
+            "__CONFIG_DIR__/fastfetch/image/image.png"
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-maheswara-12",
+        "name": "Maheswara660 · Preset 12",
+        "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/presets/12.jsonc",
+        "description": "Image logo 012.png. 6 modules: OS, kernel, packages, shell, terminal, WM.",
+        "files": [
+          {
+            "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/012.png",
+            "target": "fastfetch/image/image.png"
+          }
+        ],
+        "replace": [
+          [
+            "~/.config/fastfetch/image/image.png",
+            "__CONFIG_DIR__/fastfetch/image/image.png"
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-maheswara-13",
+        "name": "Maheswara660 · Preset 13",
+        "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/presets/13.jsonc",
+        "description": "Image logo 013.png. 9 modules: OS, kernel, packages, shell, terminal, WM, uptime and 2 more.",
+        "files": [
+          {
+            "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/013.png",
+            "target": "fastfetch/image/image.png"
+          }
+        ],
+        "replace": [
+          [
+            "~/.config/fastfetch/image/image.png",
+            "__CONFIG_DIR__/fastfetch/image/image.png"
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-maheswara-14",
+        "name": "Maheswara660 · Preset 14",
+        "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/presets/14.jsonc",
+        "description": "Image logo 014.png. 6 modules: OS, kernel, host, packages, uptime, memory.",
+        "files": [
+          {
+            "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/014.png",
+            "target": "fastfetch/image/image.png"
+          }
+        ],
+        "replace": [
+          [
+            "~/.config/fastfetch/image/image.png",
+            "__CONFIG_DIR__/fastfetch/image/image.png"
+          ]
+        ]
       }
     ]
   },
@@ -68,6 +392,24 @@
         "name": "Matrix",
         "description": "Green-on-black hacker style with >> separators and local IP.",
         "url": "https://github.com/iamanuclearwarhead/fastfetch-configs/blob/83eb287ef20d3b015f2f89e006f6b79338c2f1c1/matrix/config.jsonc"
+      },
+      {
+        "id": "fastfetch-nuke-minimal",
+        "name": "Minimal",
+        "url": "https://github.com/iamanuclearwarhead/fastfetch-configs/blob/83eb287ef20d3b015f2f89e006f6b79338c2f1c1/minimal/config.jsonc",
+        "description": "6 modules: OS, kernel, uptime, packages, shell, memory."
+      },
+      {
+        "id": "fastfetch-nuke-server",
+        "name": "Server",
+        "url": "https://github.com/iamanuclearwarhead/fastfetch-configs/blob/83eb287ef20d3b015f2f89e006f6b79338c2f1c1/server/config.jsonc",
+        "description": "10 modules: OS, kernel, uptime, packages, local IP, CPU, memory and 3 more."
+      },
+      {
+        "id": "fastfetch-nuke-verbose",
+        "name": "Verbose",
+        "url": "https://github.com/iamanuclearwarhead/fastfetch-configs/blob/83eb287ef20d3b015f2f89e006f6b79338c2f1c1/verbose/config.jsonc",
+        "description": "25 modules: OS, host, kernel, initsystem, uptime, packages, locale and 18 more."
       }
     ]
   },
@@ -76,10 +418,52 @@
     "repo": "https://github.com/fastfetch-cli/fastfetch/tree/dev/presets/examples",
     "entries": [
       {
+        "id": "fastfetch-example-2",
+        "name": "Example 2",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/2.jsonc",
+        "description": "31 modules: local IP, public IP, wifi, color strip, host, CPU, GPU and 24 more."
+      },
+      {
+        "id": "fastfetch-example-3",
+        "name": "Example 3",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/3.jsonc",
+        "description": "6 modules: disk, vulkan, opengl, opencl, memory, local IP."
+      },
+      {
+        "id": "fastfetch-example-4",
+        "name": "Example 4",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/4.jsonc",
+        "description": "3 modules: datetime, player, media."
+      },
+      {
+        "id": "fastfetch-example-5",
+        "name": "Example 5",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/5.jsonc",
+        "description": "4 modules: theme, icons, font, cursor."
+      },
+      {
+        "id": "fastfetch-example-6",
+        "name": "Example 6",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/6.jsonc",
+        "description": "30 modules: host, CPU, GPU, disk, memory, swap, display and 23 more."
+      },
+      {
+        "id": "fastfetch-example-7",
+        "name": "Example 7",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/7.jsonc",
+        "description": "21 modules: OS, kernel, packages, shell, WM, wmtheme, icons and 14 more."
+      },
+      {
         "id": "fastfetch-example-8",
         "name": "Example 8 · Tiny",
         "description": "Small logo, title and color blocks only.",
         "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/8.jsonc"
+      },
+      {
+        "id": "fastfetch-example-9",
+        "name": "Example 9",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/9.jsonc",
+        "description": "5 modules: disk, battery, color strip, memory, swap."
       },
       {
         "id": "fastfetch-example-10",
@@ -88,10 +472,58 @@
         "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/10.jsonc"
       },
       {
+        "id": "fastfetch-example-11",
+        "name": "Example 11",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/11.jsonc",
+        "description": "6 modules: OS, shell, terminal, display, brightness, color strip."
+      },
+      {
+        "id": "fastfetch-example-12",
+        "name": "Example 12",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/12.jsonc",
+        "description": "15 modules: OS, host, kernel, uptime, display, WM, DE and 8 more."
+      },
+      {
         "id": "fastfetch-example-13",
         "name": "Example 13 · Boxed",
         "description": "Every row framed in a box-drawing table with colored keys.",
         "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/13.jsonc"
+      },
+      {
+        "id": "fastfetch-example-14",
+        "name": "Example 14",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/14.jsonc",
+        "description": "11 modules: uptime, OS, kernel, DE, terminal, shell, CPU and 4 more."
+      },
+      {
+        "id": "fastfetch-example-15",
+        "name": "Example 15",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/15.jsonc",
+        "description": "11 modules: uptime, OS, kernel, DE, terminal, shell, CPU and 4 more."
+      },
+      {
+        "id": "fastfetch-example-16",
+        "name": "Example 16",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/16.jsonc",
+        "description": "11 modules: uptime, OS, kernel, DE, terminal, shell, CPU and 4 more."
+      },
+      {
+        "id": "fastfetch-example-17",
+        "name": "Example 17",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/17.jsonc",
+        "description": "12 modules: kernel, uptime, OS, DE, terminal, shell, CPU and 5 more."
+      },
+      {
+        "id": "fastfetch-example-18",
+        "name": "Example 18",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/18.jsonc",
+        "description": "12 modules: kernel, uptime, OS, DE, terminal, shell, CPU and 5 more."
+      },
+      {
+        "id": "fastfetch-example-19",
+        "name": "Example 19",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/19.jsonc",
+        "description": "25 modules: host, chassis, CPU, GPU, memory, swap, disk and 18 more."
       },
       {
         "id": "fastfetch-example-20",
@@ -100,16 +532,76 @@
         "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/20.jsonc"
       },
       {
+        "id": "fastfetch-example-21",
+        "name": "Example 21",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/21.jsonc",
+        "description": "7 modules: OS, kernel, shell, packages, WM, CPU, memory."
+      },
+      {
         "id": "fastfetch-example-22",
         "name": "Example 22 · Arch3",
         "description": "Alternative Arch logo with battery, disk and colors.",
         "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/22.jsonc"
       },
       {
+        "id": "fastfetch-example-23",
+        "name": "Example 23",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/23.jsonc",
+        "description": "8 modules: kernel, packages, local IP, memory, swap, disk, battery and 1 more."
+      },
+      {
+        "id": "fastfetch-example-24",
+        "name": "Example 24",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/24.jsonc",
+        "description": "16 modules: users, datetime, host, OS, kernel, uptime, CPU and 9 more."
+      },
+      {
+        "id": "fastfetch-example-25",
+        "name": "Example 25",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/25.jsonc",
+        "description": "23 modules: version, OS, datetime, locale, chassis, memory, swap and 16 more."
+      },
+      {
+        "id": "fastfetch-example-26",
+        "name": "Example 26",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/26.jsonc",
+        "description": "16 modules: users, datetime, host, OS, kernel, uptime, CPU and 9 more."
+      },
+      {
         "id": "fastfetch-example-27",
         "name": "Example 27 · Compact",
         "description": "Small logo with OS, host, kernel, uptime, packages and memory.",
         "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/27.jsonc"
+      },
+      {
+        "id": "fastfetch-example-28",
+        "name": "Example 28",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/28.jsonc",
+        "description": "7 modules: memory, swap, disk, battery, brightness, color strip, bar."
+      },
+      {
+        "id": "fastfetch-example-29",
+        "name": "Example 29",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/29.jsonc",
+        "description": "10 modules: OS, disk, WM, wmtheme, display, terminal, terminalfont and 3 more."
+      },
+      {
+        "id": "fastfetch-example-30",
+        "name": "Example 30",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/30.jsonc",
+        "description": "12 modules: host, CPU, memory, swap, disk, OS, kernel and 5 more."
+      },
+      {
+        "id": "fastfetch-example-31",
+        "name": "Example 31",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/31.jsonc",
+        "description": "9 modules: OS, kernel, uptime, users, local IP, CPU, memory and 2 more."
+      },
+      {
+        "id": "fastfetch-example-32",
+        "name": "Example 32",
+        "url": "https://github.com/fastfetch-cli/fastfetch/blob/825866dbb810379722f173772447ac9914af2e9e/presets/examples/32.jsonc",
+        "description": "8 modules: OS, kernel, shell, uptime, WM, memory, disk and 1 more."
       }
     ]
   }
