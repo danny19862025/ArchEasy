@@ -865,6 +865,11 @@ fn build_ui(app: &gtk::Application) {
         Some("github-release"),
         "GitHub Releases",
     );
+    stack.add_titled(
+        &configs::fastfetch_gallery::page(&win),
+        Some("fastfetch"),
+        "Fastfetch",
+    );
     stack.add_titled(&configs::page(&win), Some("configs"), "Configs");
     let cleaner = gtk::Box::new(gtk::Orientation::Vertical, 0);
     stack.add_titled(&cleaner, Some("appcleaner"), "AppCleaner");

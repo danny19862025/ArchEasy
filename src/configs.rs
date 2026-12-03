@@ -1,7 +1,7 @@
 mod archive;
 mod community;
 mod conflicts;
-mod fastfetch_gallery;
+pub mod fastfetch_gallery;
 mod history;
 mod previews;
 mod secrets;
@@ -604,7 +604,6 @@ pub fn page(parent: &gtk::ApplicationWindow) -> gtk::Box {
     community::button(&folders, parent, &status, &refresh);
     page.append(&folders);
     let list = gtk::Box::new(gtk::Orientation::Vertical, 12);
-    list.append(&fastfetch_gallery::section(parent, &status, &refresh));
     let stack_card = gtk::Box::new(gtk::Orientation::Vertical, 8);
     stack_card.add_css_class("card");
     stack_card.append(&super::label("Danny’s Full Setup", "name"));
