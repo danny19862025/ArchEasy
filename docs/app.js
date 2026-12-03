@@ -505,6 +505,22 @@
       docLabel: 'Read System Management Guide',
       docUrl: 'https://github.com/danny19862025/ArchEasy/blob/main/docs/system-management.md'
     },
+    fastfetch: {
+      title: 'Fastfetch Gallery (63 Configs)',
+      badgeText: '1-Click Apply + Undo',
+      badgeClass: 'reviewed',
+      lead: 'A dedicated sidebar page above Configs featuring Danny’s 2 presets plus 61 curated community layouts from four commit-pinned GitHub sources with live ANSI previews.',
+      points: [
+        '63 configs total: Danny’s 2 + LierB (8), Maheswara660 (14), iamanuclearwarhead (8) & Official examples (31)',
+        'Renders fastfetch’s real ANSI-coloured output on your PC, loading 4 previews at a time',
+        'Source filter dropdown narrows cards by repository with live counts',
+        'One-click Apply backs up ~/.config/fastfetch/config.jsonc with an Undo toast & Restore button',
+        'Downloads logo images & ASCII art on demand, rewriting paths to ~/.config/fastfetch/',
+        'Resolves Git LFS images with SHA-256 checksum verification; displays image logos beside previews'
+      ],
+      docLabel: 'Read Configs & Fastfetch Guide',
+      docUrl: 'https://github.com/danny19862025/ArchEasy/blob/main/docs/configs.md#community-preset-store'
+    },
     gaming: {
       title: 'One-Click Gaming & Creator Studio',
       badgeText: 'Reviewed Install',
@@ -622,6 +638,203 @@
     });
   });
   renderWorkbench('updates');
+
+  /* ========================================================================
+     Slide 5: Interactive Fastfetch Gallery Showcase (63 Configs)
+     ======================================================================== */
+  const ffPresets = [
+    {
+      id: 'danny-ascii',
+      source: 'danny',
+      sourceLabel: 'Danny’s presets',
+      name: 'Arch ASCII Compact',
+      badge: 'Built-in',
+      desc: 'Clean Arch ASCII art paired with kernel, Hyprland, Fish, memory, and disk telemetry.',
+      logo: null,
+      url: 'https://github.com/danny19862025/ArchEasy/blob/main/presets/fastfetch-gallery.json',
+      output: `<span class="ff-c-sky">       /\\</span>        <span class="ff-c-sky ff-b">danny</span><span class="ff-c-dim">@</span><span class="ff-c-mint ff-b">archlinux</span>
+<span class="ff-c-sky">      /  \\</span>       <span class="ff-c-dim">────────────────────────</span>
+<span class="ff-c-sky">     /\\   \\</span>      <span class="ff-c-sky">OS</span>       Arch Linux x86_64
+<span class="ff-c-sky">    /      \\</span>     <span class="ff-c-sky">Kernel</span>   Linux 6.18.2-arch1-1
+<span class="ff-c-sky">   /   ,,   \\</span>    <span class="ff-c-sky">WM</span>       Hyprland (Wayland)
+<span class="ff-c-sky">  /   |  |  -\\</span>   <span class="ff-c-sky">Shell</span>    fish 4.0 · Ghostty
+<span class="ff-c-sky"> /_-''    ''-_\\</span>  <span class="ff-c-sky">Memory</span>   4.12 GiB / 32.00 GiB (13%)
+                 <span class="ff-c-coral">●</span> <span class="ff-c-amber">●</span> <span class="ff-c-mint">●</span> <span class="ff-c-sky">●</span> <span class="ff-c-lav">●</span> <span class="ff-c-pink">●</span>`
+    },
+    {
+      id: 'nuclear-catppuccin',
+      source: 'nuclear',
+      sourceLabel: 'iamanuclearwarhead',
+      name: 'Catppuccin',
+      badge: '8 themes',
+      desc: 'Box-framed Mocha palette from iamanuclearwarhead/fastfetch-configs (also Tokyo Night, Gruvbox, Nordic & more).',
+      logo: null,
+      url: 'https://github.com/iamanuclearwarhead/fastfetch-configs',
+      output: `<span class="ff-c-lav">╭─────────────</span> <span class="ff-c-pink ff-b">Catppuccin Mocha</span> <span class="ff-c-lav">─────────────╮</span>
+<span class="ff-c-lav">│</span> <span class="ff-c-sky">OS</span>      Arch Linux x86_64                  <span class="ff-c-lav">│</span>
+<span class="ff-c-lav">│</span> <span class="ff-c-mint">Kernel</span>  6.18.2-arch1-1                     <span class="ff-c-lav">│</span>
+<span class="ff-c-lav">│</span> <span class="ff-c-amber">Pkgs</span>    942 (pacman), 18 (flatpak)         <span class="ff-c-lav">│</span>
+<span class="ff-c-lav">│</span> <span class="ff-c-pink">Term</span>    Ghostty 1.2 · Starship             <span class="ff-c-lav">│</span>
+<span class="ff-c-lav">│</span> <span class="ff-c-coral">CPU</span>     AMD Ryzen 7 · 16 Threads           <span class="ff-c-lav">│</span>
+<span class="ff-c-lav">╰────────────────────────────────────────────╯</span>`
+    },
+    {
+      id: 'maheswara-01',
+      source: 'maheswara',
+      sourceLabel: 'Maheswara660',
+      name: 'Maheswara660 · Preset 01',
+      badge: 'Image logo · Git LFS',
+      desc: 'One of 14 image-logo presets (01–14). Downloads its matching PNG via Git LFS with SHA-256 check and rewrites paths to ~/.config/fastfetch/.',
+      logo: '001.png · Kitty image logo',
+      url: 'https://github.com/Maheswara660/fastfetch',
+      output: `<span class="ff-c-pink ff-b">┌─ System</span>
+<span class="ff-c-dim">│</span> <span class="ff-c-sky">distro</span>   Arch Linux
+<span class="ff-c-dim">│</span> <span class="ff-c-sky">kernel</span>   6.18.2-arch1-1
+<span class="ff-c-dim">│</span> <span class="ff-c-sky">wm</span>       Hyprland
+<span class="ff-c-mint ff-b">├─ Hardware</span>
+<span class="ff-c-dim">│</span> <span class="ff-c-mint">gpu</span>      AMD Radeon / NVIDIA
+<span class="ff-c-dim">│</span> <span class="ff-c-mint">memory</span>   4.12 GiB / 32.00 GiB
+<span class="ff-c-amber ff-b">└─ Theme</span>   <span class="ff-c-coral">██</span><span class="ff-c-amber">██</span><span class="ff-c-mint">██</span><span class="ff-c-sky">██</span><span class="ff-c-lav">██</span>`
+    },
+    {
+      id: 'lierb-minimal',
+      source: 'lierb',
+      sourceLabel: 'LierB/fastfetch',
+      name: 'LierB · Minimal',
+      badge: '8 layouts',
+      desc: 'Ultra-clean minimalist layout from LierB/fastfetch (alongside small Arch logo, ASCII art & ASCII cat presets).',
+      logo: null,
+      url: 'https://github.com/LierB/fastfetch',
+      output: `  <span class="ff-c-sky ff-b">os</span>      Arch Linux
+  <span class="ff-c-sky ff-b">host</span>    ArchEasy Workstation
+  <span class="ff-c-sky ff-b">kernel</span>  6.18.2-arch1-1
+  <span class="ff-c-sky ff-b">uptime</span>  3 hours, 14 mins
+  <span class="ff-c-sky ff-b">pkgs</span>    942 (pacman)
+  <span class="ff-c-sky ff-b">shell</span>   fish
+  <span class="ff-c-sky ff-b">memory</span>  4.12 GiB / 32.00 GiB`
+    },
+    {
+      id: 'official-ex13',
+      source: 'official',
+      sourceLabel: 'Official examples',
+      name: 'Official · Example 13',
+      badge: '31 upstream',
+      desc: 'All 31 upstream fastfetch example configs pinned to an exact commit from fastfetch-cli/fastfetch.',
+      logo: null,
+      url: 'https://github.com/fastfetch-cli/fastfetch/tree/dev/presets/examples',
+      output: `<span class="ff-c-mint ff-b">Hardware Information</span>
+  <span class="ff-c-dim">├</span> <span class="ff-c-amber">Host</span>     ArchEasy Desktop
+  <span class="ff-c-dim">├</span> <span class="ff-c-amber">CPU</span>      AMD Ryzen 7 @ 4.8 GHz
+  <span class="ff-c-dim">└</span> <span class="ff-c-amber">Disk (/)</span> 148 GiB / 1.0 TiB (btrfs)
+<span class="ff-c-sky ff-b">Software Information</span>
+  <span class="ff-c-dim">├</span> <span class="ff-c-sky">OS</span>       Arch Linux x86_64
+  <span class="ff-c-dim">└</span> <span class="ff-c-sky">DE / WM</span>  Hyprland · GTK4 / Libadwaita`
+    }
+  ];
+
+  const ffFilterBtns = document.querySelectorAll('[data-ff-source]');
+  const ffPresetList = document.getElementById('ffPresetList');
+  const ffActiveName = document.getElementById('ffActiveName');
+  const ffActiveDesc = document.getElementById('ffActiveDesc');
+  const ffTerminalOutput = document.getElementById('ffTerminalOutput');
+  const ffLogoCard = document.getElementById('ffLogoCard');
+  const ffLogoCaption = document.getElementById('ffLogoCaption');
+  const ffStatusText = document.getElementById('ffStatusText');
+  const ffSourceLink = document.getElementById('ffSourceLink');
+  const ffApplyBtn = document.getElementById('ffApplyBtn');
+  const ffRestoreBtn = document.getElementById('ffRestoreBtn');
+
+  let ffCurrentId = 'nuclear-catppuccin';
+
+  function renderFfPreview(preset) {
+    if (!preset) return;
+    ffCurrentId = preset.id;
+    if (ffActiveName) ffActiveName.textContent = preset.name;
+    if (ffActiveDesc) ffActiveDesc.textContent = preset.desc;
+    if (ffTerminalOutput) ffTerminalOutput.innerHTML = preset.output;
+    if (ffLogoCard) {
+      ffLogoCard.hidden = !preset.logo;
+      if (preset.logo && ffLogoCaption) ffLogoCaption.textContent = preset.logo;
+    }
+    if (ffSourceLink) {
+      ffSourceLink.href = preset.url;
+      ffSourceLink.textContent = `${preset.sourceLabel} ↗`;
+    }
+    if (ffPresetList) {
+      ffPresetList.querySelectorAll('.ff-card').forEach((c) => {
+        const active = c.dataset.ffId === preset.id;
+        c.classList.toggle('active', active);
+        c.setAttribute('aria-selected', String(active));
+      });
+    }
+  }
+
+  function renderFfList(sourceKey) {
+    const filtered = sourceKey === 'all'
+      ? ffPresets
+      : ffPresets.filter((p) => p.source === sourceKey);
+    if (!ffPresetList) return;
+    ffPresetList.innerHTML = filtered
+      .map(
+        (p) => `
+        <button class="ff-card${p.id === ffCurrentId ? ' active' : ''}" type="button" role="option" aria-selected="${p.id === ffCurrentId}" data-ff-id="${p.id}">
+          <div class="ff-card-top">
+            <strong>${p.name}</strong>
+            <span class="ff-card-badge">${p.badge}</span>
+          </div>
+          <small>${p.sourceLabel}</small>
+        </button>`
+      )
+      .join('');
+    ffPresetList.querySelectorAll('.ff-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const found = ffPresets.find((p) => p.id === card.dataset.ffId);
+        if (found) {
+          renderFfPreview(found);
+          if (ffStatusText) {
+            ffStatusText.textContent = 'Previews render fastfetch’s real output on your machine (loaded 4 at a time).';
+          }
+          playClick(620);
+        }
+      });
+    });
+    const activeInList = filtered.find((p) => p.id === ffCurrentId) || filtered[0];
+    if (activeInList) renderFfPreview(activeInList);
+  }
+
+  ffFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-ff-source');
+      ffFilterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      renderFfList(key);
+      playClick(600);
+    });
+  });
+
+  if (ffApplyBtn) {
+    ffApplyBtn.addEventListener('click', () => {
+      const found = ffPresets.find((p) => p.id === ffCurrentId);
+      if (found && ffStatusText) {
+        ffStatusText.textContent = `Applied ${found.name} → ~/.config/fastfetch/config.jsonc (previous config backed up · Undo ready).`;
+      }
+      playClick(740);
+    });
+  }
+
+  if (ffRestoreBtn) {
+    ffRestoreBtn.addEventListener('click', () => {
+      if (ffStatusText) {
+        ffStatusText.textContent = 'Restored the fastfetch config from before your last Apply.';
+      }
+      playClick(540);
+    });
+  }
+
+  renderFfList('all');
 
   /* ========================================================================
      Slide 7: Install Tabs & Copy Buttons

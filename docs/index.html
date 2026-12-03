@@ -6,12 +6,12 @@
   <title>ArchEasy — Modern Reveal Showcase</title>
   <meta
     name="description"
-    content="ArchEasy — a fast Rust + GTK4 software browser and integrated system workbench for Arch Linux. Search Pacman, AUR, Flatpak, and GitHub together, manage reviewed updates, backups, presets, gaming & developer setups."
+    content="ArchEasy — a fast Rust + GTK4 software browser and integrated system workbench for Arch Linux. Search Pacman, AUR, Flatpak, and GitHub together, preview 63 Fastfetch configs live, and manage updates, backups, presets, gaming & developer setups."
   />
   <meta property="og:title" content="ArchEasy — Software made simple for Arch Linux" />
   <meta
     property="og:description"
-    content="Rust + GTK4/Libadwaita software centre and system workbench for Arch Linux. Pacman, AUR, Flatpak, GitHub releases, reviewed updates, encrypted backups, and one-click gaming & developer setups."
+    content="Rust + GTK4/Libadwaita software centre and system workbench for Arch Linux. Pacman, AUR, Flatpak, GitHub releases, 63 live-previewed Fastfetch configs, reviewed updates, encrypted backups, and one-click gaming & developer setups."
   />
   <meta property="og:image" content="https://danny19862025.github.io/ArchEasy/assets/software-centre.png" />
   <meta property="og:type" content="website" />
@@ -47,7 +47,7 @@
     </div>
 
     <div class="topbar-center">
-      <span class="slide-kicker-pill" id="topbarSlideLabel">01 / 07 · Overview</span>
+      <span class="slide-kicker-pill" id="topbarSlideLabel">01 / 09 · Overview</span>
     </div>
 
     <div class="topbar-right">
@@ -169,7 +169,7 @@
 
         <p class="hero-subtitle reveal-item" style="--d: 180ms">
           Search <strong>Pacman</strong>, <strong>AUR</strong>, <strong>Flatpak</strong>, and <strong>GitHub</strong> together from one clean native interface.
-          Review updates, manage snapshots &amp; encrypted backups, apply config presets, and bootstrap gaming or developer setups.
+          Review updates, manage snapshots &amp; encrypted backups, browse <strong>63 live-previewed Fastfetch configs</strong>, apply presets, and bootstrap gaming or developer setups.
         </p>
 
         <div class="hero-cta reveal-item" style="--d: 240ms">
@@ -192,7 +192,7 @@
             </svg>
             Download Source (.tar.gz)
           </a>
-          <button class="btn btn-ghost btn-lg" type="button" data-goto-slide="6">
+          <button class="btn btn-ghost btn-lg" type="button" data-goto-slide="7">
             All Install Commands &rarr;
           </button>
         </div>
@@ -219,7 +219,7 @@
           <pre class="hero-install-code" id="heroInstallCode"><code>curl -fLO https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz &amp;&amp; curl -fLO https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz.sha256 &amp;&amp; sha256sum -c archeasy-0.1.2-x86_64-linux.tar.gz.sha256 &amp;&amp; tar -xzf archeasy-0.1.2-x86_64-linux.tar.gz &amp;&amp; install -Dm755 archeasy-0.1.2-x86_64-linux/archeasy "$HOME/.local/bin/archeasy" &amp;&amp; bash archeasy-0.1.2-x86_64-linux/scripts/install-desktop.sh</code></pre>
           <div class="hero-install-foot">
             <span id="heroInstallHint">Paste into your Arch terminal — downloads, verifies SHA-256, extracts &amp; installs launcher automatically.</span>
-            <button class="text-link-btn" type="button" data-goto-slide="6">Step-by-step guide &rarr;</button>
+            <button class="text-link-btn" type="button" data-goto-slide="7">Step-by-step guide &rarr;</button>
           </div>
         </div>
       </div>
@@ -366,6 +366,9 @@
             <button class="wb-nav-btn active" type="button" role="tab" aria-selected="true" data-wb="updates">
               System Updates &amp; Health
             </button>
+            <button class="wb-nav-btn" type="button" role="tab" aria-selected="false" data-wb="fastfetch">
+              Fastfetch Gallery (63)
+            </button>
             <button class="wb-nav-btn" type="button" role="tab" aria-selected="false" data-wb="gaming">
               Gaming &amp; Creator Studio
             </button>
@@ -405,12 +408,96 @@
     </section>
 
     <!-- ====================================================================
-         SLIDE 5: Core Features Bento Grid
+         SLIDE 5: Dedicated Fastfetch Gallery (63 Configs + Live Previews)
          ==================================================================== -->
-    <section class="slide" data-title="Core Features" data-index="4">
+    <section class="slide" data-title="Fastfetch Gallery" data-index="4">
       <div class="slide-inner">
         <div class="slide-header reveal-item" style="--d: 0ms">
-          <span class="eyebrow">05 &middot; Everyday Power</span>
+          <span class="eyebrow">05 &middot; New Sidebar Page</span>
+          <h2>63 Fastfetch configs, live-previewed on your PC</h2>
+          <p>
+            A dedicated <strong>Fastfetch</strong> page right above Configs. Browse Danny’s 2 built-in presets plus 61 commit-pinned community layouts from four sources, preview real ANSI-coloured output, and apply in one click with instant undo.
+          </p>
+        </div>
+
+        <div class="ff-shell reveal-item" style="--d: 90ms">
+          <div class="ff-toolbar">
+            <div class="ff-filter-row" id="ffSourceFilters" role="tablist" aria-label="Filter Fastfetch configs by source">
+              <button class="ff-filter-btn active" type="button" role="tab" aria-selected="true" data-ff-source="all">All sources (63)</button>
+              <button class="ff-filter-btn" type="button" role="tab" aria-selected="false" data-ff-source="danny">Danny’s presets (2)</button>
+              <button class="ff-filter-btn" type="button" role="tab" aria-selected="false" data-ff-source="lierb">LierB/fastfetch (8)</button>
+              <button class="ff-filter-btn" type="button" role="tab" aria-selected="false" data-ff-source="maheswara">Maheswara660 (14)</button>
+              <button class="ff-filter-btn" type="button" role="tab" aria-selected="false" data-ff-source="nuclear">iamanuclearwarhead (8)</button>
+              <button class="ff-filter-btn" type="button" role="tab" aria-selected="false" data-ff-source="official">Official examples (31)</button>
+            </div>
+            <div class="ff-toolbar-meta">
+              <span class="ff-pill-ok">Commit-pinned &middot; Git LFS SHA-256</span>
+            </div>
+          </div>
+
+          <div class="ff-workspace">
+            <div class="ff-list" id="ffPresetList" role="listbox" aria-label="Featured Fastfetch presets"></div>
+
+            <div class="ff-preview-pane">
+              <div class="ff-preview-head">
+                <div>
+                  <h3 id="ffActiveName">Catppuccin</h3>
+                  <p id="ffActiveDesc"></p>
+                </div>
+                <div class="ff-preview-actions">
+                  <button class="btn btn-primary btn-sm" type="button" id="ffApplyBtn">Apply</button>
+                  <button class="btn btn-ghost btn-sm" type="button" id="ffRestoreBtn">Restore previous</button>
+                </div>
+              </div>
+
+              <div class="ff-terminal-wrap">
+                <div class="ff-logo-card" id="ffLogoCard" hidden>
+                  <div class="ff-logo-art" aria-hidden="true">
+                    <img src="assets/archlinux-logo.svg" alt="" width="44" height="44" />
+                  </div>
+                  <span id="ffLogoCaption">001.png &middot; Kitty image logo</span>
+                </div>
+                <pre class="ff-terminal" id="ffTerminalOutput" aria-label="Simulated live fastfetch ANSI preview"></pre>
+              </div>
+
+              <div class="ff-status-bar">
+                <span id="ffStatusText">Previews render fastfetch’s real output on your machine (loaded 4 at a time).</span>
+                <a id="ffSourceLink" href="https://github.com/danny19862025/ArchEasy/blob/main/presets/fastfetch-gallery.json" target="_blank" rel="noopener noreferrer">
+                  Catalog JSON &nearr;
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="ff-highlights">
+            <div class="ff-hi-item">
+              <strong>Live ANSI Previews</strong>
+              <span>Renders your real PC’s fastfetch output with 16/256/24-bit colour escapes, 4 cards at a time.</span>
+            </div>
+            <div class="ff-hi-item">
+              <strong>1-Click Apply &amp; Undo</strong>
+              <span>Backs up <code>~/.config/fastfetch/config.jsonc</code> automatically with an Undo toast and Restore button.</span>
+            </div>
+            <div class="ff-hi-item">
+              <strong>On-Demand &amp; Verified</strong>
+              <span>Pinned to exact commit SHAs; Git LFS logo images are SHA-256 checked and paths rewritten cleanly.</span>
+            </div>
+            <div class="ff-hi-item">
+              <strong>Kitty Image Logos</strong>
+              <span>Shows logo previews beside the output for Kitty, Ghostty, WezTerm &amp; Konsole terminals.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SLIDE 6: Core Features Bento Grid
+         ==================================================================== -->
+    <section class="slide" data-title="Core Features" data-index="5">
+      <div class="slide-inner">
+        <div class="slide-header reveal-item" style="--d: 0ms">
+          <span class="eyebrow">06 &middot; Everyday Power</span>
           <h2>Built for everyday Arch Linux desktops</h2>
           <p>
             Clarity for newcomers and full transparency for power users across packages, updates, configs, and cleanup.
@@ -440,9 +527,9 @@
             <div class="feature-icon lavender" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             </div>
-            <h3>Configs &amp; Timeline Rollback</h3>
-            <p>Dry-run diffs for Fish, Starship, Ghostty, Kitty, Fastfetch, and Hyprland with Fish syntax validation and auto-rollback.</p>
-            <div class="feature-tags"><span class="tag">Dry Run</span><span class="tag">Auto Rollback</span></div>
+            <h3>Fastfetch Gallery &amp; Configs</h3>
+            <p>Dedicated Fastfetch page with 63 live-previewed configs, plus dry-run diffs &amp; rollback for Fish, Starship, Ghostty, Kitty, and Hyprland.</p>
+            <div class="feature-tags"><span class="tag">63 Fastfetch</span><span class="tag">Auto Rollback</span></div>
           </article>
 
           <article class="feature-card reveal-item" style="--d: 210ms">
@@ -476,12 +563,12 @@
     </section>
 
     <!-- ====================================================================
-         SLIDE 6: Design Philosophy & Live Theme Customizer
+         SLIDE 7: Design Philosophy & Live Theme Customizer
          ==================================================================== -->
-    <section class="slide" data-title="Philosophy &amp; Themes" data-index="5">
+    <section class="slide" data-title="Philosophy &amp; Themes" data-index="6">
       <div class="slide-inner">
         <div class="slide-header reveal-item" style="--d: 0ms">
-          <span class="eyebrow">06 &middot; The Arch Way</span>
+          <span class="eyebrow">07 &middot; The Arch Way</span>
           <h2>Beginner-friendly, never a black box</h2>
           <p>
             Every privileged action stays visible, reversible where possible, and under your direct confirmation—with full theme customisation.
@@ -527,12 +614,12 @@
     </section>
 
     <!-- ====================================================================
-         SLIDE 7: Complete Download & Installation Instructions + Guides
+         SLIDE 8: Complete Download & Installation Instructions + Guides
          ==================================================================== -->
-    <section class="slide" data-title="Download &amp; Install" data-index="6">
+    <section class="slide" data-title="Download &amp; Install" data-index="7">
       <div class="slide-inner">
         <div class="slide-header reveal-item" style="--d: 0ms">
-          <span class="eyebrow">07 &middot; Download &amp; Installation</span>
+          <span class="eyebrow">08 &middot; Download &amp; Installation</span>
           <h2>Install ArchEasy, step by step</h2>
           <p>
             Use the one-line terminal command for the fastest setup, download the <code>.tar.gz</code> binary or source archive directly, or follow the five-step guide below.
@@ -656,7 +743,7 @@ cd ~/archeasy-package</pre></div>
 
               <!-- B: Binary release -->
               <div class="install-panel" data-install-panel="binary" role="tabpanel">
-                <p class="install-note">Quickest install, no compiling. Contains the features of the latest tagged release &mdash; newer additions such as the Stellar theme need option A or C.</p>
+                <p class="install-note">Quickest install, no compiling. Contains the features of the latest tagged release &mdash; newer additions such as the Stellar theme and 63-config Fastfetch gallery need option A or C.</p>
                 <ol class="step-list">
                   <li>
                     <p>Download the archive and its checksum:</p>
@@ -800,12 +887,12 @@ rm -f ~/.local/share/applications/archeasy.desktop \
     </section>
 
     <!-- ====================================================================
-         SLIDE 8: More Apps by Danny
+         SLIDE 9: More Apps by Danny
          ==================================================================== -->
-    <section class="slide" data-title="More Apps" data-index="7">
+    <section class="slide" data-title="More Apps" data-index="8">
       <div class="slide-inner">
         <div class="slide-header reveal-item" style="--d: 0ms">
-          <span class="eyebrow">08 &middot; More by Danny</span>
+          <span class="eyebrow">09 &middot; More by Danny</span>
           <h2>Find more apps I built</h2>
           <p>Free, open-source apps with their own websites &mdash; starting with the Linux tools that pair best with ArchEasy.</p>
         </div>
@@ -1055,7 +1142,7 @@ rm -f ~/.local/share/applications/archeasy.desktop \
     <div class="overview-backdrop" id="overviewBackdrop"></div>
     <div class="overview-content">
       <div class="overview-head">
-        <h3>Slide Overview <span class="kbd-hint">Press 1–8 or click a slide</span></h3>
+        <h3>Slide Overview <span class="kbd-hint">Press 1–9 or click a slide</span></h3>
         <button class="icon-btn" id="overviewCloseBtn" type="button" aria-label="Close overview">&times;</button>
       </div>
       <div class="overview-grid" id="overviewGrid"></div>
