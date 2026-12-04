@@ -2,6 +2,7 @@ mod archive;
 mod community;
 mod conflicts;
 pub mod fastfetch_gallery;
+mod fastfetch_studio;
 mod history;
 mod previews;
 mod secrets;

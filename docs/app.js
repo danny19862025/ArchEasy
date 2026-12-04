@@ -506,12 +506,14 @@
       docUrl: 'https://github.com/danny19862025/ArchEasy/blob/main/docs/system-management.md'
     },
     fastfetch: {
-      title: 'Fastfetch Gallery (63 Configs)',
+      title: 'Fastfetch Gallery (164 Configs)',
       badgeText: '1-Click Apply + Undo',
       badgeClass: 'reviewed',
-      lead: 'A dedicated sidebar page above Configs featuring Danny’s 2 presets plus 61 curated community layouts from four commit-pinned GitHub sources with live ANSI previews.',
+      lead: 'A dedicated sidebar page above Configs featuring Danny’s 2 presets plus 162 curated community layouts from ten commit-pinned GitHub sources with live ANSI previews and a Fastfetch Studio logo switcher.',
       points: [
-        '63 configs total: Danny’s 2 + LierB (8), Maheswara660 (14), iamanuclearwarhead (8) & Official examples (31)',
+        '164 configs total: Danny’s 2 + LierB (8), Maheswara660 (14), iamanuclearwarhead (8), Official examples (31), HyDE (3), FastCat (73), jan-rex (5), HANCORE (4), Deckster’s Lab (1) & FFThemes (15)',
+        'Logo switcher: any built-in distro logo in custom colors, 494 Logo Bank images & ASCII art, or your own PNG/JPG/SVG/ASCII with size & protocol controls',
+        'Edit the JSONC before applying, try any config in a terminal, search & favorite configs',
         'Renders fastfetch’s real ANSI-coloured output on your PC, loading 4 previews at a time',
         'Source filter dropdown narrows cards by repository with live counts',
         'One-click Apply backs up ~/.config/fastfetch/config.jsonc with an Undo toast & Restore button',
@@ -640,7 +642,7 @@
   renderWorkbench('updates');
 
   /* ========================================================================
-     Slide 5: Interactive Fastfetch Gallery Showcase (63 Configs)
+     Slide 5: Interactive Fastfetch Gallery Showcase (164 Configs)
      ======================================================================== */
   const ffPresets = [
     {

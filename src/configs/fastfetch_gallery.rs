@@ -3,12 +3,15 @@
 //! colors) and one-click Apply. Community configs are pinned to an exact
 //! commit and downloaded on demand (not bundled). Every apply saves a backup
 //! under one shared ID so "Restore previous config" and the undo toast work.
+//! The logo switcher, Logo Bank, Edit, Try-in-terminal and favorites come
+//! from Fastfetch Studio (see fastfetch_studio.rs).
+use super::fastfetch_studio::{self as studio, Logo, Prepared, SharedLogo};
 use super::*;
 use serde_json::{Value, json};
 use std::{cell::RefCell, collections::HashMap, rc::Rc};
 
 const TARGET: &str = "fastfetch/config.jsonc";
-const BACKUP_ID: &str = "fastfetch-gallery";
+pub(super) const BACKUP_ID: &str = "fastfetch-gallery";
 const LOADING: &str = "Loading preview…";
 
 #[derive(Clone)]
@@ -75,7 +78,7 @@ fn items() -> Vec<Item> {
 }
 
 /// Download a pinned GitHub file as raw bytes, caching it by URL.
-fn fetch(url: &str) -> Result<Vec<u8>, String> {
+pub(super) fn fetch(url: &str) -> Result<Vec<u8>, String> {
     let raw = community::pinned_raw_url(&json!({ "url": url }))?;
     let key = glib::compute_checksum_for_string(glib::ChecksumType::Sha256, &raw)
         .ok_or("Checksum unavailable")?;
@@ -160,16 +163,16 @@ fn files(item: &Item) -> Result<Vec<(String, Vec<u8>)>, String> {
     Ok(files)
 }
 
-fn plan(item: &Item, files: Vec<(String, Vec<u8>)>) -> Result<workflow::Plan, String> {
+fn plan(name: &str, files: Vec<(String, Vec<u8>)>) -> Result<workflow::Plan, String> {
     workflow::Plan::parse(&json!({
         "id": BACKUP_ID,
-        "name": format!("Fastfetch · {}", item.name),
+        "name": format!("Fastfetch · {name}"),
         "files": files.iter().map(|(p, b)| json!({"path":p,"bytes":b})).collect::<Vec<_>>(),
         "dependencies": ["fastfetch"],
     }))
 }
 
-fn fastfetch_installed() -> bool {
+pub(super) fn fastfetch_installed() -> bool {
     std::process::Command::new("fastfetch")
         .arg("--version")
         .stdout(std::process::Stdio::null())
@@ -178,12 +181,26 @@ fn fastfetch_installed() -> bool {
         .is_ok_and(|s| s.success())
 }
 
-/// Run fastfetch with this config and return its colored text output.
-fn render(item: &Item) -> Result<(String, Option<PathBuf>), String> {
-    let files = files(item)?;
+/// The files an item writes, with the chosen logo and compatibility fixes.
+type Files = Vec<(String, Vec<u8>)>;
+
+fn prepared_files(item: &Item, logo: &Logo) -> Result<(Files, Prepared), String> {
+    let mut files = files(item)?;
+    let prepared = studio::finish(&mut files, logo)?;
+    Ok((files, prepared))
+}
+
+/// Run fastfetch with these config files and return its colored text output
+/// and the image logo (shown beside the text, since a pipe can't draw it).
+pub(super) fn render_files(
+    id: &str,
+    files: Vec<(String, Vec<u8>)>,
+    prepared: &Prepared,
+) -> Result<(String, Option<PathBuf>), String> {
     let dir = glib::user_cache_dir()
         .join("archeasy/fastfetch-gallery/preview")
-        .join(&item.id);
+        .join(id);
+    let _ = fs::remove_dir_all(&dir);
     fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let mut image = None;
     for (name, bytes) in &files {
@@ -195,7 +212,7 @@ fn render(item: &Item) -> Result<(String, Option<PathBuf>), String> {
             fs::create_dir_all(parent).map_err(|e| e.to_string())?;
         }
         write_atomic(&path, &bytes, 0o600)?;
-        if rel.ends_with(".png") {
+        if prepared.image.as_deref() == Some(name.as_str()) {
             image = Some(path);
         }
     }
@@ -368,7 +385,7 @@ fn ansi_runs(text: &str) -> Vec<(String, Style)> {
     runs
 }
 
-fn show_ansi(view: &gtk::TextView, text: &str) {
+pub(super) fn show_ansi(view: &gtk::TextView, text: &str) {
     let buffer = view.buffer();
     buffer.set_text("");
     let table = buffer.tag_table();
@@ -407,7 +424,7 @@ fn show_ansi(view: &gtk::TextView, text: &str) {
     buffer.place_cursor(&buffer.start_iter());
 }
 
-fn preview_view() -> gtk::TextView {
+pub(super) fn preview_view() -> gtk::TextView {
     let view = gtk::TextView::builder()
         .editable(false)
         .cursor_visible(false)
@@ -428,6 +445,7 @@ fn install_css() {
     if DONE.with(|d| d.replace(true)) {
         return;
     }
+    studio::install_css();
     let css = gtk::CssProvider::new();
     css.load_from_data(
         "textview.fastfetch-preview, textview.fastfetch-preview text { background-color: #11111b; color: #cdd6f4; font-size: 9pt; } textview.fastfetch-preview { border-radius: 10px; }",
@@ -441,24 +459,26 @@ fn install_css() {
     }
 }
 
-fn apply_item(
-    item: &Item,
+/// Apply config files (already downloaded and prepared), backing up the
+/// current config; offers to install fastfetch first when it's missing.
+pub(super) fn apply_ready_plan(
+    name: &str,
+    files: Vec<(String, Vec<u8>)>,
     parent: &gtk::ApplicationWindow,
     message: &gtk::Label,
-    status: &gtk::Label,
-    refresh: &gtk::Button,
 ) {
-    message.set_text(&format!("Applying {}…", item.name));
-    let item_bg = item.clone();
+    message.set_text(&format!("Applying {name}…"));
     let weak = parent.downgrade();
-    let status = status.clone();
-    let refresh = refresh.clone();
+    // Unparented helpers the shared review flow expects.
+    let status = crate::label("", "subtitle");
+    let refresh = gtk::Button::new();
     let message_done = message.clone();
-    let name = item.name.clone();
+    let name = name.to_owned();
+    let name_bg = name.clone();
     crate::system_tools::task(
         message,
         move || {
-            let plan = plan(&item_bg, files(&item_bg)?)?;
+            let plan = plan(&name_bg, files)?;
             if !fastfetch_installed() {
                 return Ok((plan, None));
             }
@@ -496,6 +516,50 @@ fn apply_item(
     );
 }
 
+#[derive(Clone, Copy)]
+enum Action {
+    Apply,
+    Edit,
+    Try,
+}
+
+/// Download and prepare an item's files with the chosen logo, then act on them.
+fn run_action(
+    action: Action,
+    item: &Item,
+    logo: &SharedLogo,
+    parent: &gtk::ApplicationWindow,
+    message: &gtk::Label,
+) {
+    message.set_text(&format!("Preparing {}…", item.name));
+    let (item_bg, chosen) = (item.clone(), logo.borrow().clone());
+    let (weak, message_done, name, id) = (
+        parent.downgrade(),
+        message.clone(),
+        item.name.clone(),
+        item.id.clone(),
+    );
+    crate::system_tools::task(
+        message,
+        move || prepared_files(&item_bg, &chosen),
+        move |(files, prepared): (Vec<(String, Vec<u8>)>, Prepared)| {
+            let Some(parent) = weak.upgrade() else {
+                return;
+            };
+            message_done.set_text(&prepared.notes.join(" "));
+            match action {
+                Action::Apply => apply_ready_plan(&name, files, &parent, &message_done),
+                Action::Edit => studio::edit_dialog(&parent, &name, files, &message_done),
+                Action::Try => {
+                    if let Err(e) = studio::try_in_terminal(&id, &files) {
+                        message_done.set_text(&format!("Could not open a terminal: {e}"));
+                    }
+                }
+            }
+        },
+    );
+}
+
 pub fn page(parent: &gtk::ApplicationWindow) -> gtk::Box {
     install_css();
     let page = gtk::Box::new(gtk::Orientation::Vertical, 12);
@@ -509,10 +573,11 @@ pub fn page(parent: &gtk::ApplicationWindow) -> gtk::Box {
     let message = crate::label("", "subtitle");
     message.set_wrap(true);
     message.set_selectable(true);
-    // Unparented helpers the shared review flow expects.
-    let status = crate::label("", "subtitle");
-    let refresh = gtk::Button::new();
     let bar = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+    let search = gtk::SearchEntry::new();
+    search.set_placeholder_text(Some("Search configs"));
+    search.set_hexpand(true);
+    bar.append(&search);
     let restore = gtk::Button::with_label("Restore previous config");
     let msg = message.clone();
     restore.connect_clicked(move |_| match latest_backup(BACKUP_ID, &backups_dir()) {
@@ -532,9 +597,16 @@ pub fn page(parent: &gtk::ApplicationWindow) -> gtk::Box {
     page.append(&bar);
     page.append(&message);
 
+    // Logo switcher (from Fastfetch Studio); its choice is used by Apply.
+    let logo: SharedLogo = Rc::new(RefCell::new(Logo::Keep));
     let list = gtk::Box::new(gtk::Orientation::Vertical, 14);
+    list.append(&studio::panel(parent, logo.clone()));
+
+    let favorites = Rc::new(RefCell::new(studio::favorites()));
     let mut pending: Vec<(Item, gtk::TextView, gtk::Picture)> = vec![];
-    let mut sections: Vec<(String, gtk::Widget)> = vec![];
+    // (group, item id, search text, card) and (group, heading).
+    let mut cards: Vec<(String, String, String, gtk::Widget)> = vec![];
+    let mut headings: Vec<(String, gtk::Widget)> = vec![];
     let mut groups: Vec<String> = vec![];
     for item in items() {
         if groups.last() != Some(&item.group) {
@@ -543,11 +615,44 @@ pub fn page(parent: &gtk::ApplicationWindow) -> gtk::Box {
             heading.set_margin_top(8);
             heading.set_halign(gtk::Align::Start);
             list.append(&heading);
-            sections.push((item.group.clone(), heading.upcast()));
+            headings.push((item.group.clone(), heading.upcast()));
         }
         let card = gtk::Box::new(gtk::Orientation::Vertical, 8);
         card.add_css_class("card");
-        card.append(&crate::label(&item.name, "name"));
+        let title = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+        let name = crate::label(&item.name, "name");
+        name.set_hexpand(true);
+        name.set_halign(gtk::Align::Start);
+        title.append(&name);
+        let star = gtk::ToggleButton::new();
+        star.add_css_class("flat");
+        let set_star = |star: &gtk::ToggleButton| {
+            let on = star.is_active();
+            star.set_icon_name(if on {
+                "starred-symbolic"
+            } else {
+                "non-starred-symbolic"
+            });
+            star.set_tooltip_text(Some(if on {
+                "Remove from favorites"
+            } else {
+                "Add to favorites"
+            }));
+        };
+        star.set_active(favorites.borrow().contains(&item.id));
+        set_star(&star);
+        let (id, favs) = (item.id.clone(), favorites.clone());
+        star.connect_toggled(move |star| {
+            set_star(star);
+            studio::set_favorite(&id, star.is_active());
+            if star.is_active() {
+                favs.borrow_mut().insert(id.clone());
+            } else {
+                favs.borrow_mut().remove(&id);
+            }
+        });
+        title.append(&star);
+        card.append(&title);
         let desc = crate::label(&item.description, "subtitle");
         desc.set_wrap(true);
         card.append(&desc);
@@ -574,48 +679,89 @@ pub fn page(parent: &gtk::ApplicationWindow) -> gtk::Box {
         );
         card.append(&preview);
         let actions = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-        let apply = gtk::Button::with_label("Apply");
-        apply.add_css_class("suggested-action");
-        let weak = parent.downgrade();
-        let (it, m, s, r) = (
-            item.clone(),
-            message.clone(),
-            status.clone(),
-            refresh.clone(),
-        );
-        apply.connect_clicked(move |_| {
-            if let Some(parent) = weak.upgrade() {
-                apply_item(&it, &parent, &m, &s, &r);
+        for (label, action, tooltip) in [
+            (
+                "Apply",
+                Action::Apply,
+                "Use this config, with your logo choice, and back up the current one",
+            ),
+            (
+                "Edit…",
+                Action::Edit,
+                "Change the JSONC by hand before applying it",
+            ),
+            (
+                "Try in terminal",
+                Action::Try,
+                "Run it in a terminal without applying, image logos included",
+            ),
+        ] {
+            let button = gtk::Button::with_label(label);
+            button.set_tooltip_text(Some(tooltip));
+            if matches!(action, Action::Apply) {
+                button.add_css_class("suggested-action");
             }
-        });
-        actions.append(&apply);
+            let weak = parent.downgrade();
+            let (it, logo, m) = (item.clone(), logo.clone(), message.clone());
+            button.connect_clicked(move |_| {
+                if let Some(parent) = weak.upgrade() {
+                    run_action(action, &it, &logo, &parent, &m);
+                }
+            });
+            actions.append(&button);
+        }
         if let Some(url) = &item.url {
             actions.append(&gtk::LinkButton::with_label(url, "Source ↗"));
         }
         card.append(&actions);
         list.append(&card);
-        sections.push((item.group.clone(), card.upcast()));
+        cards.push((
+            item.group.clone(),
+            item.id.clone(),
+            format!("{} {} {}", item.name, item.description, item.group).to_lowercase(),
+            card.upcast(),
+        ));
         pending.push((item, view, picture));
     }
 
-    // Source filter, shown in the top bar.
-    let mut choices = vec!["All sources".to_owned()];
+    // Source filter (with Favorites), shown in the top bar with search.
+    let mut choices = vec![
+        format!("All sources ({})", cards.len()),
+        "★ Favorites".to_owned(),
+    ];
     choices.extend(groups.iter().map(|g| {
-        let count = sections
-            .iter()
-            .filter(|(group, w)| group == g && w.has_css_class("card"))
-            .count();
+        let count = cards.iter().filter(|(group, ..)| group == g).count();
         format!("{g} ({count})")
     }));
     let filter =
         gtk::DropDown::from_strings(&choices.iter().map(String::as_str).collect::<Vec<_>>());
     filter.set_widget_name("fastfetch-source-filter");
-    filter.connect_selected_notify(move |filter| {
-        let selected = filter.selected() as usize;
-        for (group, widget) in &sections {
-            widget.set_visible(selected == 0 || groups.get(selected - 1) == Some(group));
-        }
-    });
+    let refilter: Rc<dyn Fn()> = {
+        let (filter, search, favorites) = (filter.clone(), search.clone(), favorites.clone());
+        Rc::new(move || {
+            let selected = filter.selected() as usize;
+            let query = search.text().to_lowercase();
+            let mut shown = std::collections::HashSet::new();
+            for (group, id, text, card) in &cards {
+                let visible = match selected {
+                    0 => true,
+                    1 => favorites.borrow().contains(id),
+                    n => groups.get(n - 2) == Some(group),
+                } && query.split_whitespace().all(|word| text.contains(word));
+                card.set_visible(visible);
+                if visible {
+                    shown.insert(group.clone());
+                }
+            }
+            for (group, heading) in &headings {
+                heading.set_visible(shown.contains(group));
+            }
+        })
+    };
+    let r = refilter.clone();
+    filter.connect_selected_notify(move |_| r());
+    let r = refilter.clone();
+    search.connect_search_changed(move |_| r());
     bar.prepend(&filter);
 
     page.append(
@@ -659,7 +805,10 @@ fn next_preview(queue: Queue) {
     let errors_done = errors.clone();
     crate::system_tools::task_with_finish(
         &errors,
-        move || render(&item),
+        move || {
+            let (files, prepared) = prepared_files(&item, &Logo::Keep)?;
+            render_files(&item.id, files, &prepared)
+        },
         move |(text, image): (String, Option<PathBuf>)| {
             if text.trim().is_empty() {
                 shown
@@ -706,7 +855,7 @@ mod tests {
                 assert!(
                     item.replace
                         .iter()
-                        .any(|(_, to)| to.ends_with(target.as_str()))
+                        .any(|(_, to)| to.contains(target.as_str()))
                 );
             }
         }
@@ -730,7 +879,7 @@ mod tests {
             (TARGET.to_owned(), config),
             (item.extras[0].1.clone(), b"\x89PNG fake".to_vec()),
         ];
-        let backup = apply_plan(&plan(&item, files).unwrap(), &root, &backups).unwrap();
+        let backup = apply_plan(&plan(&item.name, files).unwrap(), &root, &backups).unwrap();
         let written = fs::read_to_string(root.join("fastfetch/config.jsonc")).unwrap();
         assert!(written.contains(&format!("{}/fastfetch/image/image.png", root.display())));
         assert_eq!(
@@ -821,6 +970,24 @@ mod tests {
             filter.set_selected(index.parse().unwrap());
             let start = std::time::Instant::now();
             while start.elapsed() < std::time::Duration::from_secs(2) {
+                ctx.iteration(false);
+                std::thread::sleep(std::time::Duration::from_millis(10));
+            }
+        }
+        if let Ok(mode) = std::env::var("ARCHEASY_LOGO_MODE")
+            && let Some(panel) = all
+                .iter()
+                .find(|w| w.widget_name() == "fastfetch-logo-panel")
+                .and_then(|w| w.downcast_ref::<gtk::Expander>())
+        {
+            panel.set_expanded(true);
+            let mut inner = vec![];
+            walk(panel.upcast_ref(), &mut inner);
+            if let Some(dropdown) = inner.iter().find_map(|w| w.downcast_ref::<gtk::DropDown>()) {
+                dropdown.set_selected(mode.parse().unwrap());
+            }
+            let start = std::time::Instant::now();
+            while start.elapsed() < std::time::Duration::from_secs(8) {
                 ctx.iteration(false);
                 std::thread::sleep(std::time::Duration::from_millis(10));
             }

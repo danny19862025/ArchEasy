@@ -604,5 +604,1679 @@
         "description": "8 modules: OS, kernel, shell, uptime, WM, memory, disk and 1 more."
       }
     ]
+  },
+  {
+    "group": "HyDE-Project/HyDE",
+    "repo": "https://github.com/HyDE-Project/HyDE",
+    "entries": [
+      {
+        "id": "fastfetch-hyde-config",
+        "name": "HyDE · Config",
+        "url": "https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.local/share/fastfetch/presets/hyde/config.jsonc",
+        "description": "14 modules: command, chassis, OS, kernel, packages, display, terminal and 7 more."
+      },
+      {
+        "id": "fastfetch-hyde-lierb",
+        "name": "HyDE · LierB",
+        "url": "https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.local/share/fastfetch/presets/hyde/lierb.jsonc",
+        "description": "17 modules: OS, kernel, packages, shell, WM, wmtheme, icons and 10 more."
+      },
+      {
+        "id": "fastfetch-hyde-xero",
+        "name": "HyDE · Xero",
+        "url": "https://github.com/HyDE-Project/HyDE/blob/cc824554ac63417d58253ea6764dc0045d963dce/Configs/.local/share/fastfetch/presets/hyde/xero.jsonc",
+        "description": "13 modules: kernel, host, memory, CPU, GPU, wmtheme, shell and 6 more."
+      }
+    ]
+  },
+  {
+    "group": "m3tozz/FastCat",
+    "repo": "https://github.com/m3tozz/FastCat",
+    "entries": [
+      {
+        "id": "fastfetch-fastcat-large-anchor",
+        "name": "FastCat · Anchor (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Anchor/fastfetch/config.jsonc",
+        "description": "ASCII art logo anchor.txt. 14 modules: OS, host, kernel, uptime, packages, shell, display and 7 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Anchor/fastfetch/anchor.txt",
+            "target": "fastfetch/anchor.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/anchor.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/anchor.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-anime-boy",
+        "name": "FastCat · Anime Boy (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Anime-Boy/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 14 modules: OS, kernel, packages, shell, terminal, WM, cursor and 7 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Anime-Boy/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-anime-girl",
+        "name": "FastCat · Anime Girl (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Anime-Girl/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 16 modules: OS, kernel, packages, shell, WM, wmtheme, icons and 9 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Anime-Girl/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-arch",
+        "name": "FastCat · Arch (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Arch/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 13 modules: OS, kernel, packages, shell, terminal, WM, cursor and 6 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Arch/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"$HOME/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-arthur-morgan-hat",
+        "name": "FastCat · Arthur Morgan hat (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Arthur-Morgan-hat/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 14 modules: OS, kernel, uptime, packages, DE, WM, terminal and 7 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Arthur-Morgan-hat/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-batman",
+        "name": "FastCat · BatMan (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/BatMan/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 14 modules: OS, kernel, packages, shell, terminal, WM, cursor and 7 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/BatMan/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-bulla-cachy",
+        "name": "FastCat · Bulla Cachy (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Bulla-Cachy/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 18 modules: OS, kernel, uptime, packages, shell, terminal, terminalfont and 11 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Bulla-Cachy/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-casual",
+        "name": "FastCat · Casual (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Casual/fastfetch/config.jsonc",
+        "description": "24 modules: host, CPU, GPU, memory, swap, disk, OS and 17 more."
+      },
+      {
+        "id": "fastfetch-fastcat-large-cat",
+        "name": "FastCat · Cat (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Cat/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 15 modules: OS, kernel, packages, shell, terminal, DE, GPU and 8 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Cat/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-deadpool",
+        "name": "FastCat · DeadPool (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/DeadPool/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 17 modules: host, CPU, GPU, disk, memory, swap, OS and 10 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/DeadPool/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-death",
+        "name": "FastCat · Death (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Death/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 15 modules: host, CPU, GPU, memory, disk, OS, kernel and 8 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Death/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-fedora",
+        "name": "FastCat · Fedora (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Fedora/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 12 modules: OS, kernel, packages, shell, terminal, WM, cursor and 5 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Fedora/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"$HOME/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-groups",
+        "name": "FastCat · Groups (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Groups/fastfetch/config.jsonc",
+        "description": "17 modules: OS, kernel, packages, shell, WM, wmtheme, icons and 10 more."
+      },
+      {
+        "id": "fastfetch-fastcat-large-home",
+        "name": "FastCat · Home (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Home/fastfetch/config.jsonc",
+        "description": "11 modules: uptime, OS, kernel, DE, terminal, shell, CPU and 4 more."
+      },
+      {
+        "id": "fastfetch-fastcat-large-hyprland",
+        "name": "FastCat · Hyprland (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Hyprland/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 17 modules: OS, kernel, packages, shell, WM, wmtheme, icons and 10 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Hyprland/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"$HOME/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-jurassic",
+        "name": "FastCat · Jurassic (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Jurassic/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 11 modules: OS, kernel, packages, shell, terminal, DE, GPU and 4 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Jurassic/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-kaviani-derafsh",
+        "name": "FastCat · Kaviani Derafsh (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Kaviani-Derafsh/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 13 modules: OS, kernel, uptime, packages, DE, WM, terminal and 6 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Kaviani-Derafsh/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-luffy",
+        "name": "FastCat · Luffy (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Luffy/fastfetch/config.jsonc",
+        "description": "ASCII art logo luffy.txt. 18 modules: OS, kernel, uptime, packages, shell, terminal, terminalfont and 11 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Luffy/fastfetch/luffy.txt",
+            "target": "fastfetch/luffy.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/luffy.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/luffy.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-metocat",
+        "name": "FastCat · MetoCat (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/MetoCat/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 15 modules: host, CPU, GPU, memory, disk, OS, kernel and 8 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/MetoCat/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-origami",
+        "name": "FastCat · Origami (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Origami/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 16 modules: OS, kernel, packages, shell, terminal, DE, CPU and 9 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Origami/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-pentagram",
+        "name": "FastCat · Pentagram (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Pentagram/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 10 modules: OS, kernel, packages, terminal, WM, display, CPU and 3 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Pentagram/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"$HOME/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-rose",
+        "name": "FastCat · Rose (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Rose/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 9 modules: OS, kernel, packages, shell, terminal, WM, uptime and 2 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Rose/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"$HOME/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-saturn",
+        "name": "FastCat · Saturn (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Saturn/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 12 modules: OS, kernel, packages, shell, terminal, WM, cursor and 5 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Saturn/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-scorpion",
+        "name": "FastCat · Scorpion (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Scorpion/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 10 modules: OS, kernel, packages, terminal, WM, display, CPU and 3 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Scorpion/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"$HOME/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-shiraz-linux",
+        "name": "FastCat · Shiraz Linux (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Shiraz-Linux/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 14 modules: OS, kernel, uptime, packages, DE, WM, terminal and 7 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Shiraz-Linux/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-shiraztux",
+        "name": "FastCat · ShirazTux (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/ShirazTux/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 14 modules: OS, kernel, uptime, packages, DE, WM, terminal and 7 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/ShirazTux/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-simpsons",
+        "name": "FastCat · Simpsons (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Simpsons/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 18 modules: OS, kernel, packages, shell, terminal, DE, CPU and 11 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Simpsons/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-spider-man",
+        "name": "FastCat · Spider Man (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Spider-Man/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 16 modules: OS, kernel, packages, shell, terminal, DE, GPU and 9 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Spider-Man/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-stars",
+        "name": "FastCat · Stars (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Stars/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 15 modules: OS, kernel, packages, shell, terminal, DE, GPU and 8 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Stars/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-superman",
+        "name": "FastCat · Superman (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Superman/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 15 modules: OS, kernel, packages, shell, terminal, DE, CPU and 8 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Superman/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-suse-icons",
+        "name": "FastCat · Suse Icons (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Suse-Icons/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 10 modules: OS, kernel, packages, terminal, WM, host, CPU and 3 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Suse-Icons/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"$HOME/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-thelead",
+        "name": "FastCat · TheLead (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/TheLead/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 14 modules: OS, kernel, uptime, packages, DE, WM, terminal and 7 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/TheLead/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-triangle",
+        "name": "FastCat · Triangle (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Triangle/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 10 modules: OS, kernel, packages, shell, WM, wmtheme, icons and 3 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Triangle/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"$HOME/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-yandere-girl",
+        "name": "FastCat · Yandere Girl (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Yandere-Girl/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 13 modules: OS, kernel, uptime, packages, DE, WM, wmtheme and 6 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Yandere-Girl/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"$HOME/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-large-zenith-hum",
+        "name": "FastCat · Zenith Hum (Large)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Zenith-Hum/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 8 modules: OS, kernel, uptime, CPU, GPU, memory, disk and 1 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Zenith-Hum/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-small-arch",
+        "name": "FastCat · Arch (Small)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Arch/fastfetch/config.jsonc",
+        "description": "6 modules: OS, kernel, host, packages, uptime, memory."
+      },
+      {
+        "id": "fastfetch-fastcat-small-blocks",
+        "name": "FastCat · Blocks (Small)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Blocks/fastfetch/config.jsonc",
+        "description": "7 modules: OS, kernel, shell, packages, WM, CPU, memory."
+      },
+      {
+        "id": "fastfetch-fastcat-small-bunny",
+        "name": "FastCat · Bunny (Small)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Bunny/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 3 modules: OS, shell, WM.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Bunny/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"$HOME/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-small-cat",
+        "name": "FastCat · Cat (Small)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Cat/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 8 modules: OS, kernel, packages, shell, terminal, WM, uptime and 1 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Cat/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"$HOME/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-small-cocktail",
+        "name": "FastCat · Cocktail (Small)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Cocktail/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 5 modules: OS, WM, CPU, GPU, memory.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Cocktail/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-small-coffee",
+        "name": "FastCat · Coffee (Small)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Coffee/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 5 modules: OS, kernel, packages, shell, WM.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Coffee/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"$HOME/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-small-duck",
+        "name": "FastCat · Duck (Small)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Duck/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 5 modules: OS, WM, CPU, GPU, memory.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Duck/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-small-fancy_love",
+        "name": "FastCat · Fancy love (Small)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Fancy_love/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 8 modules: OS, kernel, uptime, packages, CPU, memory, disk and 1 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Fancy_love/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"$HOME/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-small-fast-snail",
+        "name": "FastCat · Fast Snail (Small)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Fast-Snail/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 5 modules: OS, kernel, packages, shell, wmtheme.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Fast-Snail/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-small-genhode",
+        "name": "FastCat · Genhode (Small)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Genhode/fastfetch/config.jsonc",
+        "description": "12 modules: OS, kernel, uptime, packages, WM, terminal, CPU and 5 more."
+      },
+      {
+        "id": "fastfetch-fastcat-small-giraffe",
+        "name": "FastCat · Giraffe (Small)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Giraffe/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 7 modules: OS, kernel, packages, shell, wmtheme, uptime, datetime.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Giraffe/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-small-grafitti",
+        "name": "FastCat · Grafitti (Small)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Grafitti/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 7 modules: OS, kernel, packages, shell, wmtheme, uptime, datetime.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Grafitti/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-small-metospace",
+        "name": "FastCat · MetoSpace (Small)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/MetoSpace/fastfetch/config.jsonc",
+        "description": "6 modules: OS, kernel, packages, shell, terminal, WM."
+      },
+      {
+        "id": "fastfetch-fastcat-small-minimal",
+        "name": "FastCat · Minimal (Small)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Minimal/fastfetch/config.jsonc",
+        "description": "6 modules: OS, kernel, packages, shell, terminal, WM."
+      },
+      {
+        "id": "fastfetch-fastcat-small-owl",
+        "name": "FastCat · OWL (Small)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/OWL/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 7 modules: OS, kernel, packages, shell, wmtheme, uptime, datetime.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/OWL/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-small-palm",
+        "name": "FastCat · Palm (Small)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Palm/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 5 modules: OS, WM, CPU, GPU, memory.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Palm/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-small-robo-dog",
+        "name": "FastCat · Robo Dog (Small)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Robo-Dog/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 9 modules: OS, WM, CPU, GPU, memory, wmtheme, DE and 2 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Robo-Dog/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-small-sheriff",
+        "name": "FastCat · Sheriff (Small)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Sheriff/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 5 modules: OS, kernel, packages, shell, wmtheme.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Sheriff/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-small-simple",
+        "name": "FastCat · Simple (Small)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Simple/fastfetch/config.jsonc",
+        "description": "9 modules: host, OS, kernel, uptime, packages, CPU, memory and 2 more."
+      },
+      {
+        "id": "fastfetch-fastcat-small-tie-fighter",
+        "name": "FastCat · Tie Fighter (Small)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Tie-Fighter/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 13 modules: OS, kernel, uptime, packages, DE, WM, terminal and 6 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Tie-Fighter/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-small-wave",
+        "name": "FastCat · Wave (Small)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Wave/fastfetch/config.jsonc",
+        "description": "ASCII art logo ascii.txt. 8 modules: OS, kernel, CPU, GPU, memory, shell, WM and 1 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Wave/fastfetch/ascii.txt",
+            "target": "fastfetch/ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"$HOME/.config/fastfetch/ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-visuals-agk_clan",
+        "name": "FastCat · Agk Clan (Visuals)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/agk_clan/fastfetch/config.jsonc",
+        "description": "Image logo agk_clan.icon. 14 modules: command, chassis, OS, kernel, packages, display, terminal and 7 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/agk_clan/fastfetch/agk_clan.icon",
+            "target": "fastfetch/agk_clan.icon"
+          }
+        ],
+        "replace": [
+          [
+            "\"agk_clan.icon\"",
+            "\"__CONFIG_DIR__/fastfetch/agk_clan.icon\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-visuals-aisaka",
+        "name": "FastCat · Aisaka (Visuals)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/aisaka/fastfetch/config.jsonc",
+        "description": "Image logo aisaka.icon. 14 modules: command, chassis, OS, kernel, packages, display, terminal and 7 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/aisaka/fastfetch/aisaka.icon",
+            "target": "fastfetch/aisaka.icon"
+          }
+        ],
+        "replace": [
+          [
+            "\"aisaka.icon\"",
+            "\"__CONFIG_DIR__/fastfetch/aisaka.icon\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-visuals-cat_scratch",
+        "name": "FastCat · Cat Scratch (Visuals)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/cat_scratch/fastfetch/config.jsonc",
+        "description": "Image logo logo.png. 16 modules: OS, board, kernel, uptime, packages, DE, WM and 9 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/cat_scratch/fastfetch/logo.png",
+            "target": "fastfetch/logo.png"
+          }
+        ],
+        "replace": [
+          [
+            "\"logo.png\"",
+            "\"__CONFIG_DIR__/fastfetch/logo.png\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-visuals-creepy-pumpkin",
+        "name": "FastCat · Creepy Pumpkin (Visuals)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/Creepy-Pumpkin/fastfetch/config.jsonc",
+        "description": "Image logo pumpkin.png. 19 modules: OS, kernel, packages, shell, DE, WM, lm and 12 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/Creepy-Pumpkin/fastfetch/pumpkin.png",
+            "target": "fastfetch/pumpkin.png"
+          }
+        ],
+        "replace": [
+          [
+            "\"pumpkin.png\"",
+            "\"__CONFIG_DIR__/fastfetch/pumpkin.png\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-visuals-dragon",
+        "name": "FastCat · Dragon (Visuals)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/Dragon/fastfetch/config.jsonc",
+        "description": "Image logo dragon.png. 16 modules: OS, kernel, uptime, packages, locale, shell, terminal and 9 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/Dragon/fastfetch/dragon.png",
+            "target": "fastfetch/dragon.png"
+          }
+        ],
+        "replace": [
+          [
+            "\"dragon.png\"",
+            "\"__CONFIG_DIR__/fastfetch/dragon.png\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-visuals-dragonball",
+        "name": "FastCat · Dragonball (Visuals)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/Dragonball/fastfetch/config.jsonc",
+        "description": "Image logo goku.png. 22 modules: OS, kernel, packages, shell, DE, WM, lm and 15 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/Dragonball/fastfetch/goku.png",
+            "target": "fastfetch/goku.png"
+          }
+        ],
+        "replace": [
+          [
+            "\"goku.png\"",
+            "\"__CONFIG_DIR__/fastfetch/goku.png\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-visuals-fluid_nature",
+        "name": "FastCat · Fluid Nature (Visuals)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/fluid_nature/fastfetch/config.jsonc",
+        "description": "Image logo fluid_nature.png. 15 modules: OS, kernel, uptime, packages, host, CPU, GPU and 8 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/fluid_nature/fastfetch/fluid_nature.png",
+            "target": "fastfetch/fluid_nature.png"
+          }
+        ],
+        "replace": [
+          [
+            "\"fluid_nature.png\"",
+            "\"__CONFIG_DIR__/fastfetch/fluid_nature.png\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-visuals-geass",
+        "name": "FastCat · Geass (Visuals)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/geass/fastfetch/config.jsonc",
+        "description": "Image logo geass.icon. 14 modules: command, chassis, OS, kernel, packages, display, terminal and 7 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/geass/fastfetch/geass.icon",
+            "target": "fastfetch/geass.icon"
+          }
+        ],
+        "replace": [
+          [
+            "\"geass.icon\"",
+            "\"__CONFIG_DIR__/fastfetch/geass.icon\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-visuals-gruvbox",
+        "name": "FastCat · Gruvbox (Visuals)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/Gruvbox/fastfetch/config.jsonc",
+        "description": "Image logo logo.png. 13 modules: OS, kernel, uptime, command, packages, DE, WM and 6 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/Gruvbox/fastfetch/logo.png",
+            "target": "fastfetch/logo.png"
+          }
+        ],
+        "replace": [
+          [
+            "\"logo.png\"",
+            "\"__CONFIG_DIR__/fastfetch/logo.png\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-visuals-hyprland",
+        "name": "FastCat · Hyprland (Visuals)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/hyprland/fastfetch/config.jsonc",
+        "description": "Image logo hyprland.icon. 14 modules: command, chassis, OS, kernel, packages, display, terminal and 7 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/hyprland/fastfetch/hyprland.icon",
+            "target": "fastfetch/hyprland.icon"
+          }
+        ],
+        "replace": [
+          [
+            "\"hyprland.icon\"",
+            "\"__CONFIG_DIR__/fastfetch/hyprland.icon\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-visuals-loli",
+        "name": "FastCat · Loli (Visuals)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/loli/fastfetch/config.jsonc",
+        "description": "Image logo loli.icon. 14 modules: command, chassis, OS, kernel, packages, display, terminal and 7 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/loli/fastfetch/loli.icon",
+            "target": "fastfetch/loli.icon"
+          }
+        ],
+        "replace": [
+          [
+            "\"loli.icon\"",
+            "\"__CONFIG_DIR__/fastfetch/loli.icon\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-visuals-one-piece",
+        "name": "FastCat · One Piece (Visuals)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/One-Piece/fastfetch/config.jsonc",
+        "description": "Image logo image.png. 22 modules: OS, kernel, packages, shell, DE, WM, lm and 15 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/One-Piece/fastfetch/image.png",
+            "target": "fastfetch/image.png"
+          }
+        ],
+        "replace": [
+          [
+            "\"image.png\"",
+            "\"__CONFIG_DIR__/fastfetch/image.png\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-visuals-phoenix",
+        "name": "FastCat · Phoenix (Visuals)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/Phoenix/fastfetch/config.jsonc",
+        "description": "Image logo logo.png. 13 modules: OS, kernel, command, uptime, packages, CPU, GPU and 6 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/Phoenix/fastfetch/logo.png",
+            "target": "fastfetch/logo.png"
+          }
+        ],
+        "replace": [
+          [
+            "\"logo.png\"",
+            "\"__CONFIG_DIR__/fastfetch/logo.png\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-visuals-pochita",
+        "name": "FastCat · Pochita (Visuals)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/pochita/fastfetch/config.jsonc",
+        "description": "Image logo pochita.icon. 14 modules: command, chassis, OS, kernel, packages, display, terminal and 7 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/pochita/fastfetch/pochita.icon",
+            "target": "fastfetch/pochita.icon"
+          }
+        ],
+        "replace": [
+          [
+            "\"pochita.icon\"",
+            "\"__CONFIG_DIR__/fastfetch/pochita.icon\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-visuals-rei_ayanami",
+        "name": "FastCat · Rei Ayanami (Visuals)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/Rei_Ayanami/fastfetch/config.jsonc",
+        "description": "Image logo rei.png. 16 modules: OS, kernel, packages, shell, WM, lm, wmtheme and 9 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/Rei_Ayanami/fastfetch/rei.png",
+            "target": "fastfetch/rei.png"
+          }
+        ],
+        "replace": [
+          [
+            "\"rei.png\"",
+            "\"__CONFIG_DIR__/fastfetch/rei.png\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-visuals-ryuzaki",
+        "name": "FastCat · Ryuzaki (Visuals)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/ryuzaki/fastfetch/config.jsonc",
+        "description": "Image logo ryuzaki.icon. 14 modules: command, chassis, OS, kernel, packages, display, terminal and 7 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/ryuzaki/fastfetch/ryuzaki.icon",
+            "target": "fastfetch/ryuzaki.icon"
+          }
+        ],
+        "replace": [
+          [
+            "\"ryuzaki.icon\"",
+            "\"__CONFIG_DIR__/fastfetch/ryuzaki.icon\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-fastcat-visuals-xenia",
+        "name": "FastCat · Xenia (Visuals)",
+        "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/Xenia/fastfetch/config.jsonc",
+        "description": "Image logo image.png. 22 modules: OS, kernel, packages, shell, DE, WM, lm and 15 more.",
+        "files": [
+          {
+            "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/Xenia/fastfetch/image.png",
+            "target": "fastfetch/image.png"
+          }
+        ],
+        "replace": [
+          [
+            "\"image.png\"",
+            "\"__CONFIG_DIR__/fastfetch/image.png\""
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "group": "jan-rex/my-fastfetch-config",
+    "repo": "https://github.com/jan-rex/my-fastfetch-config",
+    "entries": [
+      {
+        "id": "fastfetch-janrex-boxes-logo",
+        "name": "jan-rex · Boxes Logo",
+        "url": "https://github.com/jan-rex/my-fastfetch-config/blob/270a29349447c8e64fda8e17d9b832b8f6c6cd28/fastfetch/boxes_logo.jsonc",
+        "description": "16 modules: users, datetime, host, OS, kernel, uptime, CPU and 9 more."
+      },
+      {
+        "id": "fastfetch-janrex-boxes-logo-text-ansi-shadow",
+        "name": "jan-rex · Boxes Text Logo Ansi Shadow",
+        "url": "https://github.com/jan-rex/my-fastfetch-config/blob/270a29349447c8e64fda8e17d9b832b8f6c6cd28/fastfetch/boxes_logo_text_ansi_shadow.jsonc",
+        "description": "ASCII art logo logo_text_ansi-shadow.txt. 16 modules: users, datetime, host, OS, kernel, uptime, CPU and 9 more.",
+        "files": [
+          {
+            "url": "https://github.com/jan-rex/my-fastfetch-config/blob/270a29349447c8e64fda8e17d9b832b8f6c6cd28/fastfetch/logo_text_ansi-shadow.txt",
+            "target": "fastfetch/logo_text_ansi-shadow.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"$HOME/.config/fastfetch/logo_text_ansi-shadow.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/logo_text_ansi-shadow.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-janrex-boxes-logo-text-bloody",
+        "name": "jan-rex · Boxes Text Logo Bloody",
+        "url": "https://github.com/jan-rex/my-fastfetch-config/blob/270a29349447c8e64fda8e17d9b832b8f6c6cd28/fastfetch/boxes_logo_text_bloody.jsonc",
+        "description": "ASCII art logo logo_text_bloody.txt. 16 modules: users, datetime, host, OS, kernel, uptime, CPU and 9 more.",
+        "files": [
+          {
+            "url": "https://github.com/jan-rex/my-fastfetch-config/blob/270a29349447c8e64fda8e17d9b832b8f6c6cd28/fastfetch/logo_text_bloody.txt",
+            "target": "fastfetch/logo_text_bloody.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"$HOME/.config/fastfetch/logo_text_bloody.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/logo_text_bloody.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-janrex-boxes-logo-text-blurvision-ascii",
+        "name": "jan-rex · Boxes Text Logo Blurvision Ascii",
+        "url": "https://github.com/jan-rex/my-fastfetch-config/blob/270a29349447c8e64fda8e17d9b832b8f6c6cd28/fastfetch/boxes_logo_text_blurvision-ascii.jsonc",
+        "description": "ASCII art logo logo_text_blurvision-ascii.txt. 16 modules: users, datetime, host, OS, kernel, uptime, CPU and 9 more.",
+        "files": [
+          {
+            "url": "https://github.com/jan-rex/my-fastfetch-config/blob/270a29349447c8e64fda8e17d9b832b8f6c6cd28/fastfetch/logo_text_blurvision-ascii.txt",
+            "target": "fastfetch/logo_text_blurvision-ascii.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"$HOME/.config/fastfetch/logo_text_blurvision-ascii.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/logo_text_blurvision-ascii.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-janrex-boxes-nologo",
+        "name": "jan-rex · Boxes Nologo",
+        "url": "https://github.com/jan-rex/my-fastfetch-config/blob/270a29349447c8e64fda8e17d9b832b8f6c6cd28/fastfetch/boxes_nologo.jsonc",
+        "description": "16 modules: users, datetime, host, OS, kernel, uptime, CPU and 9 more."
+      }
+    ]
+  },
+  {
+    "group": "HANCORE-linux/fetch-logos",
+    "repo": "https://github.com/HANCORE-linux/fetch-logos",
+    "entries": [
+      {
+        "id": "fastfetch-hancore-arch",
+        "name": "HANCORE · Arch",
+        "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/config/arch.jsonc",
+        "description": "Image logo arch.png. 7 modules: command, WM, terminal, packages, uptime, GPU, display.",
+        "files": [
+          {
+            "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/marks/arch.png",
+            "target": "fastfetch/marks/arch.png"
+          }
+        ],
+        "replace": [
+          [
+            "\"type\": \"command-raw\",\n    \"source\": \"~/.local/share/fetch-logos/bin/pixelmark logo\"",
+            "\"type\": \"auto\",\n    \"source\": \"__CONFIG_DIR__/fastfetch/marks/arch.png\",\n    \"width\": 24"
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-hancore-cachyos",
+        "name": "HANCORE · CachyOS",
+        "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/config/cachyos.jsonc",
+        "description": "Image logo cachyos.png. 7 modules: command, WM, terminal, packages, uptime, GPU, display.",
+        "files": [
+          {
+            "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/marks/cachyos.png",
+            "target": "fastfetch/marks/cachyos.png"
+          }
+        ],
+        "replace": [
+          [
+            "\"type\": \"command-raw\",\n    \"source\": \"~/.local/share/fetch-logos/bin/pixelmark logo\"",
+            "\"type\": \"auto\",\n    \"source\": \"__CONFIG_DIR__/fastfetch/marks/cachyos.png\",\n    \"width\": 24"
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-hancore-nixos",
+        "name": "HANCORE · NixOS",
+        "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/config/nixos.jsonc",
+        "description": "Image logo nixos.png. 7 modules: command, WM, terminal, packages, uptime, GPU, display.",
+        "files": [
+          {
+            "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/marks/nixos.png",
+            "target": "fastfetch/marks/nixos.png"
+          }
+        ],
+        "replace": [
+          [
+            "\"type\": \"command-raw\",\n    \"source\": \"~/.local/share/fetch-logos/bin/pixelmark logo\"",
+            "\"type\": \"auto\",\n    \"source\": \"__CONFIG_DIR__/fastfetch/marks/nixos.png\",\n    \"width\": 24"
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-hancore-omarchy",
+        "name": "HANCORE · Omarchy",
+        "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/config/omarchy.jsonc",
+        "description": "Image logo omarchy.png. 7 modules: command, WM, terminal, packages, uptime, GPU, display.",
+        "files": [
+          {
+            "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/marks/omarchy.png",
+            "target": "fastfetch/marks/omarchy.png"
+          }
+        ],
+        "replace": [
+          [
+            "\"type\": \"command-raw\",\n    \"source\": \"~/.local/share/fetch-logos/bin/pixelmark logo\"",
+            "\"type\": \"auto\",\n    \"source\": \"__CONFIG_DIR__/fastfetch/marks/omarchy.png\",\n    \"width\": 24"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "group": "decksters-lab/fastfetch",
+    "repo": "https://github.com/decksters-lab/fastfetch",
+    "entries": [
+      {
+        "id": "fastfetch-deckster-terminally-online",
+        "name": "Deckster’s Lab · Terminally Online",
+        "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/config.jsonc",
+        "description": "Image logo sq_a4f0183a0780c8ef184453de00cc84846318a9207cb7amain_logo.png. 16 modules: OS, kernel, packages, display, WM, DE, theme and 9 more.",
+        "files": [
+          {
+            "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_a4f0183a0780c8ef184453de00cc84846318a9207cb7amain_logo.png",
+            "target": "fastfetch/pngs/sq_a4f0183a0780c8ef184453de00cc84846318a9207cb7amain_logo.png"
+          }
+        ],
+        "replace": [
+          [
+            "\"${XDG_CONFIG_HOME:-$HOME/.config}/fastfetch/pngs/*.png\"",
+            "\"__CONFIG_DIR__/fastfetch/pngs/sq_a4f0183a0780c8ef184453de00cc84846318a9207cb7amain_logo.png\""
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "group": "CheikhNaro/ffthemes",
+    "repo": "https://github.com/CheikhNaro/ffthemes",
+    "entries": [
+      {
+        "id": "fastfetch-ffthemes-ascii-1",
+        "name": "FFThemes · ASCII 1",
+        "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/config.jsonc",
+        "description": "ASCII art logo asciiart.txt. 7 modules: OS, command, WM, terminal, shell, uptime, memory.",
+        "files": [
+          {
+            "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart.txt",
+            "target": "fastfetch/themes/ascii/asciiart.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/themes/ascii/asciiart10.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/themes/ascii/asciiart.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-ffthemes-ascii-2",
+        "name": "FFThemes · ASCII 2",
+        "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/config.jsonc",
+        "description": "ASCII art logo asciiart2.txt. 7 modules: OS, command, WM, terminal, shell, uptime, memory.",
+        "files": [
+          {
+            "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart2.txt",
+            "target": "fastfetch/themes/ascii/asciiart2.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/themes/ascii/asciiart10.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/themes/ascii/asciiart2.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-ffthemes-ascii-3",
+        "name": "FFThemes · ASCII 3",
+        "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/config.jsonc",
+        "description": "ASCII art logo asciiart3.txt. 7 modules: OS, command, WM, terminal, shell, uptime, memory.",
+        "files": [
+          {
+            "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart3.txt",
+            "target": "fastfetch/themes/ascii/asciiart3.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/themes/ascii/asciiart10.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/themes/ascii/asciiart3.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-ffthemes-ascii-4",
+        "name": "FFThemes · ASCII 4",
+        "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/config.jsonc",
+        "description": "ASCII art logo asciiart4.txt. 7 modules: OS, command, WM, terminal, shell, uptime, memory.",
+        "files": [
+          {
+            "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart4.txt",
+            "target": "fastfetch/themes/ascii/asciiart4.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/themes/ascii/asciiart10.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/themes/ascii/asciiart4.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-ffthemes-ascii-5",
+        "name": "FFThemes · ASCII 5",
+        "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/config.jsonc",
+        "description": "ASCII art logo asciiart5.txt. 7 modules: OS, command, WM, terminal, shell, uptime, memory.",
+        "files": [
+          {
+            "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart5.txt",
+            "target": "fastfetch/themes/ascii/asciiart5.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/themes/ascii/asciiart10.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/themes/ascii/asciiart5.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-ffthemes-ascii-6",
+        "name": "FFThemes · ASCII 6",
+        "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/config.jsonc",
+        "description": "ASCII art logo asciiart6.txt. 7 modules: OS, command, WM, terminal, shell, uptime, memory.",
+        "files": [
+          {
+            "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart6.txt",
+            "target": "fastfetch/themes/ascii/asciiart6.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/themes/ascii/asciiart10.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/themes/ascii/asciiart6.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-ffthemes-ascii-7",
+        "name": "FFThemes · ASCII 7",
+        "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/config.jsonc",
+        "description": "ASCII art logo asciiart7.txt. 7 modules: OS, command, WM, terminal, shell, uptime, memory.",
+        "files": [
+          {
+            "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart7.txt",
+            "target": "fastfetch/themes/ascii/asciiart7.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/themes/ascii/asciiart10.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/themes/ascii/asciiart7.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-ffthemes-ascii-8",
+        "name": "FFThemes · ASCII 8",
+        "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/config.jsonc",
+        "description": "ASCII art logo asciiart8.txt. 7 modules: OS, command, WM, terminal, shell, uptime, memory.",
+        "files": [
+          {
+            "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart8.txt",
+            "target": "fastfetch/themes/ascii/asciiart8.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/themes/ascii/asciiart10.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/themes/ascii/asciiart8.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-ffthemes-ascii-9",
+        "name": "FFThemes · ASCII 9",
+        "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/config.jsonc",
+        "description": "ASCII art logo asciiart9.txt. 7 modules: OS, command, WM, terminal, shell, uptime, memory.",
+        "files": [
+          {
+            "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart9.txt",
+            "target": "fastfetch/themes/ascii/asciiart9.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/themes/ascii/asciiart10.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/themes/ascii/asciiart9.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-ffthemes-ascii-10",
+        "name": "FFThemes · ASCII 10",
+        "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/config.jsonc",
+        "description": "ASCII art logo asciiart10.txt. 7 modules: OS, command, WM, terminal, shell, uptime, memory.",
+        "files": [
+          {
+            "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart10.txt",
+            "target": "fastfetch/themes/ascii/asciiart10.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/themes/ascii/asciiart10.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/themes/ascii/asciiart10.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-ffthemes-ascii-11",
+        "name": "FFThemes · ASCII 11",
+        "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/config.jsonc",
+        "description": "ASCII art logo asciiart11.txt. 7 modules: OS, command, WM, terminal, shell, uptime, memory.",
+        "files": [
+          {
+            "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart11.txt",
+            "target": "fastfetch/themes/ascii/asciiart11.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/themes/ascii/asciiart10.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/themes/ascii/asciiart11.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-ffthemes-ascii-12",
+        "name": "FFThemes · ASCII 12",
+        "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/config.jsonc",
+        "description": "ASCII art logo asciiart12.txt. 7 modules: OS, command, WM, terminal, shell, uptime, memory.",
+        "files": [
+          {
+            "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart12.txt",
+            "target": "fastfetch/themes/ascii/asciiart12.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/themes/ascii/asciiart10.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/themes/ascii/asciiart12.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-ffthemes-ascii-13",
+        "name": "FFThemes · ASCII 13",
+        "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/config.jsonc",
+        "description": "ASCII art logo asciiart13.txt. 7 modules: OS, command, WM, terminal, shell, uptime, memory.",
+        "files": [
+          {
+            "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart13.txt",
+            "target": "fastfetch/themes/ascii/asciiart13.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/themes/ascii/asciiart10.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/themes/ascii/asciiart13.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-ffthemes-ascii-14",
+        "name": "FFThemes · ASCII 14",
+        "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/config.jsonc",
+        "description": "ASCII art logo asciiart14.txt. 7 modules: OS, command, WM, terminal, shell, uptime, memory.",
+        "files": [
+          {
+            "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart14.txt",
+            "target": "fastfetch/themes/ascii/asciiart14.txt"
+          }
+        ],
+        "replace": [
+          [
+            "\"~/.config/fastfetch/themes/ascii/asciiart10.txt\"",
+            "\"__CONFIG_DIR__/fastfetch/themes/ascii/asciiart14.txt\""
+          ]
+        ]
+      },
+      {
+        "id": "fastfetch-ffthemes-noctalia",
+        "name": "FFThemes · Noctalia",
+        "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/noctalia.jsonc",
+        "description": "0 modules: ."
+      }
+    ]
   }
 ]

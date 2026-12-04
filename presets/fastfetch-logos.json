@@ -1,0 +1,2507 @@
+[
+ {
+  "group": "LierB/fastfetch",
+  "entries": [
+   {
+    "name": "arch",
+    "kind": "ascii",
+    "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/ascii/arch.txt"
+   },
+   {
+    "name": "cat",
+    "kind": "ascii",
+    "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/ascii/cat.txt"
+   },
+   {
+    "name": "rose",
+    "kind": "ascii",
+    "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/ascii/rose.txt"
+   },
+   {
+    "name": "triangle",
+    "kind": "ascii",
+    "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/ascii/triangle.txt"
+   },
+   {
+    "name": "archlinux",
+    "kind": "image",
+    "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/images/archlinux.png"
+   },
+   {
+    "name": "hypr",
+    "kind": "image",
+    "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/images/hypr.png"
+   },
+   {
+    "name": "nyarch",
+    "kind": "image",
+    "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/images/nyarch.png"
+   },
+   {
+    "name": "penrose-sky-wp",
+    "kind": "image",
+    "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/images/penrose-sky-wp.png"
+   },
+   {
+    "name": "pusheen",
+    "kind": "image",
+    "url": "https://github.com/LierB/fastfetch/blob/5125578d9ceb787b923a91f4416f4b49f18806f3/images/pusheen.png"
+   }
+  ]
+ },
+ {
+  "group": "Maheswara660/fastfetch",
+  "entries": [
+   {
+    "name": "001",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/001.png"
+   },
+   {
+    "name": "002",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/002.png"
+   },
+   {
+    "name": "003",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/003.png"
+   },
+   {
+    "name": "004",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/004.png"
+   },
+   {
+    "name": "005",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/005.png"
+   },
+   {
+    "name": "006",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/006.png"
+   },
+   {
+    "name": "007",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/007.png"
+   },
+   {
+    "name": "008",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/008.png"
+   },
+   {
+    "name": "009",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/009.png"
+   },
+   {
+    "name": "010",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/010.png"
+   },
+   {
+    "name": "011",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/011.png"
+   },
+   {
+    "name": "012",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/012.png"
+   },
+   {
+    "name": "013",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/013.png"
+   },
+   {
+    "name": "014",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/014.png"
+   },
+   {
+    "name": "015",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/015.png"
+   },
+   {
+    "name": "016",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/016.png"
+   },
+   {
+    "name": "017",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/017.png"
+   },
+   {
+    "name": "018",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/018.png"
+   },
+   {
+    "name": "019",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/019.png"
+   },
+   {
+    "name": "020",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/020.png"
+   },
+   {
+    "name": "021",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/021.png"
+   },
+   {
+    "name": "022",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/022.png"
+   },
+   {
+    "name": "023",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/023.png"
+   },
+   {
+    "name": "024",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/024.png"
+   },
+   {
+    "name": "025",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/025.png"
+   },
+   {
+    "name": "026",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/026.png"
+   },
+   {
+    "name": "027",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/027.png"
+   },
+   {
+    "name": "028",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/028.png"
+   },
+   {
+    "name": "029",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/029.png"
+   },
+   {
+    "name": "030",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/030.png"
+   },
+   {
+    "name": "031",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/031.png"
+   },
+   {
+    "name": "032",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/032.png"
+   },
+   {
+    "name": "033",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/033.png"
+   },
+   {
+    "name": "034",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/034.png"
+   },
+   {
+    "name": "035",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/035.png"
+   },
+   {
+    "name": "036",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/036.png"
+   },
+   {
+    "name": "037",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/037.png"
+   },
+   {
+    "name": "038",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/038.png"
+   },
+   {
+    "name": "039",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/039.png"
+   },
+   {
+    "name": "040",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/040.png"
+   },
+   {
+    "name": "041",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/041.png"
+   },
+   {
+    "name": "042",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/042.png"
+   },
+   {
+    "name": "043",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/043.png"
+   },
+   {
+    "name": "044",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/044.png"
+   },
+   {
+    "name": "045",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/045.png"
+   },
+   {
+    "name": "046",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/046.png"
+   },
+   {
+    "name": "047",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/047.png"
+   },
+   {
+    "name": "048",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/048.png"
+   },
+   {
+    "name": "049",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/049.png"
+   },
+   {
+    "name": "050",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/050.png"
+   },
+   {
+    "name": "051",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/051.png"
+   },
+   {
+    "name": "052",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/052.png"
+   },
+   {
+    "name": "053",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/053.png"
+   },
+   {
+    "name": "054",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/054.png"
+   },
+   {
+    "name": "055",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/055.png"
+   },
+   {
+    "name": "056",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/056.png"
+   },
+   {
+    "name": "057",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/057.png"
+   },
+   {
+    "name": "058",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/058.png"
+   },
+   {
+    "name": "059",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/059.png"
+   },
+   {
+    "name": "060",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/060.png"
+   },
+   {
+    "name": "061",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/061.png"
+   },
+   {
+    "name": "062",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/062.png"
+   },
+   {
+    "name": "063",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/063.png"
+   },
+   {
+    "name": "064",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/064.png"
+   },
+   {
+    "name": "065",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/065.png"
+   },
+   {
+    "name": "066",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/066.png"
+   },
+   {
+    "name": "067",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/067.png"
+   },
+   {
+    "name": "068",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/068.png"
+   },
+   {
+    "name": "069",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/069.png"
+   },
+   {
+    "name": "070",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/070.png"
+   },
+   {
+    "name": "071",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/071.png"
+   },
+   {
+    "name": "072",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/072.png"
+   },
+   {
+    "name": "073",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/073.png"
+   },
+   {
+    "name": "074",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/074.png"
+   },
+   {
+    "name": "075",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/075.png"
+   },
+   {
+    "name": "076",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/076.png"
+   },
+   {
+    "name": "077",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/077.png"
+   },
+   {
+    "name": "078",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/078.png"
+   },
+   {
+    "name": "079",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/079.png"
+   },
+   {
+    "name": "080",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/080.png"
+   },
+   {
+    "name": "081",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/081.png"
+   },
+   {
+    "name": "082",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/082.png"
+   },
+   {
+    "name": "083",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/083.png"
+   },
+   {
+    "name": "084",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/084.png"
+   },
+   {
+    "name": "085",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/085.png"
+   },
+   {
+    "name": "086",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/086.png"
+   },
+   {
+    "name": "087",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/087.png"
+   },
+   {
+    "name": "088",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/088.png"
+   },
+   {
+    "name": "089",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/089.png"
+   },
+   {
+    "name": "090",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/090.png"
+   },
+   {
+    "name": "091",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/091.png"
+   },
+   {
+    "name": "092",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/092.png"
+   },
+   {
+    "name": "093",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/093.png"
+   },
+   {
+    "name": "094",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/094.png"
+   },
+   {
+    "name": "095",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/095.png"
+   },
+   {
+    "name": "096",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/096.png"
+   },
+   {
+    "name": "097",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/097.png"
+   },
+   {
+    "name": "098",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/098.png"
+   },
+   {
+    "name": "099",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/099.png"
+   },
+   {
+    "name": "100",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/100.png"
+   },
+   {
+    "name": "101",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/101.png"
+   },
+   {
+    "name": "102",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/102.png"
+   },
+   {
+    "name": "103",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/103.png"
+   },
+   {
+    "name": "104",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/104.png"
+   },
+   {
+    "name": "105",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/105.png"
+   },
+   {
+    "name": "106",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/106.png"
+   },
+   {
+    "name": "107",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/107.png"
+   },
+   {
+    "name": "108",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/108.png"
+   },
+   {
+    "name": "109",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/109.png"
+   },
+   {
+    "name": "110",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/110.png"
+   },
+   {
+    "name": "111",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/111.png"
+   },
+   {
+    "name": "112",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/112.png"
+   },
+   {
+    "name": "113",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/113.png"
+   },
+   {
+    "name": "114",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/114.png"
+   },
+   {
+    "name": "115",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/115.png"
+   },
+   {
+    "name": "116",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/116.png"
+   },
+   {
+    "name": "117",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/117.png"
+   },
+   {
+    "name": "118",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/118.png"
+   },
+   {
+    "name": "119",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/119.png"
+   },
+   {
+    "name": "120",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/120.png"
+   },
+   {
+    "name": "121",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/121.png"
+   },
+   {
+    "name": "122",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/122.png"
+   },
+   {
+    "name": "123",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/123.png"
+   },
+   {
+    "name": "124",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/124.png"
+   },
+   {
+    "name": "125",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/125.png"
+   },
+   {
+    "name": "126",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/126.png"
+   },
+   {
+    "name": "127",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/127.png"
+   },
+   {
+    "name": "128",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/128.png"
+   },
+   {
+    "name": "129",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/129.png"
+   },
+   {
+    "name": "130",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/130.png"
+   },
+   {
+    "name": "131",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/131.png"
+   },
+   {
+    "name": "132",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/132.png"
+   },
+   {
+    "name": "133",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/133.png"
+   },
+   {
+    "name": "134",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/134.png"
+   },
+   {
+    "name": "135",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/135.png"
+   },
+   {
+    "name": "136",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/136.png"
+   },
+   {
+    "name": "137",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/137.png"
+   },
+   {
+    "name": "138",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/138.png"
+   },
+   {
+    "name": "139",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/139.png"
+   },
+   {
+    "name": "140",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/140.png"
+   },
+   {
+    "name": "141",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/141.png"
+   },
+   {
+    "name": "142",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/142.png"
+   },
+   {
+    "name": "143",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/143.png"
+   },
+   {
+    "name": "144",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/144.png"
+   },
+   {
+    "name": "145",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/145.png"
+   },
+   {
+    "name": "146",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/146.png"
+   },
+   {
+    "name": "147",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/147.png"
+   },
+   {
+    "name": "148",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/148.png"
+   },
+   {
+    "name": "149",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/149.png"
+   },
+   {
+    "name": "150",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/150.png"
+   },
+   {
+    "name": "151",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/151.png"
+   },
+   {
+    "name": "152",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/152.png"
+   },
+   {
+    "name": "153",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/153.png"
+   },
+   {
+    "name": "154",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/154.png"
+   },
+   {
+    "name": "155",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/155.png"
+   },
+   {
+    "name": "156",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/156.png"
+   },
+   {
+    "name": "157",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/157.png"
+   },
+   {
+    "name": "158",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/158.png"
+   },
+   {
+    "name": "159",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/159.png"
+   },
+   {
+    "name": "160",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/160.png"
+   },
+   {
+    "name": "161",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/161.png"
+   },
+   {
+    "name": "162",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/162.png"
+   },
+   {
+    "name": "163",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/163.png"
+   },
+   {
+    "name": "164",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/164.png"
+   },
+   {
+    "name": "165",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/165.png"
+   },
+   {
+    "name": "166",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/166.png"
+   },
+   {
+    "name": "167",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/167.png"
+   },
+   {
+    "name": "168",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/168.png"
+   },
+   {
+    "name": "169",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/169.png"
+   },
+   {
+    "name": "170",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/170.png"
+   },
+   {
+    "name": "171",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/171.png"
+   },
+   {
+    "name": "172",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/172.png"
+   },
+   {
+    "name": "173",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/173.png"
+   },
+   {
+    "name": "174",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/174.png"
+   },
+   {
+    "name": "175",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/175.png"
+   },
+   {
+    "name": "176",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/176.png"
+   },
+   {
+    "name": "177",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/177.png"
+   },
+   {
+    "name": "178",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/178.png"
+   },
+   {
+    "name": "179",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/179.png"
+   },
+   {
+    "name": "180",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/180.png"
+   },
+   {
+    "name": "181",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/181.png"
+   },
+   {
+    "name": "182",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/182.png"
+   },
+   {
+    "name": "183",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/183.png"
+   },
+   {
+    "name": "184",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/184.png"
+   },
+   {
+    "name": "185",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/185.png"
+   },
+   {
+    "name": "186",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/186.png"
+   },
+   {
+    "name": "187",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/187.png"
+   },
+   {
+    "name": "188",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/188.png"
+   },
+   {
+    "name": "189",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/189.png"
+   },
+   {
+    "name": "190",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/190.png"
+   },
+   {
+    "name": "191",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/191.png"
+   },
+   {
+    "name": "192",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/192.png"
+   },
+   {
+    "name": "193",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/193.png"
+   },
+   {
+    "name": "194",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/194.png"
+   },
+   {
+    "name": "195",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/195.png"
+   },
+   {
+    "name": "196",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/196.png"
+   },
+   {
+    "name": "197",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/197.png"
+   },
+   {
+    "name": "198",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/198.png"
+   },
+   {
+    "name": "199",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/199.png"
+   },
+   {
+    "name": "200",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/200.png"
+   },
+   {
+    "name": "201",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/201.png"
+   },
+   {
+    "name": "202",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/202.png"
+   },
+   {
+    "name": "203",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/203.png"
+   },
+   {
+    "name": "204",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/204.png"
+   },
+   {
+    "name": "205",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/205.png"
+   },
+   {
+    "name": "206",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/206.png"
+   },
+   {
+    "name": "207",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/207.png"
+   },
+   {
+    "name": "208",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/208.png"
+   },
+   {
+    "name": "209",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/209.png"
+   },
+   {
+    "name": "210",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/210.png"
+   },
+   {
+    "name": "211",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/211.png"
+   },
+   {
+    "name": "212",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/212.png"
+   },
+   {
+    "name": "213",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/213.png"
+   },
+   {
+    "name": "214",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/214.png"
+   },
+   {
+    "name": "215",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/215.png"
+   },
+   {
+    "name": "216",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/216.png"
+   },
+   {
+    "name": "217",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/217.png"
+   },
+   {
+    "name": "218",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/218.png"
+   },
+   {
+    "name": "219",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/219.png"
+   },
+   {
+    "name": "220",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/220.png"
+   },
+   {
+    "name": "221",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/221.png"
+   },
+   {
+    "name": "222",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/222.png"
+   },
+   {
+    "name": "223",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/223.png"
+   },
+   {
+    "name": "224",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/224.png"
+   },
+   {
+    "name": "225",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/225.png"
+   },
+   {
+    "name": "226",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/226.png"
+   },
+   {
+    "name": "227",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/227.png"
+   },
+   {
+    "name": "228",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/228.png"
+   },
+   {
+    "name": "229",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/229.png"
+   },
+   {
+    "name": "230",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/230.png"
+   },
+   {
+    "name": "231",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/231.png"
+   },
+   {
+    "name": "232",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/232.png"
+   },
+   {
+    "name": "233",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/233.png"
+   },
+   {
+    "name": "234",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/234.png"
+   },
+   {
+    "name": "235",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/235.png"
+   },
+   {
+    "name": "236",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/236.png"
+   },
+   {
+    "name": "237",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/237.png"
+   },
+   {
+    "name": "238",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/238.png"
+   },
+   {
+    "name": "239",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/239.png"
+   },
+   {
+    "name": "240",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/240.png"
+   },
+   {
+    "name": "241",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/241.png"
+   },
+   {
+    "name": "242",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/242.png"
+   },
+   {
+    "name": "243",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/243.png"
+   },
+   {
+    "name": "244",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/244.png"
+   },
+   {
+    "name": "245",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/245.png"
+   },
+   {
+    "name": "246",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/246.png"
+   },
+   {
+    "name": "247",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/247.png"
+   },
+   {
+    "name": "248",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/248.png"
+   },
+   {
+    "name": "249",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/249.png"
+   },
+   {
+    "name": "250",
+    "kind": "image",
+    "url": "https://github.com/Maheswara660/fastfetch/blob/2df4f8b517ae2dae11d350cac146fc4c65d88540/images/250.png"
+   }
+  ]
+ },
+ {
+  "group": "m3tozz/FastCat",
+  "entries": [
+   {
+    "name": "Anchor (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Anchor/fastfetch/anchor.txt"
+   },
+   {
+    "name": "Anime Boy (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Anime-Boy/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Anime Girl (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Anime-Girl/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Arch (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Arch/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Arthur Morgan hat (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Arthur-Morgan-hat/fastfetch/ascii.txt"
+   },
+   {
+    "name": "BatMan (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/BatMan/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Bulla Cachy (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Bulla-Cachy/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Cat (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Cat/fastfetch/ascii.txt"
+   },
+   {
+    "name": "DeadPool (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/DeadPool/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Death (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Death/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Fedora (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Fedora/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Hyprland (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Hyprland/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Jurassic (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Jurassic/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Kaviani Derafsh (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Kaviani-Derafsh/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Luffy (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Luffy/fastfetch/luffy.txt"
+   },
+   {
+    "name": "MetoCat (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/MetoCat/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Origami (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Origami/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Pentagram (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Pentagram/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Rose (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Rose/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Saturn (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Saturn/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Scorpion (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Scorpion/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Shiraz Linux (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Shiraz-Linux/fastfetch/ascii.txt"
+   },
+   {
+    "name": "ShirazTux (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/ShirazTux/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Simpsons (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Simpsons/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Spider Man (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Spider-Man/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Stars (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Stars/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Superman (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Superman/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Suse Icons (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Suse-Icons/fastfetch/ascii.txt"
+   },
+   {
+    "name": "TheLead (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/TheLead/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Triangle (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Triangle/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Yandere Girl (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Yandere-Girl/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Zenith Hum (Large)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Large-Themes/Zenith-Hum/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Bunny (Small)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Bunny/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Cat (Small)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Cat/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Cocktail (Small)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Cocktail/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Coffee (Small)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Coffee/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Duck (Small)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Duck/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Fancy love (Small)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Fancy_love/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Fast Snail (Small)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Fast-Snail/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Giraffe (Small)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Giraffe/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Grafitti (Small)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Grafitti/fastfetch/ascii.txt"
+   },
+   {
+    "name": "OWL (Small)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/OWL/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Palm (Small)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Palm/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Robo Dog (Small)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Robo-Dog/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Sheriff (Small)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Sheriff/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Tie Fighter (Small)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Tie-Fighter/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Wave (Small)",
+    "kind": "ascii",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Small-Themes/Wave/fastfetch/ascii.txt"
+   },
+   {
+    "name": "Creepy Pumpkin (Visuals)",
+    "kind": "image",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/Creepy-Pumpkin/fastfetch/pumpkin.png"
+   },
+   {
+    "name": "Dragon (Visuals)",
+    "kind": "image",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/Dragon/fastfetch/dragon.png"
+   },
+   {
+    "name": "Dragonball (Visuals)",
+    "kind": "image",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/Dragonball/fastfetch/goku.png"
+   },
+   {
+    "name": "Gruvbox (Visuals)",
+    "kind": "image",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/Gruvbox/fastfetch/logo.png"
+   },
+   {
+    "name": "One Piece (Visuals)",
+    "kind": "image",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/One-Piece/fastfetch/image.png"
+   },
+   {
+    "name": "Phoenix (Visuals)",
+    "kind": "image",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/Phoenix/fastfetch/logo.png"
+   },
+   {
+    "name": "Rei Ayanami (Visuals)",
+    "kind": "image",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/Rei_Ayanami/fastfetch/rei.png"
+   },
+   {
+    "name": "Xenia (Visuals)",
+    "kind": "image",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/Xenia/fastfetch/image.png"
+   },
+   {
+    "name": "Agk Clan (Visuals)",
+    "kind": "image",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/agk_clan/fastfetch/agk_clan.icon"
+   },
+   {
+    "name": "Aisaka (Visuals)",
+    "kind": "image",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/aisaka/fastfetch/aisaka.icon"
+   },
+   {
+    "name": "Cat Scratch (Visuals)",
+    "kind": "image",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/cat_scratch/fastfetch/logo.png"
+   },
+   {
+    "name": "Fluid Nature (Visuals)",
+    "kind": "image",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/fluid_nature/fastfetch/fluid_nature.png"
+   },
+   {
+    "name": "Geass (Visuals)",
+    "kind": "image",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/geass/fastfetch/geass.icon"
+   },
+   {
+    "name": "Hyprland (Visuals)",
+    "kind": "image",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/hyprland/fastfetch/hyprland.icon"
+   },
+   {
+    "name": "Loli (Visuals)",
+    "kind": "image",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/loli/fastfetch/loli.icon"
+   },
+   {
+    "name": "Pochita (Visuals)",
+    "kind": "image",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/pochita/fastfetch/pochita.icon"
+   },
+   {
+    "name": "Ryuzaki (Visuals)",
+    "kind": "image",
+    "url": "https://github.com/m3tozz/FastCat/blob/7db1d5aefeac101964c9b29d5fe1cbb10455eb0f/Visuals-Themes/ryuzaki/fastfetch/ryuzaki.icon"
+   }
+  ]
+ },
+ {
+  "group": "HANCORE-linux/fetch-logos",
+  "entries": [
+   {
+    "name": "city-giant-blank",
+    "kind": "image",
+    "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/city-giant-blank.png"
+   },
+   {
+    "name": "city-giant",
+    "kind": "image",
+    "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/city-giant.png"
+   },
+   {
+    "name": "cyber-crt",
+    "kind": "image",
+    "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/cyber-crt.png"
+   },
+   {
+    "name": "cyber-cyberpunk",
+    "kind": "image",
+    "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/cyber-cyberpunk.png"
+   },
+   {
+    "name": "cyber-dragon",
+    "kind": "image",
+    "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/cyber-dragon.png"
+   },
+   {
+    "name": "cyber-eye",
+    "kind": "image",
+    "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/cyber-eye.png"
+   },
+   {
+    "name": "cyber-occult",
+    "kind": "image",
+    "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/cyber-occult.png"
+   },
+   {
+    "name": "cyber-reaper",
+    "kind": "image",
+    "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/cyber-reaper.png"
+   },
+   {
+    "name": "cyber-samurai",
+    "kind": "image",
+    "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/cyber-samurai.png"
+   },
+   {
+    "name": "cyber-sentinel",
+    "kind": "image",
+    "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/cyber-sentinel.png"
+   },
+   {
+    "name": "cyber-ufo",
+    "kind": "image",
+    "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/cyber-ufo.png"
+   },
+   {
+    "name": "cyber-wolf",
+    "kind": "image",
+    "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/cyber-wolf.png"
+   },
+   {
+    "name": "ghost-grid",
+    "kind": "image",
+    "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/ghost-grid.png"
+   },
+   {
+    "name": "hand-empty",
+    "kind": "image",
+    "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/hand-empty.png"
+   },
+   {
+    "name": "hand-full",
+    "kind": "image",
+    "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/hand-full.png"
+   },
+   {
+    "name": "arch",
+    "kind": "image",
+    "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/marks/arch.png"
+   },
+   {
+    "name": "cachyos",
+    "kind": "image",
+    "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/marks/cachyos.png"
+   },
+   {
+    "name": "nixos",
+    "kind": "image",
+    "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/marks/nixos.png"
+   },
+   {
+    "name": "omarchy",
+    "kind": "image",
+    "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/marks/omarchy.png"
+   },
+   {
+    "name": "noir-operator",
+    "kind": "image",
+    "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/noir-operator.png"
+   },
+   {
+    "name": "space-marine",
+    "kind": "image",
+    "url": "https://github.com/HANCORE-linux/fetch-logos/blob/000fbe7286b12d79fec691c9b5489cec63ad5b19/assets/space-marine.png"
+   }
+  ]
+ },
+ {
+  "group": "decksters-lab/fastfetch",
+  "entries": [
+   {
+    "name": "sq_a4f0183a0780c8ef184453de00cc84846318a9207cb7amain_logo",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_a4f0183a0780c8ef184453de00cc84846318a9207cb7amain_logo.png"
+   },
+   {
+    "name": "sq_artix-dinit-v3",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_artix-dinit-v3.png"
+   },
+   {
+    "name": "sq_car",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_car.png"
+   },
+   {
+    "name": "sq_favpng_55cce0063d9f6bf23550538a98c5512f",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_favpng_55cce0063d9f6bf23550538a98c5512f.png"
+   },
+   {
+    "name": "sq_favpng_64159920eb604f109ad01f08ef025a08",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_favpng_64159920eb604f109ad01f08ef025a08.png"
+   },
+   {
+    "name": "sq_favpng_7c426a7bb52cf6ccc96abb8b963a2332",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_favpng_7c426a7bb52cf6ccc96abb8b963a2332.png"
+   },
+   {
+    "name": "sq_favpng_a3c429a81260ad918ff6f2c06f24ba30",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_favpng_a3c429a81260ad918ff6f2c06f24ba30.png"
+   },
+   {
+    "name": "sq_favpng_a839138645ce3b3656e004887f33ff94",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_favpng_a839138645ce3b3656e004887f33ff94.png"
+   },
+   {
+    "name": "sq_favpng_a89f180f7a40312019293bb09527d82d",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_favpng_a89f180f7a40312019293bb09527d82d.png"
+   },
+   {
+    "name": "sq_favpng_e070c4bd753d0e24ee9f6d40528c3246",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_favpng_e070c4bd753d0e24ee9f6d40528c3246.png"
+   },
+   {
+    "name": "sq_favpng_ff9526d147746dff800431ef313f8aa5",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_favpng_ff9526d147746dff800431ef313f8aa5.png"
+   },
+   {
+    "name": "sq_owl1",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_owl1.png"
+   },
+   {
+    "name": "sq_planet_9",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_planet_9.png"
+   },
+   {
+    "name": "sq_pngegg",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_pngegg.png"
+   },
+   {
+    "name": "sq_pngeggdrP",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_pngeggdrP.png"
+   },
+   {
+    "name": "sq_pngegggun",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_pngegggun.png"
+   },
+   {
+    "name": "sq_pngeggmegamanpixel",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_pngeggmegamanpixel.png"
+   },
+   {
+    "name": "sq_sextape",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_sextape.png"
+   },
+   {
+    "name": "sq_synthwave",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_synthwave.png"
+   },
+   {
+    "name": "sq_tapeart",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_tapeart.png"
+   },
+   {
+    "name": "sq_ue",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_ue.png"
+   },
+   {
+    "name": "sq_vecteezy_abstract-elements-sun-neon-retrowave-style-80s-90s_27249409",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_vecteezy_abstract-elements-sun-neon-retrowave-style-80s-90s_27249409.png"
+   },
+   {
+    "name": "sq_vecteezy_astronaut-on-the-moon-sticker-with_24207655",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_vecteezy_astronaut-on-the-moon-sticker-with_24207655.png"
+   },
+   {
+    "name": "sq_vecteezy_sunset-beach-with-palm-trees-and-ocean-view-design-for-posters_65764071",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_vecteezy_sunset-beach-with-palm-trees-and-ocean-view-design-for-posters_65764071.png"
+   },
+   {
+    "name": "sq_vecteezy_sunset-cruise-retro-car-tropical-beach_67048355",
+    "kind": "image",
+    "url": "https://github.com/decksters-lab/fastfetch/blob/d59fd3bbda1b3933f80b8297851d04320b9c94fa/fastfetch/pngs/sq_vecteezy_sunset-cruise-retro-car-tropical-beach_67048355.png"
+   }
+  ]
+ },
+ {
+  "group": "CheikhNaro/ffthemes",
+  "entries": [
+   {
+    "name": "Berserk · berserk1",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Berserk/berserk1.png"
+   },
+   {
+    "name": "Berserk · berserk2",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Berserk/berserk2.png"
+   },
+   {
+    "name": "Berserk · berserk3",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Berserk/berserk3.png"
+   },
+   {
+    "name": "Berserk · berserk4",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Berserk/berserk4.png"
+   },
+   {
+    "name": "Berserk · berserk5",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Berserk/berserk5.png"
+   },
+   {
+    "name": "ChainsawMan · chswm1",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ChainsawMan/chswm1.png"
+   },
+   {
+    "name": "ChainsawMan · chswm2",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ChainsawMan/chswm2.png"
+   },
+   {
+    "name": "ChainsawMan · chswm3",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ChainsawMan/chswm3.png"
+   },
+   {
+    "name": "ChainsawMan · chswm4",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ChainsawMan/chswm4.png"
+   },
+   {
+    "name": "ChainsawMan · chswm5",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ChainsawMan/chswm5.png"
+   },
+   {
+    "name": "ChainsawMan · chswm6",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ChainsawMan/chswm6.png"
+   },
+   {
+    "name": "ChainsawMan · chswman1",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ChainsawMan/chswman1.png"
+   },
+   {
+    "name": "ChainsawMan · chswman2",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ChainsawMan/chswman2.png"
+   },
+   {
+    "name": "ChainsawMan · chswman3",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ChainsawMan/chswman3.png"
+   },
+   {
+    "name": "ChainsawMan · chswman4",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ChainsawMan/chswman4.png"
+   },
+   {
+    "name": "ChainsawMan · chswman5",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ChainsawMan/chswman5.png"
+   },
+   {
+    "name": "ChainsawMan · chswman6",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ChainsawMan/chswman6.png"
+   },
+   {
+    "name": "ChainsawMan · chswman7",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ChainsawMan/chswman7.png"
+   },
+   {
+    "name": "ChainsawMan · chswmn7",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ChainsawMan/chswmn7.png"
+   },
+   {
+    "name": "CowboyBebop · CowboyBebop1",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/CowboyBebop/CowboyBebop1.png"
+   },
+   {
+    "name": "CowboyBebop · CowboyBebop2",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/CowboyBebop/CowboyBebop2.png"
+   },
+   {
+    "name": "Dandadan · dandadan1",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Dandadan/dandadan1.png"
+   },
+   {
+    "name": "Dandadan · dandadan2",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Dandadan/dandadan2.png"
+   },
+   {
+    "name": "Dandadan · dandadan3",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Dandadan/dandadan3.png"
+   },
+   {
+    "name": "Dandadan · dandadan4",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Dandadan/dandadan4.png"
+   },
+   {
+    "name": "Dandadan · dandadan5",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Dandadan/dandadan5.png"
+   },
+   {
+    "name": "Dandadan · dandadan6",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Dandadan/dandadan6.png"
+   },
+   {
+    "name": "Dandadan · dandadan7",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Dandadan/dandadan7.png"
+   },
+   {
+    "name": "Fallenangel · flnagl1",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Fallenangel/flnagl1.png"
+   },
+   {
+    "name": "Fallenangel · flnagl2",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Fallenangel/flnagl2.png"
+   },
+   {
+    "name": "Fallenangel · flnagl3",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Fallenangel/flnagl3.png"
+   },
+   {
+    "name": "Fallenangel · flnagl4",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Fallenangel/flnagl4.png"
+   },
+   {
+    "name": "Fallenangel · flnagl5",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Fallenangel/flnagl5.png"
+   },
+   {
+    "name": "Fallenangel · flnagl6",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Fallenangel/flnagl6.png"
+   },
+   {
+    "name": "GTO · GTO01",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/GTO/GTO01.png"
+   },
+   {
+    "name": "GTO · GTO02",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/GTO/GTO02.png"
+   },
+   {
+    "name": "GTO · GTO03",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/GTO/GTO03.png"
+   },
+   {
+    "name": "GTO · GTO04",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/GTO/GTO04.png"
+   },
+   {
+    "name": "GTO · GTO05",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/GTO/GTO05.png"
+   },
+   {
+    "name": "GTO · GTO06",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/GTO/GTO06.png"
+   },
+   {
+    "name": "Gojo · gojo1",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Gojo/gojo1.png"
+   },
+   {
+    "name": "Gojo · gojo2",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Gojo/gojo2.png"
+   },
+   {
+    "name": "Gojo · gojo3",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Gojo/gojo3.png"
+   },
+   {
+    "name": "Gojo · gojo4",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Gojo/gojo4.png"
+   },
+   {
+    "name": "Gojo · gojo5",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Gojo/gojo5.png"
+   },
+   {
+    "name": "Gojo · gojo6",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Gojo/gojo6.png"
+   },
+   {
+    "name": "Gojo · gojo7",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Gojo/gojo7.png"
+   },
+   {
+    "name": "Gojo · gojo8",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Gojo/gojo8.png"
+   },
+   {
+    "name": "JujutsuKaisen · jjk1",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/JujutsuKaisen/jjk1.png"
+   },
+   {
+    "name": "JujutsuKaisen · jjk2",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/JujutsuKaisen/jjk2.png"
+   },
+   {
+    "name": "JujutsuKaisen · jjk3",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/JujutsuKaisen/jjk3.png"
+   },
+   {
+    "name": "JujutsuKaisen · jjk4",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/JujutsuKaisen/jjk4.png"
+   },
+   {
+    "name": "JujutsuKaisen · jjk5",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/JujutsuKaisen/jjk5.png"
+   },
+   {
+    "name": "JujutsuKaisen · jjk6",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/JujutsuKaisen/jjk6.png"
+   },
+   {
+    "name": "JujutsuKaisen · jjk7",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/JujutsuKaisen/jjk7.png"
+   },
+   {
+    "name": "JujutsuKaisen · jjk8",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/JujutsuKaisen/jjk8.png"
+   },
+   {
+    "name": "JujutsuKaisen · jjk9",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/JujutsuKaisen/jjk9.png"
+   },
+   {
+    "name": "Musashi · Musashi05",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Musashi/Musashi05.png"
+   },
+   {
+    "name": "Musashi · Musashi6",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Musashi/Musashi6.png"
+   },
+   {
+    "name": "Musashi · Musashi7",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Musashi/Musashi7.png"
+   },
+   {
+    "name": "Musashi · Musashi8",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Musashi/Musashi8.png"
+   },
+   {
+    "name": "Musashi · Musashi9",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Musashi/Musashi9.png"
+   },
+   {
+    "name": "Musashi · musashi1",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Musashi/musashi1.png"
+   },
+   {
+    "name": "Musashi · musashi2",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Musashi/musashi2.png"
+   },
+   {
+    "name": "Musashi · musashi3",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Musashi/musashi3.png"
+   },
+   {
+    "name": "Musashi · musashi4",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Musashi/musashi4.png"
+   },
+   {
+    "name": "NeonGenesis · NeonG1",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NeonGenesis/NeonG1.png"
+   },
+   {
+    "name": "NeonGenesis · NeonG10",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NeonGenesis/NeonG10.png"
+   },
+   {
+    "name": "NeonGenesis · NeonG11",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NeonGenesis/NeonG11.png"
+   },
+   {
+    "name": "NeonGenesis · NeonG2",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NeonGenesis/NeonG2.png"
+   },
+   {
+    "name": "NeonGenesis · NeonG3",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NeonGenesis/NeonG3.png"
+   },
+   {
+    "name": "NeonGenesis · NeonG4",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NeonGenesis/NeonG4.png"
+   },
+   {
+    "name": "NeonGenesis · NeonG5",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NeonGenesis/NeonG5.gif"
+   },
+   {
+    "name": "NeonGenesis · NeonG6",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NeonGenesis/NeonG6.png"
+   },
+   {
+    "name": "NeonGenesis · NeonG7",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NeonGenesis/NeonG7.png"
+   },
+   {
+    "name": "NeonGenesis · NeonG8",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NeonGenesis/NeonG8.png"
+   },
+   {
+    "name": "NeonGenesis · NeonG9",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NeonGenesis/NeonG9.png"
+   },
+   {
+    "name": "NicolaSamori · 1NicolaSamori",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NicolaSamori/1NicolaSamori.png"
+   },
+   {
+    "name": "NicolaSamori · 2NicolaSamori",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NicolaSamori/2NicolaSamori.png"
+   },
+   {
+    "name": "NicolaSamori · 3NicolaSamori",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NicolaSamori/3NicolaSamori.jpg"
+   },
+   {
+    "name": "NicolaSamori · 4NicolaSamori",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NicolaSamori/4NicolaSamori.png"
+   },
+   {
+    "name": "NicolaSamori · NicolaSamori1",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NicolaSamori/NicolaSamori1.png"
+   },
+   {
+    "name": "NicolaSamori · NicolaSamori2",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NicolaSamori/NicolaSamori2.png"
+   },
+   {
+    "name": "NicolaSamori · NicolaSamori3",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NicolaSamori/NicolaSamori3.png"
+   },
+   {
+    "name": "NicolaSamori · NicolaSamori4",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NicolaSamori/NicolaSamori4.png"
+   },
+   {
+    "name": "NicolaSamori · NicolaSamori5",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NicolaSamori/NicolaSamori5.png"
+   },
+   {
+    "name": "NicolaSamori · NicolaSamori6",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NicolaSamori/NicolaSamori6.png"
+   },
+   {
+    "name": "NicolaSamori · NicolaSamori7",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NicolaSamori/NicolaSamori7.png"
+   },
+   {
+    "name": "NicolaSamori · NicolaSamori8",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/NicolaSamori/NicolaSamori8.png"
+   },
+   {
+    "name": "OnePiece · onepiece1",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/OnePiece/onepiece1.png"
+   },
+   {
+    "name": "OnePunchMan · 988b36ad29f48c07d74bbfb21b32b656",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/OnePunchMan/988b36ad29f48c07d74bbfb21b32b656.jpg"
+   },
+   {
+    "name": "OnePunchMan · d559213c7776b6782586d1f0a8106f3e",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/OnePunchMan/d559213c7776b6782586d1f0a8106f3e.webp"
+   },
+   {
+    "name": "OnePunchMan · opm1",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/OnePunchMan/opm1.png"
+   },
+   {
+    "name": "OnePunchMan · opm2",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/OnePunchMan/opm2.png"
+   },
+   {
+    "name": "Sbtswy · sbtswy",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/Sbtswy/sbtswy.png"
+   },
+   {
+    "name": "SoulEater · souleater1",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/SoulEater/souleater1.png"
+   },
+   {
+    "name": "SoulEater · souleater10",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/SoulEater/souleater10.png"
+   },
+   {
+    "name": "SoulEater · souleater11",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/SoulEater/souleater11.png"
+   },
+   {
+    "name": "SoulEater · souleater12",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/SoulEater/souleater12.png"
+   },
+   {
+    "name": "SoulEater · souleater2",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/SoulEater/souleater2.png"
+   },
+   {
+    "name": "SoulEater · souleater3",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/SoulEater/souleater3.png"
+   },
+   {
+    "name": "SoulEater · souleater4",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/SoulEater/souleater4.png"
+   },
+   {
+    "name": "SoulEater · souleater5",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/SoulEater/souleater5.png"
+   },
+   {
+    "name": "SoulEater · souleater6",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/SoulEater/souleater6.png"
+   },
+   {
+    "name": "SoulEater · souleater7",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/SoulEater/souleater7.png"
+   },
+   {
+    "name": "SoulEater · souleater70",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/SoulEater/souleater70.png"
+   },
+   {
+    "name": "SoulEater · souleater8",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/SoulEater/souleater8.png"
+   },
+   {
+    "name": "SoulEater · souleater9",
+    "kind": "image",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/SoulEater/souleater9.png"
+   },
+   {
+    "name": "ASCII · asciiart",
+    "kind": "ascii",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart.txt"
+   },
+   {
+    "name": "ASCII · asciiart10",
+    "kind": "ascii",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart10.txt"
+   },
+   {
+    "name": "ASCII · asciiart11",
+    "kind": "ascii",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart11.txt"
+   },
+   {
+    "name": "ASCII · asciiart12",
+    "kind": "ascii",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart12.txt"
+   },
+   {
+    "name": "ASCII · asciiart13",
+    "kind": "ascii",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart13.txt"
+   },
+   {
+    "name": "ASCII · asciiart14",
+    "kind": "ascii",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart14.txt"
+   },
+   {
+    "name": "ASCII · asciiart2",
+    "kind": "ascii",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart2.txt"
+   },
+   {
+    "name": "ASCII · asciiart3",
+    "kind": "ascii",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart3.txt"
+   },
+   {
+    "name": "ASCII · asciiart4",
+    "kind": "ascii",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart4.txt"
+   },
+   {
+    "name": "ASCII · asciiart5",
+    "kind": "ascii",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart5.txt"
+   },
+   {
+    "name": "ASCII · asciiart6",
+    "kind": "ascii",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart6.txt"
+   },
+   {
+    "name": "ASCII · asciiart7",
+    "kind": "ascii",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart7.txt"
+   },
+   {
+    "name": "ASCII · asciiart8",
+    "kind": "ascii",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart8.txt"
+   },
+   {
+    "name": "ASCII · asciiart9",
+    "kind": "ascii",
+    "url": "https://github.com/CheikhNaro/ffthemes/blob/f154ff8f9447fb6876c1b60e4b6023d6b16c53c9/themes/ascii/asciiart9.txt"
+   }
+  ]
+ },
+ {
+  "group": "jan-rex/my-fastfetch-config",
+  "entries": [
+   {
+    "name": "logo_text_ansi-shadow",
+    "kind": "ascii",
+    "url": "https://github.com/jan-rex/my-fastfetch-config/blob/270a29349447c8e64fda8e17d9b832b8f6c6cd28/fastfetch/logo_text_ansi-shadow.txt"
+   },
+   {
+    "name": "logo_text_bloody",
+    "kind": "ascii",
+    "url": "https://github.com/jan-rex/my-fastfetch-config/blob/270a29349447c8e64fda8e17d9b832b8f6c6cd28/fastfetch/logo_text_bloody.txt"
+   },
+   {
+    "name": "logo_text_blurvision-ascii",
+    "kind": "ascii",
+    "url": "https://github.com/jan-rex/my-fastfetch-config/blob/270a29349447c8e64fda8e17d9b832b8f6c6cd28/fastfetch/logo_text_blurvision-ascii.txt"
+   }
+  ]
+ }
+]
