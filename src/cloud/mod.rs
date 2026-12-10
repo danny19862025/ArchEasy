@@ -475,15 +475,28 @@ fn page_with_client_and_selection(
         save_local.connect_clicked(move |_| {
             let Some(window) = weak_window.upgrade() else { return; };
             let paths: Vec<_> = choices.borrow().iter().filter(|(c, _)| c.is_active()).map(|(_, p)| p.clone()).collect();
-            if paths.is_empty() { return; }
+            if paths.is_empty() { status.set_text("Tick at least one config to back up."); return; }
             let (form, spinner, status, home) = (form.clone(), spinner.clone(), status.clone(), home.clone());
             let name = format!("archeasy-{}.zip", core::unique_name());
             let mut dialog = gtk::FileDialog::builder().title("Save config backup ZIP").initial_name(name.as_str());
             let documents = glib::user_special_dir(glib::UserDirectory::Documents).unwrap_or_else(|| home.clone());
             if documents.is_dir() { dialog = dialog.initial_folder(&gtk::gio::File::for_path(&documents)); }
             dialog.build().save(Some(&window), gtk::gio::Cancellable::NONE, move |result| {
-                let Ok(file) = result else { return; };
-                let Some(output) = file.path() else { return; };
+                let file = match result {
+                    Ok(file) => file,
+                    Err(e) if e.matches(gtk::DialogError::Dismissed) || e.matches(gtk::DialogError::Cancelled) => {
+                        status.set_text("Local backup cancelled.");
+                        return;
+                    }
+                    Err(e) => {
+                        status.set_text(&format!("Could not open the save dialog: {e}"));
+                        return;
+                    }
+                };
+                let Some(output) = file.path() else {
+                    status.set_text("Choose a folder on this computer for the backup ZIP.");
+                    return;
+                };
                 let staging = glib::user_cache_dir().join("archeasy/cloud-staging");
                 job(&form, &spinner, &status, "Saving the selected configs to a local ZIP…", move || {
                     let snapshot = core::snapshot(&home, &paths, &staging)?;
