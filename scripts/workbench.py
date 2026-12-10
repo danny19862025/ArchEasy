@@ -636,6 +636,11 @@ if __name__ == '__main__':
         if terminal:
             # Never echo imported contents or secret values. Paths are reviewable.
             print('Review operation:', json.dumps(request, indent=2), flush=True)
+            # Fail before asking for approval when there is nothing that could run.
+            if request.get('action') == 'snapshot':
+                reason = core.snapshot_unavailable(*core.snapshot_context())
+                if reason:
+                    raise Error(reason)
             if request.get('action') not in {'creator-install', 'software-install', 'software-remove', 'software-flatpak-install', 'official', 'restic-check', 'restic-list'} and input('Type YES to approve: ') != 'YES':
                 raise Error('Cancelled before changes')
         if isinstance(request.get('_cancel_path'), str):

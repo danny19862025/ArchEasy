@@ -30,6 +30,22 @@ class ManagementTests(unittest.TestCase):
             ('unknown', False, False, 'files'), ('ext4', False, True, 'timeshift')]:
             self.assertEqual(m.snapshot_backend({'fstype': fs}, snapper, timeshift), expected)
 
+    def test_snapshot_unavailable_explains_what_to_install(self):
+        self.assertIsNone(m.snapshot_unavailable({'fstype': 'btrfs'}, 'snapper'))
+        self.assertIsNone(m.snapshot_unavailable({'fstype': 'ext4'}, 'timeshift'))
+        ext4 = m.snapshot_unavailable({'fstype': 'ext4'}, 'files')
+        self.assertIn('ext4', ext4)
+        self.assertIn('Timeshift', ext4)
+        self.assertIn('RSYNC', ext4)
+        self.assertIn('snapper', m.snapshot_unavailable({'fstype': 'btrfs'}, 'files'))
+        self.assertIn('Both Snapper and Timeshift', m.snapshot_unavailable({'fstype': 'btrfs'}, 'conflict'))
+        with patch.object(m, 'snapshot_context', return_value=({'fstype': 'ext4'}, 'files')):
+            self.assertIn('ext4', m.dispatch({'action': 'snapshot-check'}))
+            with self.assertRaisesRegex(m.OperationError, 'RSYNC'):
+                m.dispatch({'action': 'snapshot'}, interactive=True)
+        with patch.object(m, 'snapshot_context', return_value=({'fstype': 'btrfs'}, 'snapper')):
+            self.assertEqual(m.dispatch({'action': 'snapshot-check'}), 'ok')
+
     def test_destination_validation(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder)

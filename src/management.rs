@@ -159,6 +159,32 @@ pub(crate) fn terminal_button(
     });
 }
 
+// Check for a snapshot tool first, so the terminal only opens when one can run.
+fn snapshot_button(body: &gtk::Box, status: &gtk::Label) {
+    let button = gtk::Button::with_label("Create Snapshot…");
+    body.append(&button);
+    let status = status.clone();
+    button.connect_clicked(move |_| {
+        status.set_text("Checking for a snapshot tool…");
+        let done = status.clone();
+        crate::system_tools::task(
+            &status,
+            || inspect(json!({"action":"snapshot-check"})),
+            move |result| {
+                let result = result.trim();
+                if result != "ok" {
+                    done.set_text(result);
+                    return;
+                }
+                match launch(json!({"action":"snapshot"})) {
+                    Ok(()) => done.set_text("Terminal opened for explicit approval. Review the result there, then refresh this page and View Logs."),
+                    Err(error) => done.set_text(&error),
+                }
+            },
+        );
+    });
+}
+
 pub(crate) fn entry(body: &gtk::Box, title: &str) -> gtk::Entry {
     let entry = gtk::Entry::builder().placeholder_text(title).build();
     entry.set_tooltip_text(Some(title));
@@ -205,7 +231,7 @@ pub fn page(parent: &gtk::ApplicationWindow, kind: &str) -> gtk::Box {
                 &text,
                 &status,
             );
-            terminal_button(&body, "Create Snapshot…", "snapshot", vec![], &status);
+            snapshot_button(&body, &status);
             let first = entry(&body, "First Snapper snapshot ID");
             let second = entry(&body, "Second Snapper snapshot ID");
             let compare = gtk::Button::with_label("Compare Snapshots");

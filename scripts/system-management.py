@@ -150,6 +150,24 @@ def snapshot_context():
     return fs, backend
 
 
+def snapshot_unavailable(fs, backend):
+    """Plain-language reason a manual root snapshot cannot run, or None."""
+    if backend in ('snapper', 'timeshift'):
+        return None
+    if backend == 'conflict':
+        return ('Both Snapper and Timeshift are configured for this system. Pick one and remove the '
+                'other configuration in its own tool; ArchEasy will not choose between them.')
+    fstype = fs.get('fstype') or 'unknown'
+    if fstype == 'btrfs':
+        how = ('Install snapper and create a root config (sudo snapper -c root create-config /), '
+               'or install Timeshift and set it up in BTRFS mode.')
+    else:
+        how = (f'Your root filesystem is {fstype}, which has no built-in snapshots. Install Timeshift '
+               '(sudo pacman -S timeshift), open it once and set it up in RSYNC mode with a backup drive.')
+    return (f'No system snapshot tool is set up. {how} Then try Create Snapshot again. '
+            'To back up just your config files, use Cloud Backup → Save to local file.')
+
+
 def backups():
     fs, backend = snapshot_context()
     details = [f'Root filesystem: {fs}', f'Snapshot backend: {backend}',
@@ -164,7 +182,7 @@ def backups():
     elif backend == 'conflict':
         details.append('Both configurations exist. Resolve ownership in their tools before creating snapshots. No configuration is changed by ArchEasy.')
     else:
-        details.append('No verified root snapshot configuration. Use Export Backup or configure one supported provider first.')
+        details.append(snapshot_unavailable(fs, backend))
     return '\n\n'.join(details)
 
 
@@ -406,6 +424,8 @@ def dispatch(request, interactive=False):
         return optional(['glxinfo', '-B']) + '\n\n' + optional(['vulkaninfo', '--summary']) + '\nSoftware renderers such as llvmpipe/lavapipe indicate software rendering. A headless session may be unable to test graphics.'
     if action == 'firmware':
         return optional(['fwupdmgr', 'get-devices']) + '\n\n' + optional(['fwupdmgr', 'get-updates']) + '\nNo firmware is installed. Availability may use cached metadata; review fwupd and vendor instructions separately.'
+    if action == 'snapshot-check':
+        return snapshot_unavailable(*snapshot_context()) or 'ok'
     if not interactive:
         raise OperationError('This operation requires an explicitly approved interactive terminal')
     if os.geteuid() == 0:
@@ -442,12 +462,12 @@ def dispatch(request, interactive=False):
             return 'Official and AUR upgrades completed. Reboot may be required; review pacman.log.'
         return 'Official full upgrade completed. Reboot may be required; review pacman.log.'
     if action == 'snapshot':
-        _, backend = snapshot_context()
+        fs, backend = snapshot_context()
         if backend == 'snapper':
             return run(['sudo', 'snapper', '-c', 'root', 'create', '--type', 'single', '--description', 'ArchEasy manual snapshot'], interactive=True)
         if backend == 'timeshift':
             return run(['sudo', 'timeshift', '--create', '--comments', 'ArchEasy manual snapshot', '--tags', 'O'], interactive=True)
-        raise OperationError('No unambiguous compatible snapshot provider; inspect Backup & Restore first')
+        raise OperationError(snapshot_unavailable(fs, backend))
     if action == 'flatpak':
         for scope in ['--user', '--system']:
             run(['flatpak', 'update', scope], interactive=True)
@@ -508,6 +528,9 @@ def execute(request, interactive=False):
             record.update(status='completed', output=result[:131072])
             return result or 'Completed; review terminal output.'
         except Exception as error:
+            if TERMINAL_LOG:
+                with open(TERMINAL_LOG, 'a') as log:
+                    log.write(f'Operation failed: {error}\n')
             record.update(status='failed; transaction completion must be inspected', error=str(error),
                           recovery='Review this operation and pacman.log. Resolve locks/network/storage errors, recheck updates and approve a new full transaction. Do not blindly downgrade or delete locks.')
             raise
