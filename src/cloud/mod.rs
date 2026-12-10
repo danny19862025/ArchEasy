@@ -310,6 +310,12 @@ fn page_with_client_and_selection(
     status.set_selectable(true);
     status.set_hexpand(true);
     progress.append(&status);
+    let save_local = gtk::Button::with_label("Save to local file…");
+    save_local.set_widget_name("cloud-save-local");
+    save.bind_property("sensitive", &save_local, "sensitive")
+        .sync_create()
+        .build();
+    progress.append(&save_local);
     progress.append(&save);
     page.append(&progress);
     let choices: Choices = Rc::new(RefCell::new(vec![]));
@@ -459,6 +465,34 @@ fn page_with_client_and_selection(
             },
         );
     });
+    {
+        let weak_window = window.downgrade();
+        let form = form.clone();
+        let spinner = spinner.clone();
+        let status = status.clone();
+        let choices = choices.clone();
+        let home = home.clone();
+        save_local.connect_clicked(move |_| {
+            let Some(window) = weak_window.upgrade() else { return; };
+            let paths: Vec<_> = choices.borrow().iter().filter(|(c, _)| c.is_active()).map(|(_, p)| p.clone()).collect();
+            if paths.is_empty() { return; }
+            let (form, spinner, status, home) = (form.clone(), spinner.clone(), status.clone(), home.clone());
+            let name = format!("archeasy-{}.zip", core::unique_name());
+            let mut dialog = gtk::FileDialog::builder().title("Save config backup ZIP").initial_name(name.as_str());
+            let documents = glib::user_special_dir(glib::UserDirectory::Documents).unwrap_or_else(|| home.clone());
+            if documents.is_dir() { dialog = dialog.initial_folder(&gtk::gio::File::for_path(&documents)); }
+            dialog.build().save(Some(&window), gtk::gio::Cancellable::NONE, move |result| {
+                let Ok(file) = result else { return; };
+                let Some(output) = file.path() else { return; };
+                let staging = glib::user_cache_dir().join("archeasy/cloud-staging");
+                job(&form, &spinner, &status, "Saving the selected configs to a local ZIP…", move || {
+                    let snapshot = core::snapshot(&home, &paths, &staging)?;
+                    let zip = core::save_zip(&snapshot, &output)?;
+                    Ok((zip, snapshot.files, snapshot.bytes, snapshot.skipped))
+                }, |(zip, files, bytes, skipped)| format!("Saved {files} files ({:.1} MiB) to {}. Skipped {skipped} caches, sensitive paths and links/special files.", bytes as f64 / 1048576.0, zip.display()));
+            });
+        });
+    }
     let weak_window = window.downgrade();
     let save_form = form.clone();
     let save_spin = spinner.clone();

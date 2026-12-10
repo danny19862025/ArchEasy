@@ -178,6 +178,55 @@ impl Client {
         Ok(target)
     }
 }
+// Pack a snapshot (files/ + manifest.json) into a private local ZIP. Written
+// beside the target first so a failed save never leaves a half ZIP behind.
+pub fn save_zip(snapshot: &Snapshot, output: &Path) -> Result<PathBuf, String> {
+    const SCRIPT: &str = r#"
+import os, sys, zipfile
+source, output = sys.argv[1], sys.argv[2]
+part = output + '.part'
+fd = os.open(part, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+try:
+    with os.fdopen(fd, 'wb') as stream, zipfile.ZipFile(stream, 'w', zipfile.ZIP_DEFLATED) as archive:
+        for directory, folders, files in os.walk(source):
+            folders.sort()
+            rel = os.path.relpath(directory, source)
+            if rel != '.' and not files and not folders:
+                archive.writestr(rel + '/', '')
+            for name in sorted(files):
+                path = os.path.join(directory, name)
+                archive.write(path, os.path.relpath(path, source))
+    os.replace(part, output)
+except BaseException:
+    try: os.unlink(part)
+    except FileNotFoundError: pass
+    raise
+"#;
+    let output = if output
+        .extension()
+        .is_some_and(|e| e.eq_ignore_ascii_case("zip"))
+    {
+        output.to_path_buf()
+    } else {
+        output.with_extension("zip")
+    };
+    let out = Command::new("python3")
+        .args(["-I", "-c", SCRIPT])
+        .arg(&snapshot.path)
+        .arg(&output)
+        .output()
+        .map_err(|e| format!("Python 3 is required for local ZIP backups: {e}"))?;
+    if !out.status.success() {
+        let error = String::from_utf8_lossy(&out.stderr);
+        return Err(error
+            .trim()
+            .lines()
+            .last()
+            .unwrap_or("ZIP failed")
+            .to_owned());
+    }
+    Ok(output)
+}
 pub fn parse_remotes(text: &str) -> Result<Vec<Remote>, String> {
     let values: Vec<Value> =
         serde_json::from_str(text).map_err(|e| format!("Could not read connections: {e}"))?;

@@ -450,3 +450,35 @@ fn cloud_backup_excludes_xdg_firefox_and_thunderbird_profiles() {
     assert!(!snapshot.path.join("files/.config/gh/hosts.yml").exists());
     assert!(snapshot.path.join("files/.config/gh/config.yml").is_file());
 }
+#[test]
+fn local_zip_backup_contains_selected_configs_and_manifest() {
+    let fixture = Fixture::new();
+    let home = fixture.home();
+    let snapshot = core::snapshot(
+        &home,
+        &[home.join(".config/example")],
+        &fixture.0.join("stage"),
+    )
+    .unwrap();
+    let zip = core::save_zip(&snapshot, &fixture.0.join("my-backup")).unwrap();
+    assert_eq!(zip, fixture.0.join("my-backup.zip"));
+    assert_eq!(
+        fs::metadata(&zip).unwrap().permissions().mode() & 0o777,
+        0o600
+    );
+    let listing = std::process::Command::new("python3")
+        .args([
+            "-c",
+            "import sys,zipfile;print('\\n'.join(zipfile.ZipFile(sys.argv[1]).namelist()))",
+        ])
+        .arg(&zip)
+        .output()
+        .unwrap();
+    let names = String::from_utf8(listing.stdout).unwrap();
+    assert!(names.contains("manifest.json"), "{names}");
+    assert!(
+        names.contains("files/.config/example/settings.conf"),
+        "{names}"
+    );
+    assert!(!fixture.0.join("my-backup.zip.part").exists());
+}
