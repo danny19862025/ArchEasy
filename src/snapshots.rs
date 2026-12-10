@@ -395,13 +395,14 @@ pub(crate) fn dialog(parent: &gtk::ApplicationWindow) {
             let progress_file = progress_path();
             let watch = watch_progress(&bar, progress_file.clone());
             let write_to = progress_file.clone();
+            let remembered = destination.clone();
             system_tools::task_with_finish(&status, move || {
                 let script = if include_apps {
                     let _ = std::fs::write(&write_to, r#"{"phase":"apps"}"#);
                     system_export::inventory("")?
                 } else { String::new() };
                 run(json!({"home":glib::home_dir(), "destination":destination, "paths":paths, "script":script, "progress":write_to}))
-            }, move |message| { done.set_text(&message); tell(&ok_owner, "Backup saved", &message); }, move || {
+            }, move |message| { remember_backup(&remembered); done.set_text(&message); tell(&ok_owner, "Backup saved", &message); }, move || {
                 watch.stop();
                 let _ = std::fs::remove_file(&progress_file);
                 form.set_sensitive(true);
@@ -437,6 +438,375 @@ pub(crate) fn dialog(parent: &gtk::ApplicationWindow) {
     dialog.present();
 }
 
+// ---- Delete / restore backups -------------------------------------------
+
+/// Remembered backup ZIPs (one path per line), so ZIPs saved anywhere are listed.
+fn backup_index() -> PathBuf {
+    glib::home_dir().join(".local/state/archeasy/backup-zips.txt")
+}
+pub(crate) fn remember_backup(path: &std::path::Path) {
+    let index = backup_index();
+    if let Some(dir) = index.parent() {
+        let _ = std::fs::create_dir_all(dir);
+    }
+    if let Ok(mut file) = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(index)
+    {
+        let _ = writeln!(file, "{}", path.display());
+    }
+}
+fn is_backup_name(path: &std::path::Path) -> bool {
+    path.file_name()
+        .and_then(|n| n.to_str())
+        .is_some_and(|n| n.starts_with("archeasy-") && n.ends_with(".zip"))
+}
+/// ArchEasy ZIPs from the index plus Documents, Downloads, Desktop and home; newest first.
+pub(crate) fn find_backups(
+    home: &std::path::Path,
+    index: &std::path::Path,
+) -> Vec<(PathBuf, u64, std::time::SystemTime)> {
+    let mut candidates: Vec<PathBuf> = std::fs::read_to_string(index)
+        .unwrap_or_default()
+        .lines()
+        .map(PathBuf::from)
+        .collect();
+    for dir in ["Documents", "Downloads", "Desktop", ""] {
+        if let Ok(entries) = std::fs::read_dir(home.join(dir)) {
+            candidates.extend(
+                entries
+                    .flatten()
+                    .map(|e| e.path())
+                    .filter(|p| is_backup_name(p)),
+            );
+        }
+    }
+    let mut seen = std::collections::BTreeSet::new();
+    let mut found: Vec<_> = candidates
+        .into_iter()
+        .filter(|p| seen.insert(p.clone()))
+        .filter_map(|p| {
+            let meta = std::fs::symlink_metadata(&p).ok()?;
+            meta.is_file().then(|| {
+                (
+                    p,
+                    meta.len(),
+                    meta.modified().unwrap_or(std::time::UNIX_EPOCH),
+                )
+            })
+        })
+        .collect();
+    found.sort_by_key(|entry| std::cmp::Reverse(entry.2));
+    found
+}
+fn describe(size: u64, modified: std::time::SystemTime) -> String {
+    let when = modified
+        .duration_since(std::time::UNIX_EPOCH)
+        .ok()
+        .and_then(|d| glib::DateTime::from_unix_local(d.as_secs() as i64).ok())
+        .and_then(|d| d.format("%d %b %Y, %H:%M").ok())
+        .map(|s| s.to_string())
+        .unwrap_or_default();
+    format!("{:.1} MB · {when}", size as f64 / 1_000_000.0)
+}
+#[derive(Clone, Copy, PartialEq)]
+pub(crate) enum Manage {
+    Delete,
+    Restore,
+}
+fn alert(window: &gtk::Window, title: &str, text: &str) {
+    gtk::AlertDialog::builder()
+        .message(title)
+        .detail(text)
+        .buttons(["OK"])
+        .build()
+        .show(Some(window));
+}
+fn timeshift_installed() -> bool {
+    std::env::var_os("PATH").is_some_and(|paths| {
+        std::env::split_paths(&paths).any(|d| d.join("timeshift-launcher").is_file())
+    })
+}
+pub(crate) fn manage(parent: &gtk::ApplicationWindow, mode: Manage) {
+    let title = if mode == Manage::Delete {
+        "Delete backups"
+    } else {
+        "Restore a backup"
+    };
+    let window = gtk::Window::builder()
+        .title(title)
+        .transient_for(parent)
+        .modal(true)
+        .default_width(680)
+        .default_height(560)
+        .build();
+    window.set_widget_name(if mode == Manage::Delete {
+        "backup-delete-window"
+    } else {
+        "backup-restore-window"
+    });
+    about::follow_theme(parent, window.upcast_ref());
+    let body = gtk::Box::new(gtk::Orientation::Vertical, 12);
+    system_tools::margins(&body);
+    let intro = label(
+        if mode == Manage::Delete {
+            "ArchEasy backup ZIPs on this computer. Delete moves the file to the Trash, so you can still get it back."
+        } else {
+            "ArchEasy backup ZIPs on this computer. Restore verifies the ZIP and unpacks it into a new folder you choose; your live files are never overwritten."
+        },
+        "subtitle",
+    );
+    intro.set_wrap(true);
+    body.append(&intro);
+    let list = gtk::Box::new(gtk::Orientation::Vertical, 8);
+    list.set_widget_name("backup-list");
+    let scroll = gtk::ScrolledWindow::builder()
+        .child(&list)
+        .min_content_height(200)
+        .vexpand(true)
+        .hscrollbar_policy(gtk::PolicyType::Never)
+        .build();
+    body.append(&scroll);
+    let other = gtk::Button::with_label(if mode == Manage::Delete {
+        "Choose another ZIP to delete…"
+    } else {
+        "Choose another ZIP to restore…"
+    });
+    other.set_halign(gtk::Align::Start);
+    body.append(&other);
+    let status = label("", "subtitle");
+    status.set_wrap(true);
+    status.set_selectable(true);
+    body.append(&status);
+    let bar = gtk::ProgressBar::builder()
+        .show_text(true)
+        .visible(false)
+        .build();
+    body.append(&bar);
+    // System snapshots are handled by Timeshift/Snapper, not by these ZIP tools.
+    let system = gtk::Box::new(gtk::Orientation::Vertical, 8);
+    if timeshift_installed() {
+        let open = gtk::Button::with_label(if mode == Manage::Delete {
+            "Delete system snapshots in Timeshift…"
+        } else {
+            "Restore a system snapshot in Timeshift…"
+        });
+        open.set_halign(gtk::Align::Start);
+        let st = status.clone();
+        open.connect_clicked(move |_| {
+            if let Err(e) = Command::new("timeshift-launcher").spawn() {
+                st.set_text(&format!("Could not open Timeshift: {e}"));
+            }
+        });
+        system.append(&open);
+    }
+    let guide = label("Loading guide…", "subtitle");
+    guide.set_wrap(true);
+    guide.set_selectable(true);
+    system.append(&guide);
+    let expander = gtk::Expander::builder()
+        .label("System snapshots (Timeshift / Snapper)")
+        .child(&system)
+        .build();
+    body.append(&expander);
+    let action = if mode == Manage::Delete {
+        "policy"
+    } else {
+        "recovery"
+    };
+    let guide_done = guide.clone();
+    system_tools::task(
+        &guide,
+        move || crate::management::inspect(json!({"action":action})),
+        move |text| guide_done.set_text(text.trim()),
+    );
+    let close = gtk::Button::with_label("Close");
+    close.set_halign(gtk::Align::End);
+    let w = window.downgrade();
+    close.connect_clicked(move |_| {
+        if let Some(w) = w.upgrade() {
+            w.close();
+        }
+    });
+    body.append(&close);
+    window.set_child(Some(&body));
+
+    // Rebuilds the list; each row acts on its own file.
+    type Refresh = Rc<RefCell<Option<Rc<dyn Fn()>>>>;
+    let refresh: Refresh = Rc::default();
+    let act: Rc<dyn Fn(PathBuf)> = {
+        let (window, status, bar, refresh) = (
+            window.downgrade(),
+            status.clone(),
+            bar.clone(),
+            refresh.clone(),
+        );
+        Rc::new(move |path: PathBuf| {
+            let Some(window) = window.upgrade() else {
+                return;
+            };
+            let name = path
+                .file_name()
+                .map(|n| n.to_string_lossy().into_owned())
+                .unwrap_or_default();
+            if mode == Manage::Delete {
+                let (status, refresh, w) = (status.clone(), refresh.clone(), window.downgrade());
+                gtk::AlertDialog::builder()
+                    .message(format!("Delete {name}?"))
+                    .detail(format!(
+                        "{}\n\nIt will be moved to the Trash.",
+                        path.display()
+                    ))
+                    .buttons(["Cancel", "Move to Trash"])
+                    .cancel_button(0)
+                    .default_button(0)
+                    .build()
+                    .choose(Some(&window), gtk::gio::Cancellable::NONE, move |choice| {
+                        if choice != Ok(1) {
+                            return;
+                        }
+                        match gtk::gio::File::for_path(&path).trash(gtk::gio::Cancellable::NONE) {
+                            Ok(()) => status.set_text(&format!("Moved {name} to the Trash.")),
+                            Err(e) => {
+                                status.set_text(&format!("Could not delete {name}: {e}"));
+                                if let Some(w) = w.upgrade() {
+                                    alert(&w, "Could not delete the backup", &e.to_string());
+                                }
+                            }
+                        }
+                        if let Some(r) = refresh.borrow().clone() {
+                            r();
+                        }
+                    });
+            } else {
+                let (status, bar, w) = (status.clone(), bar.clone(), window.downgrade());
+                let mut chooser =
+                    gtk::FileDialog::builder().title("Choose where to unpack the backup");
+                if let Some(parent) = path.parent() {
+                    chooser = chooser.initial_folder(&gtk::gio::File::for_path(parent));
+                }
+                chooser.build().select_folder(Some(&window), gtk::gio::Cancellable::NONE, move |result| {
+                    let folder = match chosen(result) { Ok(p) => p, Err(m) => { status.set_text(&m); return; } };
+                    let stem = name.trim_end_matches(".zip").to_owned();
+                    let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_secs();
+                    let destination = folder.join(format!("{stem}-restored-{nanos}"));
+                    status.set_text(&format!("Verifying and unpacking {name}…"));
+                    let watch = pulse(&bar, "Verifying and unpacking…");
+                    let (done, failed) = (status.clone(), status.clone());
+                    let (ok_w, err_w) = (w.clone(), w.clone());
+                    let opened = destination.clone();
+                    system_tools::task_with_finish(&status, move || run(json!({"action":"restore", "source":path, "destination":destination})), move |message| {
+                        done.set_text(&message);
+                        if let Some(w) = ok_w.upgrade() {
+                            let folder = opened.clone();
+                            gtk::AlertDialog::builder().message("Backup restored").detail(&message).buttons(["OK", "Open folder"]).build().choose(Some(&w), gtk::gio::Cancellable::NONE, move |choice| {
+                                if choice == Ok(1) {
+                                    gtk::FileLauncher::new(Some(&gtk::gio::File::for_path(&folder))).launch(gtk::Window::NONE, gtk::gio::Cancellable::NONE, |_| {});
+                                }
+                            });
+                        }
+                    }, move || {
+                        watch.stop();
+                        let text = failed.text();
+                        if !text.starts_with("Verified") && !text.starts_with("Unpacked") && !text.starts_with("Verifying") && let Some(w) = err_w.upgrade() { alert(&w, "Restore failed", &text); }
+                    });
+                });
+            }
+        })
+    };
+    let fill: Rc<dyn Fn()> = {
+        let (list, act) = (list.clone(), act.clone());
+        Rc::new(move || {
+            while let Some(child) = list.first_child() {
+                list.remove(&child);
+            }
+            let found = find_backups(&glib::home_dir(), &backup_index());
+            if found.is_empty() {
+                let empty = label(
+                    "No ArchEasy backup ZIPs found in Documents, Downloads, Desktop or your home folder. Use “Choose another ZIP…” if yours is elsewhere.",
+                    "subtitle",
+                );
+                empty.set_wrap(true);
+                list.append(&empty);
+            }
+            for (path, size, modified) in found {
+                let row = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+                let text = gtk::Box::new(gtk::Orientation::Vertical, 2);
+                text.set_hexpand(true);
+                let name = label(
+                    &path
+                        .file_name()
+                        .map(|n| n.to_string_lossy().into_owned())
+                        .unwrap_or_default(),
+                    "name",
+                );
+                name.set_wrap(true);
+                name.set_wrap_mode(gtk::pango::WrapMode::WordChar);
+                text.append(&name);
+                let detail = label(
+                    &format!(
+                        "{} · {}",
+                        describe(size, modified),
+                        path.parent()
+                            .map(|p| p.display().to_string())
+                            .unwrap_or_default()
+                    ),
+                    "subtitle",
+                );
+                detail.set_wrap(true);
+                detail.set_wrap_mode(gtk::pango::WrapMode::WordChar);
+                text.append(&detail);
+                row.append(&text);
+                let button = gtk::Button::with_label(if mode == Manage::Delete {
+                    "Delete…"
+                } else {
+                    "Restore…"
+                });
+                if mode == Manage::Delete {
+                    button.add_css_class("destructive-action");
+                } else {
+                    button.add_css_class("suggested-action");
+                }
+                button.set_valign(gtk::Align::Center);
+                let act = act.clone();
+                button.connect_clicked(move |_| act(path.clone()));
+                row.append(&button);
+                list.append(&row);
+            }
+        })
+    };
+    *refresh.borrow_mut() = Some(fill.clone());
+    fill();
+    let (w, act_other) = (window.downgrade(), act.clone());
+    let status_other = status.clone();
+    other.connect_clicked(move |_| {
+        let Some(window) = w.upgrade() else {
+            return;
+        };
+        let act = act_other.clone();
+        let status = status_other.clone();
+        let filter = gtk::FileFilter::new();
+        filter.add_pattern("*.zip");
+        filter.set_name(Some("ZIP backups"));
+        let filters = gtk::gio::ListStore::new::<gtk::FileFilter>();
+        filters.append(&filter);
+        gtk::FileDialog::builder()
+            .title("Choose an ArchEasy backup ZIP")
+            .filters(&filters)
+            .build()
+            .open(
+                Some(&window),
+                gtk::gio::Cancellable::NONE,
+                move |result| match chosen(result) {
+                    Ok(path) => act(path),
+                    Err(m) => status.set_text(&m),
+                },
+            );
+    });
+    window.present();
+}
+
 pub fn button(page: &gtk::Box, parent: &gtk::ApplicationWindow) {
     let button = gtk::Button::with_label("Snapshots & backups…");
     button.set_widget_name("portable-snapshots");
@@ -453,6 +823,49 @@ pub fn button(page: &gtk::Box, parent: &gtk::ApplicationWindow) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn finds_remembered_and_common_folder_backups_newest_first() {
+        let root = std::env::temp_dir().join(format!(
+            "archeasy-find-{}-{}",
+            std::process::id(),
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .unwrap()
+                .as_nanos()
+        ));
+        let home = root.join("home");
+        for dir in ["Documents", "Downloads", "elsewhere"] {
+            std::fs::create_dir_all(home.join(dir)).unwrap();
+        }
+        let old = home.join("Documents/archeasy-snapshot-1.zip");
+        std::fs::write(&old, b"a").unwrap();
+        std::thread::sleep(std::time::Duration::from_millis(20));
+        let new = home.join("Downloads/archeasy-config-2.zip");
+        std::fs::write(&new, b"bb").unwrap();
+        let remembered = home.join("elsewhere/my-backup.zip");
+        std::fs::write(&remembered, b"c").unwrap();
+        std::fs::write(home.join("Documents/holiday.zip"), b"x").unwrap();
+        std::fs::write(home.join("Documents/archeasy-notes.txt"), b"x").unwrap();
+        let index = root.join("index.txt");
+        std::fs::write(
+            &index,
+            format!(
+                "{}\n{}\n{}\n",
+                remembered.display(),
+                old.display(),
+                root.join("gone.zip").display()
+            ),
+        )
+        .unwrap();
+        let found: Vec<_> = find_backups(&home, &index)
+            .into_iter()
+            .map(|(p, _, _)| p)
+            .collect();
+        assert_eq!(found.len(), 3, "{found:?}");
+        assert!(found.contains(&remembered) && found.contains(&old) && found.contains(&new));
+        assert!(found.iter().position(|p| p == &new) < found.iter().position(|p| p == &old));
+        let _ = std::fs::remove_dir_all(root);
+    }
     #[test]
     fn progress_text_covers_each_phase() {
         assert_eq!(
@@ -560,5 +973,56 @@ mod tests {
         );
         window.close();
         parent.close();
+    }
+    #[test]
+    #[ignore = "requires a graphical session and an isolated HOME"]
+    fn delete_and_restore_windows_list_backups() {
+        let home = glib::home_dir();
+        assert!(
+            home.starts_with(std::env::temp_dir()),
+            "run with an isolated HOME"
+        );
+        std::fs::create_dir_all(home.join("Documents")).unwrap();
+        std::fs::write(home.join("Documents/archeasy-snapshot-1.zip"), b"zip").unwrap();
+        gtk::init().unwrap();
+        let app = gtk::Application::builder()
+            .application_id("io.github.archeasy.ManageTest")
+            .build();
+        app.register(gtk::gio::Cancellable::NONE).unwrap();
+        let parent = gtk::ApplicationWindow::builder().application(&app).build();
+        fn all(root: &gtk::Widget) -> Vec<gtk::Widget> {
+            let mut out = vec![root.clone()];
+            let mut child = root.first_child();
+            while let Some(w) = child {
+                out.extend(all(&w));
+                child = w.next_sibling();
+            }
+            out
+        }
+        for (mode, name, action) in [
+            (Manage::Delete, "backup-delete-window", "Delete…"),
+            (Manage::Restore, "backup-restore-window", "Restore…"),
+        ] {
+            manage(&parent, mode);
+            let window = gtk::Window::list_toplevels()
+                .into_iter()
+                .filter_map(|w| w.downcast::<gtk::Window>().ok())
+                .find(|w| w.widget_name() == name)
+                .unwrap();
+            let widgets = all(window.upcast_ref());
+            assert!(
+                widgets
+                    .iter()
+                    .filter_map(|w| w.clone().downcast::<gtk::Label>().ok())
+                    .any(|l| l.text() == "archeasy-snapshot-1.zip")
+            );
+            assert!(
+                widgets
+                    .iter()
+                    .filter_map(|w| w.clone().downcast::<gtk::Button>().ok())
+                    .any(|b| b.label().as_deref() == Some(action))
+            );
+            window.close();
+        }
     }
 }

@@ -77,6 +77,27 @@ class SnapshotTests(unittest.TestCase):
             for gone in ('Cache', 'Local Storage', 'Network/Cookies', 'node_modules', 'locked', 'mozilla'):
                 self.assertFalse(any(gone in n for n in names), gone)
 
+    def test_cloud_config_zip_unpacks_into_new_folder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root/'archeasy-config.zip'
+            with zipfile.ZipFile(source, 'w') as archive:
+                archive.writestr('manifest.json', json.dumps({'format_version': 1, 'sources_relative_to_home': ['.config/kitty']}))
+                archive.writestr('files/.config/kitty/kitty.conf', 'font_size 12')
+                archive.writestr('files/.config/empty/', '')
+            message = snapshot.restore(str(source), str(root/'out'))
+            self.assertIn('Unpacked config backup', message)
+            self.assertEqual((root/'out/files/.config/kitty/kitty.conf').read_text(), 'font_size 12')
+            self.assertTrue((root/'out/files/.config/empty').is_dir())
+            with self.assertRaises(ValueError):
+                snapshot.restore(str(source), str(root/'out'))
+            bad = root/'bad.zip'
+            with zipfile.ZipFile(bad, 'w') as archive:
+                archive.writestr('manifest.json', json.dumps({'format_version': 1, 'sources_relative_to_home': []}))
+                archive.writestr('elsewhere/x', 'x')
+            with self.assertRaises(ValueError):
+                snapshot.restore(str(bad), str(root/'out2'))
+
     def test_selection_and_destination_validation(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

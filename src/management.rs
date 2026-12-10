@@ -263,20 +263,28 @@ pub fn page(parent: &gtk::ApplicationWindow, kind: &str) -> gtk::Box {
             body.append(&note);
             // Most used first: file backups, then delete and restore.
             crate::snapshots::button(&body, parent);
-            read_button(
-                &body,
-                "Delete Snapshot / Configure Automatic Snapshots — Guide",
-                json!({"action":"policy"}),
-                &text,
-                &status,
-            );
-            read_button(
-                &body,
-                "Restore Snapshot — Recovery Guide",
-                json!({"action":"recovery"}),
-                &text,
-                &status,
-            );
+            for (title, name, mode) in [
+                (
+                    "Delete backups…",
+                    "backup-delete",
+                    crate::snapshots::Manage::Delete,
+                ),
+                (
+                    "Restore backup…",
+                    "backup-restore",
+                    crate::snapshots::Manage::Restore,
+                ),
+            ] {
+                let button = gtk::Button::with_label(title);
+                button.set_widget_name(name);
+                let weak = parent.downgrade();
+                button.connect_clicked(move |_| {
+                    if let Some(parent) = weak.upgrade() {
+                        crate::snapshots::manage(&parent, mode);
+                    }
+                });
+                body.append(&button);
+            }
             read_button(
                 &body,
                 "View Snapshots / Storage Usage",

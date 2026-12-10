@@ -228,6 +228,29 @@ def create(req):
     return f'Saved {target}: {len(entries)} entries, {total:,} bytes; skipped {skipped} caches, sensitive paths, busy files and links/special files.'
 
 
+def restore_config_zip(archive, infos, target):
+    """Unpack a Cloud Backup "Save to local file" ZIP (files/ + manifest.json)."""
+    for info in infos:
+        if info.filename != 'manifest.json' and not info.filename.startswith('files/'):
+            raise ValueError('Unexpected entry in config backup: ' + info.filename)
+        if stat.S_ISLNK(info.external_attr >> 16):
+            raise ValueError('Unsupported archive entry')
+    target.mkdir(mode=0o700)
+    try:
+        for info in infos:
+            path = target/info.filename
+            if info.is_dir():
+                path.mkdir(parents=True, exist_ok=True, mode=0o700)
+                continue
+            path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+            with archive.open(info) as stream, path.open('xb') as output:
+                shutil.copyfileobj(stream, output, 1024*1024)
+            path.chmod(0o600)
+    except BaseException as error:
+        raise ValueError(f'{error}; incomplete output retained at {target}') from error
+    return f'Unpacked config backup to {target}. Review files/ and copy what you want back into your home folder.'
+
+
 def restore(source, destination):
     target = Path(destination)
     if target.exists() or target.is_symlink():
@@ -236,12 +259,14 @@ def restore(source, destination):
         infos = archive.infolist()
         if len(infos) > COUNT+4 or sum(i.file_size for i in infos) > LIMIT + 64*1024**2:
             raise ValueError('Archive exceeds snapshot limits')
-        names = [safe(i.filename) for i in infos]
+        names = [safe(i.filename.rstrip('/') if i.is_dir() else i.filename) for i in infos]
         if len(names) != len(set(names)):
             raise ValueError('Duplicate archive paths')
         if archive.getinfo('manifest.json').file_size > 64*1024**2:
             raise ValueError('Manifest exceeds limits')
         manifest = json.loads(archive.read('manifest.json'))
+        if manifest.get('format_version') == 1 and 'sources_relative_to_home' in manifest:
+            return restore_config_zip(archive, infos, target)
         if manifest.get('format') != 'archeasy-snapshot-v1':
             raise ValueError('Unsupported snapshot format')
         records = manifest['entries']

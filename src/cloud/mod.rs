@@ -536,6 +536,7 @@ fn page_with_client_and_selection(
                 job(&form, &spinner, &status, "Saving the selected configs to a local ZIP…", move || {
                     let result = core::snapshot(&home, &paths, &staging).and_then(|snapshot| {
                         let zip = core::save_zip(&snapshot, &output)?;
+                        crate::snapshots::remember_backup(&zip);
                         Ok(format!("Saved {} files ({:.1} MiB) to {}. Skipped {} caches, sensitive paths and links/special files.", snapshot.files, snapshot.bytes as f64 / 1048576.0, zip.display(), snapshot.skipped))
                     });
                     local_log(&format!("result for {}: {result:?}", output.display()));
