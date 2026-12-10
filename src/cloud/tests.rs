@@ -267,23 +267,12 @@ fn cloud_tab_workflow() {
         .application_id("io.github.archeasy.CloudTest")
         .build();
     app.register(gtk::gio::Cancellable::NONE).unwrap();
-    crate::build_ui(&app);
-    let window = app
-        .active_window()
-        .unwrap()
-        .downcast::<gtk::ApplicationWindow>()
-        .unwrap();
-    let stack = named(window.upcast_ref(), "archeasy-tabs")
-        .downcast::<gtk::Stack>()
-        .unwrap();
+    let window = gtk::ApplicationWindow::new(&app);
+    fs::create_dir_all(home.join(".config/kitty")).unwrap();
+    fs::write(home.join(".config/kitty/kitty.conf"), b"font_size 12\n").unwrap();
     let page = page_with_client(&window, client.clone(), home.clone(), home.join(".config"));
-    stack
-        .child_by_name("cloud")
-        .unwrap()
-        .downcast::<gtk::Box>()
-        .unwrap()
-        .append(&page);
-    stack.set_visible_child_name("cloud");
+    window.set_child(Some(&page));
+    window.present();
     let start = Instant::now();
     wait_until(|| start.elapsed() > Duration::from_secs(2));
     let status = named(page.upcast_ref(), "cloud-status")
@@ -297,13 +286,38 @@ fn cloud_tab_workflow() {
     let save = named(page.upcast_ref(), "cloud-save")
         .downcast::<gtk::Button>()
         .unwrap();
-    assert!(!save.is_sensitive());
-    let source = named(page.upcast_ref(), "cloud-sources");
-    let check = descendants(&source)
-        .into_iter()
-        .find_map(|w| w.downcast::<gtk::CheckButton>().ok())
+    // Important configs sit on top, ticked; other app folders start unticked.
+    let checks = |name: &str| -> Vec<gtk::CheckButton> {
+        descendants(&named(page.upcast_ref(), name))
+            .into_iter()
+            .filter_map(|w| w.downcast::<gtk::CheckButton>().ok())
+            .collect()
+    };
+    let important = checks("cloud-important");
+    assert_eq!(important.len(), 1);
+    assert_eq!(important[0].label().as_deref(), Some("~/.config/kitty"));
+    assert!(important[0].is_active());
+    assert!(save.is_sensitive());
+    let expander = named(page.upcast_ref(), "cloud-others-expander")
+        .downcast::<gtk::Expander>()
         .unwrap();
-    assert!(!check.is_active());
+    assert!(!expander.is_expanded());
+    assert_eq!(expander.label().as_deref(), Some("Other app configs (1)"));
+    expander.set_expanded(true);
+    let others = checks("cloud-others");
+    assert!(others.iter().all(|c| !c.is_active()));
+    let clear = descendants(page.upcast_ref())
+        .into_iter()
+        .filter_map(|w| w.downcast::<gtk::Button>().ok())
+        .find(|b| b.label().as_deref() == Some("Clear all"))
+        .unwrap();
+    clear.emit_clicked();
+    assert!(!important[0].is_active());
+    assert!(!save.is_sensitive());
+    let check = others
+        .into_iter()
+        .find(|c| c.label().as_deref() == Some("~/.config/example"))
+        .unwrap();
     check.set_active(true);
     assert!(save.is_sensitive());
     save.emit_clicked();

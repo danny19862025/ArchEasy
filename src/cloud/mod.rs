@@ -95,6 +95,29 @@ fn add_source(
     list.append(&check);
     Ok(())
 }
+// Files the user picks by hand go in the top list, already ticked.
+fn add_picked(
+    choices: &Choices,
+    list: &gtk::Box,
+    home: &std::path::Path,
+    path: PathBuf,
+    save: &gtk::Button,
+    count: &gtk::Label,
+    status: &gtk::Label,
+) {
+    if let Err(error) = add_source(choices, list, home, path.clone(), save, count) {
+        status.set_text(&error);
+        return;
+    }
+    let check = choices
+        .borrow()
+        .iter()
+        .find(|(_, p)| p == &path)
+        .map(|(c, _)| c.clone());
+    if let Some(check) = check {
+        check.set_active(true);
+    }
+}
 fn account(picker: &gtk::ComboBoxText) -> Result<String, String> {
     picker
         .active_id()
@@ -212,11 +235,33 @@ fn page_with_client_and_selection(
         .placeholder_text("Filter config paths…")
         .build();
     form.append(&search);
+    // Important configs first (ticked); the long tail of app folders is folded away.
     let sources = gtk::Box::new(gtk::Orientation::Vertical, 8);
     sources.set_widget_name("cloud-sources");
+    let important_title = gtk::Box::new(gtk::Orientation::Horizontal, 10);
+    let important_label = text("Important configs");
+    important_label.add_css_class("heading");
+    important_label.set_hexpand(true);
+    important_title.append(&important_label);
+    let select_important = gtk::Button::with_label("Select important");
+    let clear_all = gtk::Button::with_label("Clear all");
+    important_title.append(&select_important);
+    important_title.append(&clear_all);
+    sources.append(&important_title);
+    let important = gtk::Box::new(gtk::Orientation::Vertical, 8);
+    important.set_widget_name("cloud-important");
+    sources.append(&important);
+    let others = gtk::Box::new(gtk::Orientation::Vertical, 8);
+    others.set_widget_name("cloud-others");
+    let others_expander = gtk::Expander::builder()
+        .label("Other app configs")
+        .child(&others)
+        .build();
+    others_expander.set_widget_name("cloud-others-expander");
+    sources.append(&others_expander);
     let source_scroll = gtk::ScrolledWindow::builder()
-        .min_content_height(160)
-        .max_content_height(220)
+        .min_content_height(220)
+        .max_content_height(360)
         .propagate_natural_height(true)
         .hscrollbar_policy(gtk::PolicyType::Never)
         .child(&sources)
@@ -277,11 +322,19 @@ fn page_with_client_and_selection(
             );
         }
     });
+    let mut other_count = 0;
     for path in core::suggestions(&home, &config) {
-        let _ = add_source(&choices, &sources, &home, path, &save, &count);
+        let list = if core::is_important(&home, &path) {
+            &important
+        } else {
+            other_count += 1;
+            &others
+        };
+        let _ = add_source(&choices, list, &home, path, &save, &count);
     }
+    others_expander.set_label(Some(&format!("Other app configs ({other_count})")));
     for path in selected {
-        if let Err(error) = add_source(&choices, &sources, &home, path.clone(), &save, &count) {
+        if let Err(error) = add_source(&choices, &important, &home, path.clone(), &save, &count) {
             status.set_text(&format!("A selected file could not be added: {error}"));
         }
     }
@@ -294,9 +347,44 @@ fn page_with_client_and_selection(
     for check in selected_checks {
         check.set_active(true);
     }
+    let important_checks = {
+        let choices = choices.clone();
+        let home = home.clone();
+        move || -> Vec<(gtk::CheckButton, bool)> {
+            choices
+                .borrow()
+                .iter()
+                .map(|(check, path)| (check.clone(), core::is_important(&home, path)))
+                .collect()
+        }
+    };
+    // A caller's explicit selection wins; otherwise start with the important set.
+    if selected.is_empty() {
+        for (check, important) in important_checks() {
+            check.set_active(important);
+        }
+    }
+    let pick = important_checks.clone();
+    select_important.connect_clicked(move |_| {
+        for (check, important) in pick() {
+            if important {
+                check.set_active(true);
+            }
+        }
+    });
+    let pick = important_checks;
+    clear_all.connect_clicked(move |_| {
+        for (check, _) in pick() {
+            check.set_active(false);
+        }
+    });
     let filtered = choices.clone();
+    let expander = others_expander.clone();
     search.connect_search_changed(move |entry| {
         let q = entry.text().to_lowercase();
+        if !q.is_empty() {
+            expander.set_expanded(true);
+        }
         for (check, path) in filtered.borrow().iter() {
             check.set_visible(path.to_string_lossy().to_lowercase().contains(&q));
         }
@@ -304,7 +392,7 @@ fn page_with_client_and_selection(
     for (button, is_folder) in [(add_files, false), (add_folder, true)] {
         let weak_window = window.downgrade();
         let choices = choices.clone();
-        let sources = sources.clone();
+        let sources = important.clone();
         let home = home.clone();
         let save = save.clone();
         let count = count.clone();
@@ -327,21 +415,16 @@ fn page_with_client_and_selection(
                 dialog.select_folder(Some(&window), gtk::gio::Cancellable::NONE, move |result| {
                     if let Ok(file) = result
                         && let Some(path) = file.path()
-                        && let Err(error) =
-                            add_source(&choices, &sources, &home, path, &save, &count)
                     {
-                        status.set_text(&error);
+                        add_picked(&choices, &sources, &home, path, &save, &count, &status);
                     }
                 });
             } else {
                 dialog.open_multiple(Some(&window), gtk::gio::Cancellable::NONE, move |result| {
                     if let Ok(files) = result {
                         for file in files.iter::<gtk::gio::File>().filter_map(Result::ok) {
-                            if let Some(path) = file.path()
-                                && let Err(error) =
-                                    add_source(&choices, &sources, &home, path, &save, &count)
-                            {
-                                status.set_text(&error);
+                            if let Some(path) = file.path() {
+                                add_picked(&choices, &sources, &home, path, &save, &count, &status);
                             }
                         }
                     }
