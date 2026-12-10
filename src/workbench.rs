@@ -601,15 +601,24 @@ mod tests {
                     all
                 }
                 let widgets = descendants(page.upcast_ref());
+                // Buttons may carry their text as a label or as a child Label.
+                let text = |button: &gtk::Button| {
+                    button.label().map(|l| l.to_string()).or_else(|| {
+                        button
+                            .child()
+                            .and_downcast::<gtk::Label>()
+                            .map(|l| l.text().to_string())
+                    })
+                };
                 for title in [
-                    "Review & Create Backup…",
+                    "3. Open Terminal & Create Backup…",
                     "Review & Extract Selected Files…",
                 ] {
                     let action = widgets
                         .iter()
                         .filter_map(|w| w.clone().downcast::<gtk::Button>().ok())
-                        .find(|button| button.label().as_deref() == Some(title))
-                        .unwrap();
+                        .find(|button| text(button).as_deref() == Some(title))
+                        .unwrap_or_else(|| panic!("missing button {title}"));
                     assert!(!action.is_sensitive());
                 }
             }

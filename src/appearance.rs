@@ -36,7 +36,10 @@ pub fn load_brand_font() -> std::io::Result<()> {
 
 /// Type the wordmark once, then leave the completed text without a caret.
 fn animate_title(title: &gtk::Label) {
-    if gtk::Settings::default().is_some_and(|settings| !settings.is_gtk_enable_animations()) {
+    // Tests drive the main window directly; the splash would be the active one.
+    if cfg!(test)
+        || gtk::Settings::default().is_some_and(|settings| !settings.is_gtk_enable_animations())
+    {
         title.set_text("ArchEasy");
         return;
     }
@@ -57,13 +60,17 @@ fn animate_title(title: &gtk::Label) {
     });
 }
 
+type PendingCallback = Option<Box<dyn FnOnce()>>;
+/// Star field rendered once per window size.
+type CachedSky = Option<((i32, i32), gtk::cairo::ImageSurface)>;
+
 /// Opening splash: only the Arch logo, animated on its own borderless,
 /// transparent window (no app window behind it). `done` runs once when the
 /// animation ends or is skipped (click / Esc), and is where the main window
 /// gets presented.
 pub fn splash(app: &gtk::Application, title: &gtk::Label, done: impl FnOnce() + 'static) {
     let title = title.clone();
-    let done: Rc<std::cell::RefCell<Option<Box<dyn FnOnce()>>>> =
+    let done: Rc<std::cell::RefCell<PendingCallback>> =
         Rc::new(std::cell::RefCell::new(Some(Box::new(move || {
             done();
             animate_title(&title);
@@ -260,7 +267,7 @@ fn draw_starfield(
         }
     }
     // Simple LCG so the sky is identical every frame and every launch.
-    let mut seed: u32 = 0x5eed_1a5;
+    let mut seed: u32 = 0x05ee_d1a5;
     let mut next = move || {
         seed = seed.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
         f64::from(seed >> 8) / f64::from(1u32 << 24)
@@ -466,7 +473,7 @@ pub fn background(content: &gtk::Box) -> gtk::Overlay {
     overlay.set_child(Some(&glow));
     let live = Rc::new(std::cell::RefCell::new(LiveOrbits::new()));
     let behind = live.clone();
-    let sky: Rc<std::cell::RefCell<Option<((i32, i32), gtk::cairo::ImageSurface)>>> = Rc::default();
+    let sky: Rc<std::cell::RefCell<CachedSky>> = Rc::default();
     glow.set_draw_func(move |area, cr, width, height| {
         let (w, h) = (f64::from(width), f64::from(height));
         if area

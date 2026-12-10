@@ -66,14 +66,25 @@ fn settle() {
 }
 fn snapshot(window: &impl IsA<gtk::Window>, name: &str) {
     let window = window.as_ref();
+    // Preview images are best-effort: wait for a first frame, never fail on it.
     let paintable = gtk::WidgetPaintable::new(Some(window));
-    let snapshot = gtk::Snapshot::new();
-    paintable.snapshot(
-        &snapshot,
-        f64::from(window.width()),
-        f64::from(window.height()),
-    );
-    let node = snapshot.to_node().unwrap();
+    let start = Instant::now();
+    let node = loop {
+        let snapshot = gtk::Snapshot::new();
+        paintable.snapshot(
+            &snapshot,
+            f64::from(window.width()),
+            f64::from(window.height()),
+        );
+        if let Some(node) = snapshot.to_node() {
+            break node;
+        }
+        if start.elapsed() > Duration::from_secs(5) {
+            return;
+        }
+        let tick = Instant::now();
+        wait_until(|| tick.elapsed() >= Duration::from_millis(50));
+    };
     window
         .renderer()
         .unwrap()
@@ -128,10 +139,10 @@ fn embedded_cleaner_workflow() {
     app.register(gtk::gio::Cancellable::NONE).unwrap();
     crate::build_ui(&app);
     let window = app
-        .active_window()
-        .unwrap()
-        .downcast::<gtk::ApplicationWindow>()
-        .unwrap();
+        .windows()
+        .into_iter()
+        .find_map(|w| w.downcast::<gtk::ApplicationWindow>().ok())
+        .expect("main ArchEasy window");
     let stack = named(window.upcast_ref(), "archeasy-tabs")
         .downcast::<gtk::Stack>()
         .unwrap();

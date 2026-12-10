@@ -269,7 +269,11 @@ fn native_search_and_guided_flows() {
     win.close();
     build_ui(&app);
     pump(Duration::from_millis(2100));
-    let win = app.active_window().unwrap();
+    let win = app
+        .windows()
+        .into_iter()
+        .find_map(|w| w.downcast::<gtk::ApplicationWindow>().ok())
+        .expect("main ArchEasy window");
     let widgets = descendants(&win);
     let sound_settings = widgets
         .iter()

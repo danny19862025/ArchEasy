@@ -51,6 +51,32 @@ class SnapshotTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 snapshot.restore(root/'backup.zip', root/'restored')
 
+    def test_caches_sessions_and_unreadable_app_state_are_skipped_not_fatal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            app = root/'home/.config/Code'
+            for name in ('User/settings.json', 'Cache/data_1', 'Local Storage/leveldb/1.log',
+                         'Network/Cookies', 'node_modules/x/index.js', 'bin/tool'):
+                path = app/name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('fixture')
+            (root/'home/.config/mozilla/firefox').mkdir(parents=True)
+            (root/'home/.config/mozilla/firefox/logins.json').write_text('secret')
+            locked = app/'locked'
+            locked.mkdir()
+            locked.chmod(0)
+            try:
+                message = snapshot.create(self.request(root, [root/'home/.config']))
+            finally:
+                locked.chmod(0o700)
+            self.assertIn('Saved', message)
+            with zipfile.ZipFile(root/'backup.zip') as archive:
+                names = archive.namelist()
+            self.assertIn('home/.config/Code/User/settings.json', names)
+            self.assertIn('home/.config/Code/bin/tool', names)
+            for gone in ('Cache', 'Local Storage', 'Network/Cookies', 'node_modules', 'locked', 'mozilla'):
+                self.assertFalse(any(gone in n for n in names), gone)
+
     def test_selection_and_destination_validation(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

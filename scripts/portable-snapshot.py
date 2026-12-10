@@ -14,7 +14,20 @@ import zipfile
 LIMIT = 20 * 1024**3
 COUNT = 200_000
 # Keep embedded for standalone restores; snapshot_smoke.py checks the shared policy.
-EXCLUDED = [Path(p) for p in json.loads('''[".ssh", ".gnupg", ".mozilla", ".zen", ".netrc", ".aws", ".kube", ".config/google-chrome", ".config/chromium", ".config/BraveSoftware", ".config/microsoft-edge", ".config/zen", ".config/rclone", ".local/share/keyrings", ".local/share/kwalletd", ".var/app/org.mozilla.firefox", ".var/app/org.chromium.Chromium", ".var/app/com.google.Chrome", ".var/app/com.brave.Browser", ".var/app/app.zen_browser.zen", ".config/archeasy/ask-ai"]''')]
+EXCLUDED = [Path(p) for p in json.loads('''[".ssh", ".gnupg", ".mozilla", ".zen", ".netrc", ".aws", ".kube", ".config/google-chrome", ".config/chromium", ".config/BraveSoftware", ".config/microsoft-edge", ".config/zen", ".config/rclone", ".local/share/keyrings", ".local/share/kwalletd", ".var/app/org.mozilla.firefox", ".var/app/org.chromium.Chromium", ".var/app/com.google.Chrome", ".var/app/com.brave.Browser", ".var/app/app.zen_browser.zen", ".config/archeasy/ask-ai", ".config/mozilla", ".thunderbird", ".config/thunderbird", ".config/vivaldi", ".config/opera", ".config/gh/hosts.yml", ".docker/config.json", ".password-store", ".local/share/password-store", ".config/Bitwarden", ".var/app/org.mozilla.Thunderbird"]''')]
+
+# Regenerable caches, Chromium/Electron session stores (cookies, tokens),
+# dependency folders and VM images, skipped anywhere below a selection.
+SKIP_NAMES = {
+    'Cache', 'cache', '.cache', 'Code Cache', 'GPUCache', 'DawnCache', 'DawnGraphiteCache',
+    'DawnWebGPUCache', 'GrShaderCache', 'GraphiteDawnCache', 'ShaderCache', 'CachedData',
+    'CachedExtensions', 'CachedExtensionVSIXs', 'CachedProfilesData', 'Crashpad',
+    'Service Worker', 'blob_storage', 'Shared Dictionary', 'CacheStorage', 'WebStorage',
+    'Cookies', 'Cookies-journal', 'Local Storage', 'Session Storage', 'IndexedDB',
+    'Login Data', 'Login Data-journal', 'Web Data', 'Web Data-journal', 'Trust Tokens',
+    'Trust Tokens-journal', 'Network Persistent State', 'SingletonLock', 'SingletonSocket',
+    'SingletonCookie', 'node_modules', 'component_crx_cache', 'vm_bundles', '__pycache__',
+}
 
 
 def safe(name):
@@ -46,10 +59,41 @@ def create(req):
     with tempfile.TemporaryDirectory(prefix='.archeasy-snapshot-', dir=target.parent) as temporary:
         stage = Path(temporary)/'snapshot.zip'
         with zipfile.ZipFile(stage, 'w', zipfile.ZIP_DEFLATED) as archive:
-            def add(path):
+            spool_dir = Path(temporary)
+
+            def copy(path, before):
+                """Copy to a private spool and verify; None if it changed or is unreadable."""
+                digest, size = hashlib.sha256(), 0
+                spool = spool_dir/'file.part'
+                try:
+                    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+                except OSError:
+                    return None
+                with os.fdopen(fd, 'rb') as source, open(spool, 'wb') as output:
+                    opened = os.fstat(source.fileno())
+                    if not stat.S_ISREG(opened.st_mode) or (opened.st_dev, opened.st_ino) != (before.st_dev, before.st_ino):
+                        return None
+                    try:
+                        while block := source.read(1024*1024):
+                            size += len(block)
+                            if size > before.st_size:
+                                return None
+                            digest.update(block)
+                            output.write(block)
+                    except OSError:
+                        return None
+                    after = os.fstat(source.fileno())
+                if size != before.st_size or (before.st_mtime_ns, before.st_ctime_ns) != (after.st_mtime_ns, after.st_ctime_ns):
+                    return None
+                return spool, size, digest.hexdigest()
+
+            def add(path, selected=False):
                 nonlocal total, skipped
                 relative = path.relative_to(home)
                 if any(relative == excluded or excluded in relative.parents for excluded in EXCLUDED):
+                    skipped += 1
+                    return
+                if not selected and path.name in SKIP_NAMES:
                     skipped += 1
                     return
                 name = safe('home/' + path.relative_to(home).as_posix())
@@ -58,37 +102,45 @@ def create(req):
                 seen.add(name)
                 if len(seen) > COUNT:
                     raise ValueError('Snapshot exceeds 200,000 entries')
-                before = path.lstat()
+                try:
+                    before = path.lstat()
+                except OSError:
+                    skipped += 1
+                    return
                 mode = stat.S_IMODE(before.st_mode) & 0o777
                 if stat.S_ISLNK(before.st_mode) or not (stat.S_ISDIR(before.st_mode) or stat.S_ISREG(before.st_mode)):
                     skipped += 1
                 elif stat.S_ISDIR(before.st_mode):
+                    try:
+                        children = sorted(path.iterdir())
+                    except OSError:
+                        if selected:
+                            raise
+                        skipped += 1
+                        return
                     entries.append({'path': name, 'directory': True, 'mode': mode})
-                    for child in sorted(path.iterdir()):
+                    for child in children:
                         add(child)
                 else:
-                    total += before.st_size
-                    if total > LIMIT:
-                        raise ValueError('Snapshot exceeds 20 GiB')
-                    digest, size = hashlib.sha256(), 0
-                    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
-                    with os.fdopen(fd, 'rb') as source:
-                        opened = os.fstat(source.fileno())
-                        if not stat.S_ISREG(opened.st_mode) or (opened.st_dev, opened.st_ino) != (before.st_dev, before.st_ino):
-                            raise ValueError('File changed: ' + str(path))
-                        with archive.open(name, 'w', force_zip64=True) as output:
-                            while block := source.read(1024*1024):
-                                size += len(block)
-                                if size > before.st_size:
-                                    raise ValueError('File grew: ' + str(path))
-                                digest.update(block)
-                                output.write(block)
-                        after = os.fstat(source.fileno())
-                    if size != before.st_size or (before.st_mtime_ns, before.st_ctime_ns) != (after.st_mtime_ns, after.st_ctime_ns):
-                        raise ValueError('File changed during backup: ' + str(path))
-                    entries.append({'path': name, 'size': size, 'mode': mode, 'sha256': digest.hexdigest()})
+                    if total + before.st_size > LIMIT:
+                        raise ValueError('Snapshot exceeds 20 GiB. Untick large folders or add smaller ones.')
+                    copied = copy(path, before)
+                    if copied is None:
+                        # Live app state (a database being written, a lock) is
+                        # skipped inside folders; a file picked directly must save.
+                        if selected:
+                            raise ValueError('File changed or unreadable during backup: ' + str(path) + '. Close the app using it and try again.')
+                        skipped += 1
+                        return
+                    spool, size, digest = copied
+                    with open(spool, 'rb') as source, archive.open(name, 'w', force_zip64=True) as output:
+                        while block := source.read(1024*1024):
+                            output.write(block)
+                    spool.unlink()
+                    total += size
+                    entries.append({'path': name, 'size': size, 'mode': mode, 'sha256': digest})
             for path in paths:
-                add(path)
+                add(path, selected=True)
             if req.get('script'):
                 archive.writestr('my-system.sh', req['script'])
             archive.writestr('restore-snapshot.py', req['helper'])
@@ -111,7 +163,7 @@ def create(req):
             except BaseException:
                 target.unlink()
                 raise
-    return f'Saved {target}: {len(entries)} entries, {total:,} bytes; skipped {skipped} sensitive paths and links/special files.'
+    return f'Saved {target}: {len(entries)} entries, {total:,} bytes; skipped {skipped} caches, sensitive paths, busy files and links/special files.'
 
 
 def restore(source, destination):

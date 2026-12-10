@@ -383,10 +383,10 @@ fn configs_workflow_ui() {
     app.register(gtk::gio::Cancellable::NONE).unwrap();
     crate::build_ui(&app);
     let window = app
-        .active_window()
-        .unwrap()
-        .downcast::<gtk::ApplicationWindow>()
-        .unwrap();
+        .windows()
+        .into_iter()
+        .find_map(|w| w.downcast::<gtk::ApplicationWindow>().ok())
+        .expect("main ArchEasy window");
     let stack = descendants(window.upcast_ref())
         .into_iter()
         .find(|w| w.widget_name() == "archeasy-tabs")
@@ -401,20 +401,30 @@ fn configs_workflow_ui() {
             .iter()
             .any(|w| w.widget_name() == "import-config-preset")
     );
+    // Preview image is best-effort: wait for a first frame, never fail on it.
     let paintable = gtk::WidgetPaintable::new(Some(&window));
-    let snapshot = gtk::Snapshot::new();
-    paintable.snapshot(
-        &snapshot,
-        f64::from(window.width()),
-        f64::from(window.height()),
-    );
-    let node = snapshot.to_node().unwrap();
-    window
-        .renderer()
-        .unwrap()
-        .render_texture(&node, None)
-        .save_to_png("/tmp/archeasy-configs.png")
-        .unwrap();
+    let start = std::time::Instant::now();
+    loop {
+        let snapshot = gtk::Snapshot::new();
+        paintable.snapshot(
+            &snapshot,
+            f64::from(window.width()),
+            f64::from(window.height()),
+        );
+        if let Some(node) = snapshot.to_node() {
+            if let Some(renderer) = window.renderer() {
+                let _ = renderer
+                    .render_texture(&node, None)
+                    .save_to_png("/tmp/archeasy-configs.png");
+            }
+            break;
+        }
+        if start.elapsed() > std::time::Duration::from_secs(5) {
+            break;
+        }
+        let tick = std::time::Instant::now();
+        wait_until(|| tick.elapsed() >= std::time::Duration::from_millis(50));
+    }
     descendants(window.upcast_ref())
         .into_iter()
         .find(|w| w.widget_name() == "dry-run-fish")
