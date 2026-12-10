@@ -51,6 +51,90 @@ fn tell(owner: &glib::WeakRef<gtk::Dialog>, title: &str, text: &str) {
         .build()
         .show(owner.upgrade().as_ref());
 }
+// Progress is shared through a private file the helper rewrites atomically.
+fn progress_path() -> PathBuf {
+    let nanos = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_nanos();
+    glib::user_runtime_dir().join(format!(
+        "archeasy-snapshot-{}-{nanos}.json",
+        std::process::id()
+    ))
+}
+struct Watch(Rc<std::cell::Cell<bool>>, gtk::ProgressBar);
+impl Watch {
+    fn stop(&self) {
+        self.0.set(false);
+        self.1.set_visible(false);
+    }
+}
+fn progress_text(value: &serde_json::Value) -> (Option<f64>, String) {
+    let n = |key: &str| value[key].as_u64().unwrap_or(0);
+    match value["phase"].as_str().unwrap_or("") {
+        "apps" => (None, "Listing installed apps…".into()),
+        "scan" => (None, format!("Scanning… {} files found", n("files_total"))),
+        "copy" => {
+            let fraction = if n("total") == 0 {
+                1.0
+            } else {
+                (n("done") as f64 / n("total") as f64).min(1.0)
+            };
+            (
+                Some(fraction),
+                format!(
+                    "Copying {} / {} files — {:.0}%",
+                    n("files"),
+                    n("files_total"),
+                    fraction * 100.0
+                ),
+            )
+        }
+        "finish" => (Some(1.0), "Finishing ZIP…".into()),
+        _ => (None, "Starting…".into()),
+    }
+}
+fn watch_progress(bar: &gtk::ProgressBar, path: PathBuf) -> Watch {
+    let running = Rc::new(std::cell::Cell::new(true));
+    bar.set_fraction(0.0);
+    bar.set_text(Some("Starting…"));
+    bar.set_visible(true);
+    let (flag, bar_tick) = (running.clone(), bar.clone());
+    glib::timeout_add_local(std::time::Duration::from_millis(150), move || {
+        if !flag.get() {
+            return glib::ControlFlow::Break;
+        }
+        if let Ok(value) = std::fs::read(&path)
+            .map_err(|_| ())
+            .and_then(|b| serde_json::from_slice(&b).map_err(|_| ()))
+        {
+            let (fraction, text) = progress_text(&value);
+            bar_tick.set_text(Some(&text));
+            match fraction {
+                Some(f) => bar_tick.set_fraction(f),
+                None => bar_tick.pulse(),
+            }
+        } else {
+            bar_tick.pulse();
+        }
+        glib::ControlFlow::Continue
+    });
+    Watch(running, bar.clone())
+}
+fn pulse(bar: &gtk::ProgressBar, text: &str) -> Watch {
+    let running = Rc::new(std::cell::Cell::new(true));
+    bar.set_text(Some(text));
+    bar.set_visible(true);
+    let (flag, bar_tick) = (running.clone(), bar.clone());
+    glib::timeout_add_local(std::time::Duration::from_millis(150), move || {
+        if !flag.get() {
+            return glib::ControlFlow::Break;
+        }
+        bar_tick.pulse();
+        glib::ControlFlow::Continue
+    });
+    Watch(running, bar.clone())
+}
 type Choices = Rc<RefCell<Vec<(gtk::CheckButton, PathBuf)>>>;
 fn add(choices: &Choices, list: &gtk::Box, path: PathBuf) {
     if choices.borrow().iter().any(|(_, old)| old == &path) {
@@ -259,6 +343,12 @@ fn dialog(parent: &gtk::ApplicationWindow) {
     status.set_wrap(true);
     status.set_selectable(true);
     body.append(&status);
+    let bar = gtk::ProgressBar::builder()
+        .show_text(true)
+        .visible(false)
+        .build();
+    bar.set_widget_name("snapshot-progress");
+    body.append(&bar);
     let create = gtk::Button::with_label("Create snapshot / backup ZIP…");
     create.set_widget_name("snapshot-create");
     create.add_css_class("suggested-action");
@@ -274,6 +364,7 @@ fn dialog(parent: &gtk::ApplicationWindow) {
     let weak = dialog.downgrade();
     let status_create = status.clone();
     let form = body.clone();
+    let bar_create = bar.clone();
     create.connect_clicked(move |_| {
         let Some(parent) = weak.upgrade() else { return; };
         let paths: Vec<_> = choices.borrow().iter().filter(|(c, _)| c.is_active()).map(|(_, p)| p.clone()).collect();
@@ -284,6 +375,7 @@ fn dialog(parent: &gtk::ApplicationWindow) {
         }
         let status = status_create.clone();
         let form = form.clone();
+        let bar = bar_create.clone();
         let owner = parent.downgrade();
         let name = format!("archeasy-snapshot-{}.zip", std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_secs());
         let mut chooser = gtk::FileDialog::builder().title("Save portable snapshot outside selected folders").initial_name(name);
@@ -300,10 +392,18 @@ fn dialog(parent: &gtk::ApplicationWindow) {
             let done = status.clone();
             let failed = status.clone();
             let (ok_owner, err_owner) = (owner.clone(), owner.clone());
+            let progress_file = progress_path();
+            let watch = watch_progress(&bar, progress_file.clone());
+            let write_to = progress_file.clone();
             system_tools::task_with_finish(&status, move || {
-                let script = if include_apps { system_export::inventory("")? } else { String::new() };
-                run(json!({"home":glib::home_dir(), "destination":destination, "paths":paths, "script":script}))
+                let script = if include_apps {
+                    let _ = std::fs::write(&write_to, r#"{"phase":"apps"}"#);
+                    system_export::inventory("")?
+                } else { String::new() };
+                run(json!({"home":glib::home_dir(), "destination":destination, "paths":paths, "script":script, "progress":write_to}))
             }, move |message| { done.set_text(&message); tell(&ok_owner, "Backup saved", &message); }, move || {
+                watch.stop();
+                let _ = std::fs::remove_file(&progress_file);
                 form.set_sensitive(true);
                 let text = failed.text();
                 if !text.starts_with("Saved ") && !text.starts_with("Creating") {
@@ -319,6 +419,7 @@ fn dialog(parent: &gtk::ApplicationWindow) {
         let weak = parent.downgrade();
         let status = status.clone();
         let form = form.clone();
+        let bar = bar.clone();
         gtk::FileDialog::builder().title("Choose an ArchEasy snapshot ZIP").build().open(Some(&parent), gtk::gio::Cancellable::NONE, move |result| {
             let source = match chosen(result) { Ok(path) => path, Err(message) => { status.set_text(&message); return; } };
             let Some(parent) = weak.upgrade() else { return; };
@@ -328,7 +429,8 @@ fn dialog(parent: &gtk::ApplicationWindow) {
                 form.set_sensitive(false);
                 status.set_text("Verifying and unpacking backup… Keep ArchEasy open.");
                 let done = status.clone();
-                system_tools::task_with_finish(&status, move || run(json!({"action":"restore", "source":source, "destination":destination})), move |message| done.set_text(&message), move || form.set_sensitive(true));
+                let watch = pulse(&bar, "Verifying and unpacking…");
+                system_tools::task_with_finish(&status, move || run(json!({"action":"restore", "source":source, "destination":destination})), move |message| done.set_text(&message), move || { watch.stop(); form.set_sensitive(true); });
             });
         });
     });
@@ -351,6 +453,35 @@ pub fn button(page: &gtk::Box, parent: &gtk::ApplicationWindow) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn progress_text_covers_each_phase() {
+        assert_eq!(
+            progress_text(&json!({"phase":"apps"})),
+            (None, "Listing installed apps…".into())
+        );
+        assert_eq!(
+            progress_text(&json!({"phase":"scan","files_total":12})).1,
+            "Scanning… 12 files found"
+        );
+        assert_eq!(
+            progress_text(
+                &json!({"phase":"copy","done":50,"total":200,"files":3,"files_total":10})
+            ),
+            (Some(0.25), "Copying 3 / 10 files — 25%".into())
+        );
+        // Bytes of a file skipped mid-copy can overshoot; never past 100%.
+        assert_eq!(
+            progress_text(
+                &json!({"phase":"copy","done":300,"total":200,"files":10,"files_total":10})
+            )
+            .0,
+            Some(1.0)
+        );
+        assert_eq!(
+            progress_text(&json!({"phase":"finish"})).1,
+            "Finishing ZIP…"
+        );
+    }
     #[test]
     #[ignore = "requires a graphical session"]
     fn snapshot_dialog_selection_and_empty_backup_guard() {

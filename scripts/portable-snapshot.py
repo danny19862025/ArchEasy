@@ -30,6 +30,58 @@ SKIP_NAMES = {
 }
 
 
+class Progress:
+    """Writes {phase, done, total, files, files_total} for the GUI to poll."""
+    def __init__(self, path):
+        self.path = Path(path) if path else None
+        self.phase, self.done, self.total, self.files, self.files_total = 'scan', 0, 0, 0, 0
+        self.last = 0.0
+
+    def report(self, phase=None, force=False):
+        if phase:
+            self.phase, force = phase, True
+        now = time.monotonic()
+        if not self.path or (not force and now - self.last < 0.2):
+            return
+        self.last = now
+        part = self.path.with_name(self.path.name + '.part')
+        try:
+            part.write_text(json.dumps({'phase': self.phase, 'done': self.done, 'total': self.total,
+                                        'files': self.files, 'files_total': self.files_total}))
+            os.replace(part, self.path)
+        except OSError:
+            pass
+
+
+def excluded(home, path):
+    relative = path.relative_to(home)
+    return any(relative == e or e in relative.parents for e in EXCLUDED)
+
+
+def measure(home, paths, progress):
+    """Estimate bytes/files with the same skip rules, so the bar has a total."""
+    def walk(path, selected):
+        if excluded(home, path) or (not selected and path.name in SKIP_NAMES):
+            return
+        try:
+            meta = path.lstat()
+        except OSError:
+            return
+        if stat.S_ISDIR(meta.st_mode):
+            try:
+                children = list(path.iterdir())
+            except OSError:
+                return
+            for child in children:
+                walk(child, False)
+        elif stat.S_ISREG(meta.st_mode):
+            progress.total += meta.st_size
+            progress.files_total += 1
+            progress.report()
+    for path in paths:
+        walk(path, True)
+
+
 def safe(name):
     if not isinstance(name, str) or '\\' in name or any(p in ('', '.', '..') for p in name.split('/')):
         raise ValueError('Unsafe archive path: ' + str(name))
@@ -56,6 +108,10 @@ def create(req):
             raise ValueError('Save the ZIP outside selected folders.')
     entries, seen = [], set()
     total = skipped = 0
+    progress = Progress(req.get('progress'))
+    progress.report('scan')
+    measure(home, paths, progress)
+    progress.report('copy')
     with tempfile.TemporaryDirectory(prefix='.archeasy-snapshot-', dir=target.parent) as temporary:
         stage = Path(temporary)/'snapshot.zip'
         with zipfile.ZipFile(stage, 'w', zipfile.ZIP_DEFLATED) as archive:
@@ -136,8 +192,13 @@ def create(req):
                     with open(spool, 'rb') as source, archive.open(name, 'w', force_zip64=True) as output:
                         while block := source.read(1024*1024):
                             output.write(block)
+                            # Compression is the slow step, so count bytes here.
+                            progress.done += len(block)
+                            progress.report()
                     spool.unlink()
                     total += size
+                    progress.files += 1
+                    progress.report()
                     entries.append({'path': name, 'size': size, 'mode': mode, 'sha256': digest})
             for path in paths:
                 add(path, selected=True)
@@ -146,6 +207,7 @@ def create(req):
             archive.writestr('restore-snapshot.py', req['helper'])
             archive.writestr('README.txt', 'ArchEasy snapshot\n\nExtract restore-snapshot.py and run:\npython3 restore-snapshot.py restore snapshot.zip NEW_FOLDER\n\nFiles are verified and unpacked into NEW_FOLDER. Review home/ then copy desired files into your home. Existing live files are never changed by unpacking.\nOn Arch Linux, review and run: bash NEW_FOLDER/my-system.sh (if included).\nThis reinstalls current repository packages and restores bundled managed configs with rollback backups. Vendor/unavailable packages need their original sources.\nCustom apps need their source/binaries: include Projects, .local/bin, .local/share/applications and relevant app data when taking snapshots.\nLinks/special files are skipped. This ZIP may contain passwords/tokens; keep it private.\n')
             archive.writestr('manifest.json', json.dumps({'format': 'archeasy-snapshot-v1', 'created': time.strftime('%Y-%m-%dT%H:%M:%S%z'), 'selections': [str(p.relative_to(home)) for p in paths], 'entries': entries, 'bytes': total, 'skipped': skipped, 'excluded_sensitive_paths': [str(p) for p in EXCLUDED], 'apps': bool(req.get('script'))}, indent=2))
+        progress.report('finish')
         stage.chmod(0o600)
         try:
             os.link(stage, target)
