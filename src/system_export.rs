@@ -119,13 +119,44 @@ pub(crate) fn inventory(gist: &str) -> Result<String, String> {
             }
         }
     }
-    render(
+    let (apps, remotes, skipped) = portable_flatpaks(apps, remotes);
+    let mut script = render(
         &native,
         &foreign,
         &json!({"apps":apps,"remotes":remotes}),
         &configs::system_plan_json()?,
         gist,
-    )
+    )?;
+    if !skipped.is_empty() {
+        script.push_str(&format!(
+            "# Not included: Flatpaks from local (non-HTTPS) sources cannot be reinstalled elsewhere: {}\n",
+            skipped.join(", ")
+        ));
+    }
+    Ok(script)
+}
+// Local dev remotes (file://, flatpak-builder caches) are not reachable on
+// another computer: drop them and their apps instead of failing the export.
+fn portable_flatpaks(
+    apps: Vec<Value>,
+    remotes: Vec<Value>,
+) -> (Vec<Value>, Vec<Value>, Vec<String>) {
+    let portable = |r: &Value| r["url"].as_str().is_some_and(|u| u.starts_with("https://"));
+    let kept: Vec<Value> = remotes.into_iter().filter(portable).collect();
+    let mut skipped = vec![];
+    let apps = apps
+        .into_iter()
+        .filter(|app| {
+            let ok = kept
+                .iter()
+                .any(|r| r["scope"] == app["scope"] && r["name"] == app["remote"]);
+            if !ok {
+                skipped.push(app["id"].as_str().unwrap_or("?").to_owned());
+            }
+            ok
+        })
+        .collect();
+    (apps, kept, skipped)
 }
 pub fn save(path: &Path, contents: &str) -> Result<(), String> {
     let mut file = fs::OpenOptions::new()
@@ -160,6 +191,35 @@ pub fn button(page: &gtk::Box, parent: &gtk::ApplicationWindow) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn local_flatpak_remotes_and_their_apps_are_skipped_not_fatal() {
+        let remotes = vec![
+            json!({"scope":"--user","name":"flathub","url":"https://dl.flathub.org/repo/"}),
+            json!({"scope":"--user","name":"debug-origin","url":"file:///home/u/app/.flatpak-builder/cache"}),
+        ];
+        let apps = vec![
+            json!({"scope":"--user","id":"org.flatpak.Builder/x86_64/stable","remote":"flathub"}),
+            json!({"scope":"--user","id":"io.example.App/x86_64/test","remote":"debug-origin"}),
+            json!({"scope":"--system","id":"org.other/x86_64/stable","remote":"flathub"}),
+        ];
+        let (apps, remotes, skipped) = portable_flatpaks(apps, remotes);
+        assert_eq!(remotes.len(), 1);
+        assert_eq!(apps.len(), 1);
+        assert_eq!(
+            skipped,
+            ["io.example.App/x86_64/test", "org.other/x86_64/stable"]
+        );
+        let script = render(
+            "bash\n",
+            "",
+            &json!({"apps":apps,"remotes":remotes}),
+            &json!({"id":"x","files":[]}),
+            "",
+        )
+        .unwrap();
+        assert!(script.contains("flathub"));
+        assert!(!script.contains("debug-origin"));
+    }
     #[test]
     fn export_escapes_data_and_is_valid_bash() {
         let plan = json!({"files":[{"path":"fish/config.fish","bytes":[36,40,41]}]});

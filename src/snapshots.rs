@@ -25,6 +25,32 @@ fn run(mut request: serde_json::Value) -> Result<String, String> {
     Ok(String::from_utf8_lossy(&result.stdout).trim().to_owned())
 }
 
+// Turn a file-chooser result into a local path or a message for the status line.
+fn chosen(result: Result<gtk::gio::File, glib::Error>) -> Result<PathBuf, String> {
+    match result {
+        Ok(file) => file.path().ok_or_else(|| {
+            format!(
+                "{} is not a local folder. Choose a folder on this computer.",
+                file.uri()
+            )
+        }),
+        Err(e)
+            if e.matches(gtk::DialogError::Dismissed) || e.matches(gtk::DialogError::Cancelled) =>
+        {
+            Err("Cancelled. Nothing was saved.".into())
+        }
+        Err(e) => Err(format!("The file window failed: {e}")),
+    }
+}
+#[allow(deprecated)]
+fn tell(owner: &glib::WeakRef<gtk::Dialog>, title: &str, text: &str) {
+    gtk::AlertDialog::builder()
+        .message(title)
+        .detail(text)
+        .buttons(["OK"])
+        .build()
+        .show(owner.upgrade().as_ref());
+}
 type Choices = Rc<RefCell<Vec<(gtk::CheckButton, PathBuf)>>>;
 fn add(choices: &Choices, list: &gtk::Box, path: PathBuf) {
     if choices.borrow().iter().any(|(_, old)| old == &path) {
@@ -189,7 +215,7 @@ fn dialog(parent: &gtk::ApplicationWindow) {
         } else {
             "Add files…"
         });
-        let weak = parent.downgrade();
+        let weak = dialog.downgrade();
         let choices = choices.clone();
         let list = list.clone();
         button.connect_clicked(move |_| {
@@ -243,7 +269,9 @@ fn dialog(parent: &gtk::ApplicationWindow) {
     dialog.content_area().append(&body);
     dialog.add_button("Close", gtk::ResponseType::Close);
     dialog.connect_response(|dialog, _| dialog.close());
-    let weak = parent.downgrade();
+    // File choosers are parented to this modal dialog, not the main window:
+    // parenting them to the (blocked) main window left this dialog unusable.
+    let weak = dialog.downgrade();
     let status_create = status.clone();
     let form = body.clone();
     create.connect_clicked(move |_| {
@@ -256,20 +284,35 @@ fn dialog(parent: &gtk::ApplicationWindow) {
         }
         let status = status_create.clone();
         let form = form.clone();
+        let owner = parent.downgrade();
         let name = format!("archeasy-snapshot-{}.zip", std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_secs());
-        gtk::FileDialog::builder().title("Save portable snapshot outside selected folders").initial_name(name).build().save(Some(&parent), gtk::gio::Cancellable::NONE, move |result| {
-            let Ok(file) = result else { return; };
-            let Some(destination) = file.path() else { return; };
+        let mut chooser = gtk::FileDialog::builder().title("Save portable snapshot outside selected folders").initial_name(name);
+        if let Some(documents) = glib::user_special_dir(glib::UserDirectory::Documents).filter(|d| d.is_dir()) {
+            chooser = chooser.initial_folder(&gtk::gio::File::for_path(documents));
+        }
+        chooser.build().save(Some(&parent), gtk::gio::Cancellable::NONE, move |result| {
+            let destination = match chosen(result) {
+                Ok(path) => path,
+                Err(message) => { status.set_text(&message); return; }
+            };
             form.set_sensitive(false);
             status.set_text("Creating snapshot… Keep ArchEasy open until it finishes.");
             let done = status.clone();
+            let failed = status.clone();
+            let (ok_owner, err_owner) = (owner.clone(), owner.clone());
             system_tools::task_with_finish(&status, move || {
                 let script = if include_apps { system_export::inventory("")? } else { String::new() };
                 run(json!({"home":glib::home_dir(), "destination":destination, "paths":paths, "script":script}))
-            }, move |message| done.set_text(&message), move || form.set_sensitive(true));
+            }, move |message| { done.set_text(&message); tell(&ok_owner, "Backup saved", &message); }, move || {
+                form.set_sensitive(true);
+                let text = failed.text();
+                if !text.starts_with("Saved ") && !text.starts_with("Creating") {
+                    tell(&err_owner, "Backup failed", &text);
+                }
+            });
         });
     });
-    let weak = parent.downgrade();
+    let weak = dialog.downgrade();
     let form = body.clone();
     restore.connect_clicked(move |_| {
         let Some(parent) = weak.upgrade() else { return; };
@@ -277,12 +320,10 @@ fn dialog(parent: &gtk::ApplicationWindow) {
         let status = status.clone();
         let form = form.clone();
         gtk::FileDialog::builder().title("Choose an ArchEasy snapshot ZIP").build().open(Some(&parent), gtk::gio::Cancellable::NONE, move |result| {
-            let Ok(file) = result else { return; };
-            let Some(source) = file.path() else { return; };
+            let source = match chosen(result) { Ok(path) => path, Err(message) => { status.set_text(&message); return; } };
             let Some(parent) = weak.upgrade() else { return; };
             gtk::FileDialog::builder().title("Choose a parent folder for unpacking").build().select_folder(Some(&parent), gtk::gio::Cancellable::NONE, move |result| {
-                let Ok(folder) = result else { return; };
-                let Some(folder) = folder.path() else { return; };
+                let folder = match chosen(result) { Ok(path) => path, Err(message) => { status.set_text(&message); return; } };
                 let destination = folder.join(format!("archeasy-restored-{}", std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_nanos()));
                 form.set_sensitive(false);
                 status.set_text("Verifying and unpacking backup… Keep ArchEasy open.");

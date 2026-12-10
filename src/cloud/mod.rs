@@ -118,6 +118,32 @@ fn add_picked(
         check.set_active(true);
     }
 }
+// Local saves leave a trail so a silent failure can be diagnosed afterwards.
+fn local_log(line: &str) {
+    use std::io::Write;
+    let dir = glib::home_dir().join(".local/state/archeasy");
+    let _ = std::fs::create_dir_all(&dir);
+    if let Ok(mut file) = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(dir.join("local-backup.log"))
+    {
+        let now = glib::DateTime::now_local()
+            .ok()
+            .and_then(|d| d.format("%F %T").ok())
+            .map(|s| s.to_string())
+            .unwrap_or_default();
+        let _ = writeln!(file, "{now} {line}");
+    }
+}
+fn tell(parent: &glib::WeakRef<gtk::ApplicationWindow>, title: &str, text: &str) {
+    gtk::AlertDialog::builder()
+        .message(title)
+        .detail(text)
+        .buttons(["OK"])
+        .build()
+        .show(parent.upgrade().as_ref());
+}
 fn account(picker: &gtk::ComboBoxText) -> Result<String, String> {
     picker
         .active_id()
@@ -481,28 +507,47 @@ fn page_with_client_and_selection(
             let mut dialog = gtk::FileDialog::builder().title("Save config backup ZIP").initial_name(name.as_str());
             let documents = glib::user_special_dir(glib::UserDirectory::Documents).unwrap_or_else(|| home.clone());
             if documents.is_dir() { dialog = dialog.initial_folder(&gtk::gio::File::for_path(&documents)); }
+            local_log(&format!("dialog opened; {} selections; initial folder {}", paths.len(), documents.display()));
+            let parent = window.downgrade();
             dialog.build().save(Some(&window), gtk::gio::Cancellable::NONE, move |result| {
                 let file = match result {
                     Ok(file) => file,
                     Err(e) if e.matches(gtk::DialogError::Dismissed) || e.matches(gtk::DialogError::Cancelled) => {
+                        local_log(&format!("dialog dismissed: {e}"));
                         status.set_text("Local backup cancelled.");
                         return;
                     }
                     Err(e) => {
+                        local_log(&format!("dialog error: {e}"));
+                        tell(&parent, "Could not save the backup", &format!("The save dialog failed: {e}"));
                         status.set_text(&format!("Could not open the save dialog: {e}"));
                         return;
                     }
                 };
+                local_log(&format!("dialog returned uri={} path={:?}", file.uri(), file.path()));
                 let Some(output) = file.path() else {
-                    status.set_text("Choose a folder on this computer for the backup ZIP.");
+                    let text = format!("The chosen location is not a local folder ({}). Choose a folder on this computer.", file.uri());
+                    tell(&parent, "Could not save the backup", &text);
+                    status.set_text(&text);
                     return;
                 };
                 let staging = glib::user_cache_dir().join("archeasy/cloud-staging");
+                let parent = parent.clone();
                 job(&form, &spinner, &status, "Saving the selected configs to a local ZIP…", move || {
-                    let snapshot = core::snapshot(&home, &paths, &staging)?;
-                    let zip = core::save_zip(&snapshot, &output)?;
-                    Ok((zip, snapshot.files, snapshot.bytes, snapshot.skipped))
-                }, |(zip, files, bytes, skipped)| format!("Saved {files} files ({:.1} MiB) to {}. Skipped {skipped} caches, sensitive paths and links/special files.", bytes as f64 / 1048576.0, zip.display()));
+                    let result = core::snapshot(&home, &paths, &staging).and_then(|snapshot| {
+                        let zip = core::save_zip(&snapshot, &output)?;
+                        Ok(format!("Saved {} files ({:.1} MiB) to {}. Skipped {} caches, sensitive paths and links/special files.", snapshot.files, snapshot.bytes as f64 / 1048576.0, zip.display(), snapshot.skipped))
+                    });
+                    local_log(&format!("result for {}: {result:?}", output.display()));
+                    Ok(result)
+                }, move |result| {
+                    let (title, text) = match result {
+                        Ok(text) => ("Backup saved", text),
+                        Err(e) => ("Could not save the backup", format!("Backup failed: {e}")),
+                    };
+                    tell(&parent, title, &text);
+                    text
+                });
             });
         });
     }
