@@ -261,6 +261,22 @@ pub fn page(parent: &gtk::ApplicationWindow, kind: &str) -> gtk::Box {
             );
             note.set_wrap(true);
             body.append(&note);
+            // Most used first: file backups, then delete and restore.
+            crate::snapshots::button(&body, parent);
+            read_button(
+                &body,
+                "Delete Snapshot / Configure Automatic Snapshots — Guide",
+                json!({"action":"policy"}),
+                &text,
+                &status,
+            );
+            read_button(
+                &body,
+                "Restore Snapshot — Recovery Guide",
+                json!({"action":"recovery"}),
+                &text,
+                &status,
+            );
             read_button(
                 &body,
                 "View Snapshots / Storage Usage",
@@ -280,21 +296,6 @@ pub fn page(parent: &gtk::ApplicationWindow, kind: &str) -> gtk::Box {
                 let report = report.clone();
                 crate::system_tools::task(&done, move || inspect(request), move |result| report.buffer().set_text(&result));
             });
-            read_button(
-                &body,
-                "Restore Snapshot — Recovery Guide",
-                json!({"action":"recovery"}),
-                &text,
-                &status,
-            );
-            read_button(
-                &body,
-                "Delete Snapshot / Configure Automatic Snapshots — Guide",
-                json!({"action":"policy"}),
-                &text,
-                &status,
-            );
-            crate::snapshots::button(&body, parent);
             body.append(&crate::label("External encrypted backups: use an existing Restic repository on a separately mounted disk. Passwords are prompted in the terminal. Sources may contain secrets; choose carefully.", "subtitle"));
             let repo = entry(&body, "Absolute path to existing local Restic repository");
             let source = entry(&body, "Dedicated source folder inside your home");
