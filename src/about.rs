@@ -119,8 +119,14 @@ pub fn window(
     body.set_margin_start(28);
     body.set_margin_end(28);
     let hero = gtk::Box::new(gtk::Orientation::Horizontal, 20);
-    let image = gtk::Image::from_icon_name(icon);
-    image.set_pixel_size(72);
+    let image = if name == "ArchEasy" {
+        svg_icon(include_bytes!("../assets/archeasy.svg"), 72, icon)
+    } else {
+        let image = gtk::Image::from_icon_name(icon);
+        image.set_pixel_size(72);
+        image
+    };
+    image.set_widget_name("about-logo");
     hero.append(&image);
     let identity = gtk::Box::new(gtk::Orientation::Vertical, 6);
     let title = gtk::Label::new(Some(name));

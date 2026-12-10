@@ -319,6 +319,13 @@ fn native_search_and_guided_flows() {
             .iter()
             .any(|w| w.is::<gtk::ScrolledWindow>())
     );
+    let logo = descendants(&about_window)
+        .into_iter()
+        .find(|w| w.widget_name() == "about-logo")
+        .unwrap()
+        .downcast::<gtk::Image>()
+        .unwrap();
+    assert_eq!(logo.storage_type(), gtk::ImageType::Paintable);
     let support = descendants(&about_window)
         .into_iter()
         .find(|w| w.widget_name() == "buy-me-a-coffee")
