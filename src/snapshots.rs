@@ -219,7 +219,7 @@ fn instructions(parent: &gtk::ApplicationWindow) {
 }
 
 #[allow(deprecated)]
-fn dialog(parent: &gtk::ApplicationWindow) {
+pub(crate) fn dialog(parent: &gtk::ApplicationWindow) {
     let dialog = gtk::Dialog::builder()
         .title("Snapshots & file backups")
         .transient_for(parent)

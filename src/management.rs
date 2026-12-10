@@ -160,29 +160,66 @@ pub(crate) fn terminal_button(
 }
 
 // Check for a snapshot tool first, so the terminal only opens when one can run.
-fn snapshot_button(body: &gtk::Box, status: &gtk::Label) {
+fn snapshot_button(body: &gtk::Box, status: &gtk::Label, parent: &gtk::ApplicationWindow) {
     let button = gtk::Button::with_label("Create Snapshot…");
     body.append(&button);
     let status = status.clone();
+    let weak = parent.downgrade();
     button.connect_clicked(move |_| {
         status.set_text("Checking for a snapshot tool…");
         let done = status.clone();
+        let weak = weak.clone();
         crate::system_tools::task(
             &status,
             || inspect(json!({"action":"snapshot-check"})),
             move |result| {
-                let result = result.trim();
-                if result != "ok" {
-                    done.set_text(result);
+                let result = result.trim().to_owned();
+                if result == "ok" {
+                    match launch(json!({"action":"snapshot"})) {
+                        Ok(()) => done.set_text("Terminal opened for explicit approval. Review the result there, then refresh this page and View Logs."),
+                        Err(error) => done.set_text(&error),
+                    }
                     return;
                 }
-                match launch(json!({"action":"snapshot"})) {
-                    Ok(()) => done.set_text("Terminal opened for explicit approval. Review the result there, then refresh this page and View Logs."),
-                    Err(error) => done.set_text(&error),
+                done.set_text(&result);
+                if let Some(parent) = weak.upgrade() {
+                    no_snapshot_tool(&parent, &result, &done);
                 }
             },
         );
     });
+}
+
+// Without Snapper/Timeshift there is nothing to snapshot with: say so in a
+// pop-up and offer the two ways forward instead of a status line.
+fn no_snapshot_tool(parent: &gtk::ApplicationWindow, reason: &str, status: &gtk::Label) {
+    let conflict = reason.starts_with("Both Snapper and Timeshift");
+    let mut buttons = vec!["Close", "Make a file backup instead"];
+    if !conflict {
+        buttons.push("Install Timeshift");
+    }
+    let weak = parent.downgrade();
+    let status = status.clone();
+    gtk::AlertDialog::builder()
+        .message("System snapshots are not set up")
+        .detail(reason)
+        .buttons(buttons)
+        .cancel_button(0)
+        .default_button(if conflict { 1 } else { 2 })
+        .build()
+        .choose(Some(parent), gtk::gio::Cancellable::NONE, move |choice| {
+            let Some(parent) = weak.upgrade() else { return; };
+            match choice {
+                Ok(1) => crate::snapshots::dialog(&parent),
+                Ok(2) => match crate::terminal(
+                    ["sudo", "pacman", "-S", "--needed", "timeshift"].map(String::from).to_vec(),
+                ) {
+                    Ok(()) => status.set_text("Installing Timeshift in the terminal. When it finishes, open Timeshift from your app menu, choose RSYNC and a backup drive, then click Create Snapshot again."),
+                    Err(error) => status.set_text(&error),
+                },
+                _ => {}
+            }
+        });
 }
 
 pub(crate) fn entry(body: &gtk::Box, title: &str) -> gtk::Entry {
@@ -231,7 +268,7 @@ pub fn page(parent: &gtk::ApplicationWindow, kind: &str) -> gtk::Box {
                 &text,
                 &status,
             );
-            snapshot_button(&body, &status);
+            snapshot_button(&body, &status, parent);
             let first = entry(&body, "First Snapper snapshot ID");
             let second = entry(&body, "Second Snapper snapshot ID");
             let compare = gtk::Button::with_label("Compare Snapshots");
