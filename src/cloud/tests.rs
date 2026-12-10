@@ -367,3 +367,72 @@ fn cloud_tab_workflow() {
     );
     window.close();
 }
+#[test]
+fn cloud_backup_of_a_whole_app_folder_skips_caches_sessions_and_huge_files() {
+    let fixture = Fixture::new();
+    let home = fixture.home();
+    let app = home.join(".config/Code");
+    for name in [
+        "User/settings.json",
+        "Cache/data_1",
+        "Code Cache/js/index",
+        "Local Storage/leveldb/000003.log",
+        "Network/Cookies",
+        "logs/main.log",
+    ] {
+        let path = app.join(name);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, b"{}").unwrap();
+    }
+    let big = fs::File::create(app.join("bundle.vhdx")).unwrap();
+    big.set_len(16 * 1024 * 1024).unwrap();
+    fs::write(app.join("agent"), b"\x7fELF\x02\x01").unwrap();
+    // Unreadable app state must not abort the whole backup.
+    let locked = app.join("Crash Reports");
+    fs::create_dir(&locked).unwrap();
+    fs::set_permissions(&locked, fs::Permissions::from_mode(0o000)).unwrap();
+    let snapshot = core::snapshot(&home, std::slice::from_ref(&app), &fixture.0.join("stage"));
+    fs::set_permissions(&locked, fs::Permissions::from_mode(0o700)).unwrap();
+    let snapshot = snapshot.unwrap();
+    assert_eq!(snapshot.files, 1);
+    assert!(
+        snapshot
+            .path
+            .join("files/.config/Code/User/settings.json")
+            .is_file()
+    );
+    for gone in [
+        "Cache",
+        "Code Cache",
+        "Local Storage",
+        "Network/Cookies",
+        "logs",
+        "bundle.vhdx",
+    ] {
+        assert!(
+            !snapshot.path.join("files/.config/Code").join(gone).exists(),
+            "{gone}"
+        );
+    }
+}
+#[test]
+fn cloud_backup_excludes_xdg_firefox_and_thunderbird_profiles() {
+    let fixture = Fixture::new();
+    let home = fixture.home();
+    for name in [
+        ".config/mozilla/firefox/abc.default/logins.json",
+        ".config/thunderbird/abc.default/key4.db",
+        ".config/gh/hosts.yml",
+        ".config/gh/config.yml",
+    ] {
+        let path = home.join(name);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, b"private").unwrap();
+    }
+    let snapshot =
+        core::snapshot(&home, &[home.join(".config")], &fixture.0.join("stage")).unwrap();
+    assert!(!snapshot.path.join("files/.config/mozilla").exists());
+    assert!(!snapshot.path.join("files/.config/thunderbird").exists());
+    assert!(!snapshot.path.join("files/.config/gh/hosts.yml").exists());
+    assert!(snapshot.path.join("files/.config/gh/config.yml").is_file());
+}

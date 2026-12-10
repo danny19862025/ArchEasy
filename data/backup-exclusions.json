@@ -19,5 +19,16 @@
   ".var/app/com.google.Chrome",
   ".var/app/com.brave.Browser",
   ".var/app/app.zen_browser.zen",
-  ".config/archeasy/ask-ai"
+  ".config/archeasy/ask-ai",
+  ".config/mozilla",
+  ".thunderbird",
+  ".config/thunderbird",
+  ".config/vivaldi",
+  ".config/opera",
+  ".config/gh/hosts.yml",
+  ".docker/config.json",
+  ".password-store",
+  ".local/share/password-store",
+  ".config/Bitwarden",
+  ".var/app/org.mozilla.Thunderbird"
 ]

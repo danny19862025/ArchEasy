@@ -48,7 +48,7 @@ else:
                         for entry in manifest.get('entries', []):
                             paths.add(str(normal(entry['path'])))
             if not count:
-                raise ValueError('No backups yet. Apply a preset first.')
+                raise ValueError('No preset backups yet. This ZIP only holds configs that ArchEasy presets changed. To back up any config folder, use the Cloud Backup tab.')
             files = []
             total = 0
             for name in sorted(paths):

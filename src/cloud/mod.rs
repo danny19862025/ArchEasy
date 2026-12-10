@@ -225,7 +225,7 @@ fn page_with_client_and_selection(
     let count = text("0 config files or folders selected");
     form.append(&count);
     let note = text(
-        "Config files can contain passwords and tokens. Review your selection before uploading. Linked files are skipped. Limit: 512 MiB / 100,000 entries per backup.",
+        "Config files can contain passwords and tokens. Review your selection before uploading. Inside folders, caches, browser-style session stores (cookies, local storage), bundled programs, files over 8 MiB, links and unreadable files are skipped. Limit: 512 MiB / 100,000 entries per backup.",
     );
     note.add_css_class("subtitle");
     form.append(&note);

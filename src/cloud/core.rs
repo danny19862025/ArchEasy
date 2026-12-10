@@ -11,6 +11,58 @@ use std::{
 
 const MAX_BYTES: u64 = 512 * 1024 * 1024;
 const MAX_ENTRIES: usize = 100_000;
+// Config files are small; anything larger is an app bundle, VM image or database.
+const MAX_FILE_BYTES: u64 = 8 * 1024 * 1024;
+// Regenerable caches and Chromium/Electron session stores (cookies, tokens).
+// Matched by exact folder/file name anywhere below a selection.
+const SKIPPED_NAMES: &[&str] = &[
+    "Cache",
+    "cache",
+    "Code Cache",
+    "GPUCache",
+    "DawnCache",
+    "DawnGraphiteCache",
+    "DawnWebGPUCache",
+    "GrShaderCache",
+    "GraphiteDawnCache",
+    "ShaderCache",
+    "CachedData",
+    "CachedExtensions",
+    "CachedExtensionVSIXs",
+    "CachedProfilesData",
+    "Crashpad",
+    "Service Worker",
+    "blob_storage",
+    "Shared Dictionary",
+    "logs",
+    "Cookies",
+    "Cookies-journal",
+    "Local Storage",
+    "Session Storage",
+    "IndexedDB",
+    "Login Data",
+    "Login Data-journal",
+    "Web Data",
+    "Web Data-journal",
+    "Trust Tokens",
+    "Trust Tokens-journal",
+    "Network Persistent State",
+    "SingletonLock",
+    "SingletonSocket",
+    "SingletonCookie",
+];
+// Bundled executables and native modules are reinstallable, never config.
+fn is_elf(path: &Path) -> bool {
+    let mut magic = [0u8; 4];
+    fs::File::open(path)
+        .and_then(|mut f| f.read_exact(&mut magic))
+        .is_ok_and(|()| &magic == b"\x7fELF")
+}
+fn skipped_name(path: &Path) -> bool {
+    path.file_name()
+        .and_then(|n| n.to_str())
+        .is_some_and(|n| SKIPPED_NAMES.contains(&n))
+}
 #[derive(Clone, Debug)]
 pub struct Remote {
     pub name: String,
@@ -291,46 +343,48 @@ pub fn snapshot(home: &Path, sources: &[PathBuf], staging: &Path) -> Result<Snap
             continue;
         }
         let relative = validate_source(home, &source)?;
-        if crate::backup_privacy::excluded(&relative) {
+        let explicit = sources.contains(&source);
+        if crate::backup_privacy::excluded(&relative)
+            || (!explicit
+                && (skipped_name(&source)
+                    || meta.is_file() && (meta.len() > MAX_FILE_BYTES || is_elf(&source))))
+        {
             snapshot.skipped += 1;
             continue;
         }
         let target = snapshot.path.join("files").join(relative);
         if meta.is_dir() {
+            let children = match fs::read_dir(&source) {
+                Ok(children) => children,
+                Err(e) if explicit => return Err(format!("{}: {e}", source.display())),
+                Err(_) => {
+                    snapshot.skipped += 1;
+                    continue;
+                }
+            };
             fs::create_dir_all(&target).map_err(|e| e.to_string())?;
-            for entry in fs::read_dir(&source).map_err(|e| e.to_string())? {
-                pending.push(entry.map_err(|e| e.to_string())?.path());
+            for entry in children.flatten() {
+                pending.push(entry.path());
             }
         } else {
-            snapshot.bytes = snapshot.bytes.saturating_add(meta.len());
-            if snapshot.bytes > MAX_BYTES {
+            if snapshot.bytes.saturating_add(meta.len()) > MAX_BYTES {
                 return Err("Selection exceeds 512 MiB. Choose smaller config folders.".into());
             }
             if let Some(parent) = target.parent() {
                 fs::create_dir_all(parent).map_err(|e| e.to_string())?;
             }
-            let mut input = fs::File::open(&source)
-                .map_err(|e| e.to_string())?
-                .take(meta.len().saturating_add(1));
-            let mut output = fs::OpenOptions::new()
-                .write(true)
-                .create_new(true)
-                .open(&target)
-                .map_err(|e| e.to_string())?;
-            fs::set_permissions(
-                &target,
-                fs::Permissions::from_mode(meta.permissions().mode() & 0o700),
-            )
-            .map_err(|e| e.to_string())?;
-            let copied = std::io::copy(&mut input, &mut output).map_err(|e| e.to_string())?;
-            output.flush().map_err(|e| e.to_string())?;
-            let after = fs::metadata(&source).map_err(|e| e.to_string())?;
-            if copied != meta.len() || after.modified().ok() != meta.modified().ok() {
-                return Err(format!(
-                    "{} changed during the backup. Close the app and try again.",
-                    source.display()
-                ));
+            match copy_file(&source, &target, &meta) {
+                Ok(()) => {}
+                // A file chosen directly must be saved; inside a folder, live app
+                // state (locks, databases being written) is skipped, not fatal.
+                Err(e) if explicit => return Err(e),
+                Err(_) => {
+                    let _ = fs::remove_file(&target);
+                    snapshot.skipped += 1;
+                    continue;
+                }
             }
+            snapshot.bytes += meta.len();
             snapshot.files += 1;
         }
     }
@@ -341,6 +395,31 @@ pub fn snapshot(home: &Path, sources: &[PathBuf], staging: &Path) -> Result<Snap
     )
     .map_err(|e| e.to_string())?;
     Ok(snapshot)
+}
+fn copy_file(source: &Path, target: &Path, meta: &fs::Metadata) -> Result<(), String> {
+    let mut input = fs::File::open(source)
+        .map_err(|e| format!("{}: {e}", source.display()))?
+        .take(meta.len().saturating_add(1));
+    let mut output = fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(target)
+        .map_err(|e| e.to_string())?;
+    fs::set_permissions(
+        target,
+        fs::Permissions::from_mode(meta.permissions().mode() & 0o700),
+    )
+    .map_err(|e| e.to_string())?;
+    let copied = std::io::copy(&mut input, &mut output).map_err(|e| e.to_string())?;
+    output.flush().map_err(|e| e.to_string())?;
+    let after = fs::metadata(source).map_err(|e| e.to_string())?;
+    if copied != meta.len() || after.modified().ok() != meta.modified().ok() {
+        return Err(format!(
+            "{} changed during the backup. Close the app and try again.",
+            source.display()
+        ));
+    }
+    Ok(())
 }
 pub fn suggestions(home: &Path, config: &Path) -> Vec<PathBuf> {
     let mut paths: Vec<_> = fs::read_dir(config)
