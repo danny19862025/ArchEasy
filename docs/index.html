@@ -3,371 +3,358 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArchEasy — Modern Reveal Showcase</title>
+  <title>ArchEasy — Software Browser &amp; System Workbench for Arch Linux</title>
   <meta
     name="description"
-    content="ArchEasy — a fast Rust + GTK4 software browser and integrated system workbench for Arch Linux. Search Pacman, AUR, Flatpak, and GitHub together, preview 164 Fastfetch configs live, swap logos, and manage updates, backups, presets, gaming & developer setups."
+    content="ArchEasy is a native Rust and GTK4 software browser and system workbench for Arch Linux. Search Pacman, AUR, Flatpak, and GitHub together, manage reviewed updates, backups, Fastfetch presets, and gaming or developer setups."
   />
   <meta property="og:title" content="ArchEasy — Software made simple for Arch Linux" />
   <meta
     property="og:description"
-    content="Rust + GTK4/Libadwaita software centre and system workbench for Arch Linux. Pacman, AUR, Flatpak, GitHub releases, 164 live-previewed Fastfetch configs with a logo switcher, reviewed updates, encrypted backups, and one-click gaming & developer setups."
+    content="Native Rust and GTK4/Libadwaita software centre and system workbench for Arch Linux. Pacman, AUR, Flatpak, GitHub releases, reviewed updates, encrypted backups, and 164 live-previewed Fastfetch configs."
   />
   <meta property="og:image" content="https://danny19862025.github.io/ArchEasy/assets/software-centre.png" />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#060a14" />
+  <meta name="theme-color" content="#0c1017" />
   <link rel="icon" type="image/svg+xml" href="assets/archeasy.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700&family=Unbounded:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('reveal-ready');
+    }
+    (function () {
+      var saved = localStorage.getItem('archeasy-site-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Auto-slide top progress bar -->
-  <div class="autoslide-bar" aria-hidden="true">
-    <div class="autoslide-fill" id="autoSlideFill"></div>
-  </div>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Ambient animated background -->
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="ambient-grid"></div>
-    <img class="ambient-watermark" src="assets/archlinux-logo.svg" alt="" />
-  </div>
-
-  <!-- Floating Top Taskbar -->
-  <header class="topbar">
-    <div class="topbar-left">
-      <button class="brand-btn" id="brandHomeBtn" type="button" title="Go to Main Slide (1)">
-        <img src="assets/archeasy.svg" alt="" width="28" height="28" class="brand-icon" />
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="ArchEasy home">
+        <img src="assets/archeasy.svg" alt="" width="24" height="24" class="brand-mark" />
         <span class="brand-name">ArchEasy</span>
-        <span class="version-pill">v0.1.2</span>
-      </button>
-    </div>
-
-    <div class="topbar-center">
-      <span class="slide-kicker-pill" id="topbarSlideLabel">01 / 09 · Overview</span>
-    </div>
-
-    <div class="topbar-right">
-      <a
-        href="https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz"
-        class="btn btn-primary btn-sm topbar-download-btn"
-        title="Download prebuilt x86_64 binary (.tar.gz)"
-      >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"></path>
-        </svg>
-        <span>Download .tar.gz</span>
+        <span class="brand-version">v0.1.2</span>
       </a>
 
-      <a
-        href="https://github.com/danny19862025/ArchEasy/archive/refs/heads/main.tar.gz"
-        class="btn btn-secondary btn-sm topbar-source-btn"
-        title="Download full source code archive (.tar.gz)"
-      >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="16 18 22 12 16 6"></polyline>
-          <polyline points="8 6 2 12 8 18"></polyline>
-        </svg>
-        <span>Download Source</span>
-      </a>
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <a href="#sources">Sources</a>
+        <a href="#gallery">Interface</a>
+        <a href="#workbench">Workbench</a>
+        <a href="#fastfetch">Fastfetch</a>
+        <a href="#install">Install</a>
+        <a href="#more-apps">More apps</a>
+      </nav>
 
-      <button
-        class="icon-btn"
-        id="topbarInstallBtn"
-        type="button"
-        title="Easy Install Command Line (I)"
-        aria-label="Jump to Easy Install Command Line"
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="4 17 10 11 4 5"></polyline>
-          <line x1="12" y1="19" x2="20" y2="19"></line>
-        </svg>
-      </button>
+      <div class="header-actions">
+        <a
+          class="nav-text-link"
+          href="https://github.com/danny19862025/ArchEasy"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
 
-      <button class="icon-btn" id="soundToggleBtn" type="button" title="Toggle click sound" aria-label="Toggle click sound" aria-pressed="true">
-        <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-        </svg>
-        <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <line x1="23" y1="9" x2="17" y2="15"></line>
-          <line x1="17" y1="9" x2="23" y2="15"></line>
-        </svg>
-      </button>
+        <button
+          class="icon-btn"
+          id="themeToggle"
+          type="button"
+          title="Toggle dark or light theme (T)"
+          aria-label="Toggle theme"
+        >
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
 
-      <button class="icon-btn" id="overviewToggleBtn" type="button" title="Slide Overview (O)" aria-label="Toggle slide overview">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-        </svg>
-      </button>
+        <a
+          href="https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz"
+          class="btn btn-primary btn-sm"
+        >
+          Download
+        </a>
 
-      <button class="icon-btn" id="themeToggle" type="button" title="Toggle Dark/Light Theme (T)" aria-label="Toggle theme">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-        </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-      </button>
-
-      <button class="icon-btn" id="fullscreenBtn" type="button" title="Fullscreen (F)" aria-label="Toggle fullscreen">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
-        </svg>
-      </button>
-
-      <a
-        href="https://github.com/danny19862025/ArchEasy"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-ghost btn-sm topbar-gh-btn"
-        title="View ArchEasy on GitHub"
-      >
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
-        </svg>
-        <span>GitHub</span>
-      </a>
+        <button
+          class="icon-btn nav-menu-btn"
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
     </div>
+
+    <nav class="mobile-nav" id="mobileNav" hidden aria-label="Mobile navigation">
+      <a href="#sources">Sources</a>
+      <a href="#gallery">Interface</a>
+      <a href="#workbench">Workbench</a>
+      <a href="#fastfetch">Fastfetch</a>
+      <a href="#install">Install</a>
+      <a href="#more-apps">More apps</a>
+      <a href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
   </header>
 
-  <!-- Main Reveal Viewport -->
-  <main class="reveal-deck" id="revealDeck" aria-live="polite">
-
+  <main id="main">
     <!-- ====================================================================
-         SLIDE 1: Hero Reveal + Download & Quick Install Instructions
+         1. Hero + Quick CLI + Product Window
          ==================================================================== -->
-    <section class="slide active" data-title="Overview &amp; Download" data-index="0">
-      <div class="slide-inner slide-hero">
-        <div class="hero-emblem reveal-item" style="--d: 0ms" aria-hidden="true">
-          <span class="ring ring-1"></span>
-          <span class="ring ring-2"></span>
-          <span class="ring ring-3"></span>
-          <div class="emblem-core">
-            <img src="assets/archeasy.svg" alt="ArchEasy icon" width="72" height="72" />
-          </div>
-        </div>
+    <section class="hero" id="overview">
+      <div class="container">
+        <div class="hero-top">
+          <div class="hero-copy">
+            <p class="hero-meta">Rust · GTK4 / Libadwaita · Native for Arch Linux</p>
 
-        <div class="hero-badge reveal-item" style="--d: 60ms">
-          <span class="pulse-dot"></span>
-          <span>Rust + GTK4 / Libadwaita &middot; Native for Arch Linux</span>
-        </div>
+            <h1 class="hero-title" data-reveal-words>
+              Software made simple for Arch Linux
+            </h1>
 
-        <h1 class="hero-title reveal-item" style="--d: 120ms">
-          Software made simple for<br />
-          <span class="gradient-text">Arch Linux.</span>
-        </h1>
+            <p class="hero-subhead">
+              Search Pacman, AUR, Flatpak, and GitHub together in one native desktop app.
+              Review updates, manage snapshots and encrypted backups, apply config presets, and bootstrap gaming or developer setups.
+            </p>
 
-        <p class="hero-subtitle reveal-item" style="--d: 180ms">
-          Search <strong>Pacman</strong>, <strong>AUR</strong>, <strong>Flatpak</strong>, and <strong>GitHub</strong> together from one clean native interface.
-          Review updates, manage snapshots &amp; encrypted backups, browse <strong>164 live-previewed Fastfetch configs</strong>, apply presets, and bootstrap gaming or developer setups.
-        </p>
-
-        <div class="hero-cta reveal-item" style="--d: 240ms">
-          <a
-            href="https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz"
-            class="btn btn-primary btn-lg"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"></path>
-            </svg>
-            Download .tar.gz (v0.1.2)
-          </a>
-          <a
-            href="https://github.com/danny19862025/ArchEasy/archive/refs/heads/main.tar.gz"
-            class="btn btn-secondary btn-lg"
-          >
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="16 18 22 12 16 6"></polyline>
-              <polyline points="8 6 2 12 8 18"></polyline>
-            </svg>
-            Download Source (.tar.gz)
-          </a>
-          <button class="btn btn-ghost btn-lg" type="button" data-goto-slide="7">
-            All Install Commands &rarr;
-          </button>
-        </div>
-
-        <!-- Easy Install Command Line Card directly on Main Slide -->
-        <div class="hero-install-card reveal-item" style="--d: 310ms">
-          <div class="hero-install-head">
-            <div class="hero-install-tabs" role="tablist" aria-label="Easy install command line options">
-              <span class="cli-badge">⚡ Easy Install CLI</span>
-              <button class="mini-tab active" type="button" role="tab" aria-selected="true" data-quick-install="binary">
-                One-Line Binary
-              </button>
-              <button class="mini-tab" type="button" role="tab" aria-selected="false" data-quick-install="cargo">
-                Build Source
-              </button>
-              <button class="mini-tab" type="button" role="tab" aria-selected="false" data-quick-install="pkgbuild">
-                Arch PKGBUILD
-              </button>
-            </div>
-            <div class="hero-install-actions">
-              <button class="copy-btn" type="button" id="heroCopyBtn">Copy Command</button>
+            <div class="hero-actions">
+              <a
+                href="https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz"
+                class="btn btn-primary btn-lg"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"></path>
+                </svg>
+                <span>Download .tar.gz</span>
+              </a>
+              <a href="#install" class="btn btn-secondary btn-lg">
+                <span>Install guide</span>
+              </a>
             </div>
           </div>
-          <pre class="hero-install-code" id="heroInstallCode"><code>curl -fLO https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz &amp;&amp; curl -fLO https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz.sha256 &amp;&amp; sha256sum -c archeasy-0.1.2-x86_64-linux.tar.gz.sha256 &amp;&amp; tar -xzf archeasy-0.1.2-x86_64-linux.tar.gz &amp;&amp; install -Dm755 archeasy-0.1.2-x86_64-linux/archeasy "$HOME/.local/bin/archeasy" &amp;&amp; bash archeasy-0.1.2-x86_64-linux/scripts/install-desktop.sh</code></pre>
-          <div class="hero-install-foot">
-            <span id="heroInstallHint">Paste into your Arch terminal — downloads, verifies SHA-256, extracts &amp; installs launcher automatically.</span>
-            <button class="text-link-btn" type="button" data-goto-slide="7">Step-by-step guide &rarr;</button>
+
+          <div class="hero-cli">
+            <div class="cli-card">
+              <div class="cli-head">
+                <div class="cli-tabs" role="tablist" aria-label="Quick install command line options">
+                  <button class="cli-tab active" type="button" role="tab" aria-selected="true" data-quick-install="binary">
+                    Binary
+                  </button>
+                  <button class="cli-tab" type="button" role="tab" aria-selected="false" data-quick-install="cargo">
+                    Source
+                  </button>
+                  <button class="cli-tab" type="button" role="tab" aria-selected="false" data-quick-install="pkgbuild">
+                    PKGBUILD
+                  </button>
+                </div>
+                <button class="copy-btn" type="button" id="heroCopyBtn">Copy</button>
+              </div>
+              <pre class="cli-code" id="heroInstallCode"><code>curl -fLO https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz &amp;&amp; curl -fLO https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz.sha256 &amp;&amp; sha256sum -c archeasy-0.1.2-x86_64-linux.tar.gz.sha256 &amp;&amp; tar -xzf archeasy-0.1.2-x86_64-linux.tar.gz &amp;&amp; install -Dm755 archeasy-0.1.2-x86_64-linux/archeasy "$HOME/.local/bin/archeasy" &amp;&amp; bash archeasy-0.1.2-x86_64-linux/scripts/install-desktop.sh</code></pre>
+              <div class="cli-foot">
+                <span id="heroInstallHint">Downloads, verifies SHA-256, extracts, and installs the desktop launcher</span>
+                <a href="https://github.com/danny19862025/ArchEasy/archive/refs/heads/main.tar.gz" class="cli-source-link">
+                  Source .tar.gz
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div
+            class="wipe-frame hero-shot"
+            data-reveal-wipe
+            id="heroShotTrigger"
+            role="button"
+            tabindex="0"
+            aria-label="Enlarge ArchEasy Software Centre screenshot"
+          >
+            <img
+              src="assets/software-centre.png"
+              alt="ArchEasy Software Centre window showing multi-source search across Pacman, AUR, Flatpak, and GitHub alongside the workbench sidebar"
+              width="1200"
+              height="1080"
+              fetchpriority="high"
+            />
           </div>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         SLIDE 2: 4 Unified Software Sources + Interactive Search Preview
+         2. Four Unified Software Sources + Interactive Search Preview
          ==================================================================== -->
-    <section class="slide" data-title="Software Sources" data-index="1">
-      <div class="slide-inner">
-        <div class="slide-header reveal-item" style="--d: 0ms">
-          <span class="eyebrow">02 &middot; Multi-Source Store</span>
-          <h2>Four Arch Linux ecosystems, one search bar</h2>
-          <p>
-            Search by package name or plain task keywords like <em>“video editor like Premiere”</em> with zero AI calls.
-            Queue packages across sources and install in a single transparent terminal.
+    <section class="section" id="sources" data-reveal="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">01 · Multi-source store</p>
+          <h2>Four Arch Linux ecosystems in one search bar</h2>
+          <p class="section-lead">
+            Search by package name or plain task descriptions like “video editor like Premiere” without AI calls.
+            Queue packages across sources and install them in a single transparent terminal.
           </p>
         </div>
 
-        <div class="sources-layout reveal-item" style="--d: 100ms">
-          <div class="sources-grid">
-            <article class="source-card pacman">
-              <div class="source-icon" aria-hidden="true">
-                <img src="assets/archlinux-logo.svg" alt="" width="24" height="24" />
+        <div class="sources-layout">
+          <div class="sources-grid" data-stagger-grid>
+            <article class="card source-card" data-stagger-item>
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3 4 20l8-4 8 4-8-17Z"></path>
+                </svg>
               </div>
-              <div>
-                <h3>Pacman Official</h3>
-                <p>Searches locally synced Arch repos and installs via reviewed <code>sudo pacman -Syu --needed</code>.</p>
-              </div>
+              <h3>Pacman official</h3>
+              <p>Searches locally synced Arch repositories and installs through reviewed <code>sudo pacman -Syu --needed</code>.</p>
             </article>
 
-            <article class="source-card aur">
-              <div class="source-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/></svg>
+            <article class="card source-card" data-stagger-item>
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"></path>
+                  <path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"></path>
+                </svg>
               </div>
-              <div>
-                <h3>AUR (paru / yay)</h3>
-                <p>Queries the online AUR RPC API and builds with full PKGBUILD inspection in your terminal.</p>
-              </div>
+              <h3>AUR via paru or yay</h3>
+              <p>Queries the online AUR RPC API and builds with full PKGBUILD inspection inside your terminal.</p>
             </article>
 
-            <article class="source-card flatpak">
-              <div class="source-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 12h18M12 3v18"/></svg>
+            <article class="card source-card" data-stagger-item>
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                  <path d="M3 12h18M12 3v18"></path>
+                </svg>
               </div>
-              <div>
-                <h3>Flatpak &amp; Flathub</h3>
-                <p>Browses AppStream catalogs and lets you toggle per-user sandbox permissions visually.</p>
-              </div>
+              <h3>Flatpak &amp; Flathub</h3>
+              <p>Browses AppStream catalogs and lets you toggle per-user sandbox permissions visually.</p>
             </article>
 
-            <article class="source-card github">
-              <div class="source-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            <article class="card source-card" data-stagger-item>
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                  <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                </svg>
               </div>
-              <div>
-                <h3>GitHub Builds &amp; Releases</h3>
-                <p>Review &amp; build root PKGBUILDs or install SHA-256 verified AppImages and Linux binaries.</p>
-              </div>
+              <h3>GitHub builds &amp; releases</h3>
+              <p>Review and build root PKGBUILDs or install SHA-256 verified AppImages and Linux binaries.</p>
             </article>
           </div>
 
-          <!-- Interactive Mini Search Demo -->
-          <div class="search-demo-panel">
-            <div class="demo-bar">
-              <span class="demo-dot red"></span>
-              <span class="demo-dot amber"></span>
-              <span class="demo-dot green"></span>
-              <span class="demo-title">Live Task Search Preview</span>
+          <aside class="panel search-demo-panel" aria-label="Interactive task search preview">
+            <div class="panel-bar">
+              <span class="panel-bar-title">Task search preview</span>
+              <span class="panel-bar-meta">Zero AI calls</span>
             </div>
             <div class="demo-chips" role="tablist" aria-label="Sample searches">
-              <button class="demo-chip active" type="button" data-demo-query="video">video editor like Premiere</button>
-              <button class="demo-chip" type="button" data-demo-query="gaming">steam &amp; gaming</button>
-              <button class="demo-chip" type="button" data-demo-query="terminal">ghostty terminal</button>
+              <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-demo-query="video">
+                video editor like Premiere
+              </button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-demo-query="gaming">
+                steam &amp; gaming
+              </button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-demo-query="terminal">
+                ghostty terminal
+              </button>
             </div>
             <div class="demo-results" id="demoResults"></div>
-          </div>
+          </aside>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         SLIDE 3: Interactive Screenshot Showcase
+         3. Native GTK4 Interface Gallery
          ==================================================================== -->
-    <section class="slide" data-title="Interface Gallery" data-index="2">
-      <div class="slide-inner">
-        <div class="slide-header reveal-item" style="--d: 0ms">
-          <span class="eyebrow">03 &middot; Native GTK4 Interface</span>
-          <h2>Clean, fast, and unmistakably native</h2>
-          <p>
-            Zero Electron bloat. Built in Rust with GTK4 &amp; Libadwaita, animated source gauges, and an always-visible workbench sidebar.
-          </p>
-        </div>
+    <section class="section" id="gallery" data-reveal="section">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="section-kicker">02 · Native GTK4 interface</p>
+            <h2>Fast, quiet, and unmistakably native</h2>
+            <p class="section-lead">
+              Built in Rust with GTK4 and Libadwaita, animated source breakdowns, and an always-visible workbench sidebar — zero Electron overhead.
+            </p>
+          </div>
 
-        <div class="gallery-shell reveal-item" style="--d: 100ms">
-          <div class="showcase-tabs" role="tablist" aria-label="ArchEasy screenshots">
-            <button class="tab-pill active" type="button" role="tab" aria-selected="true" data-shot="software">
+          <div class="segmented-tabs" role="tablist" aria-label="ArchEasy interface screenshots">
+            <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-shot="software">
               Software Centre
             </button>
-            <button class="tab-pill" type="button" role="tab" aria-selected="false" data-shot="configs">
+            <button class="seg-tab" type="button" role="tab" aria-selected="false" data-shot="configs">
               Configs &amp; Presets
             </button>
-            <button class="tab-pill" type="button" role="tab" aria-selected="false" data-shot="installed">
+            <button class="seg-tab" type="button" role="tab" aria-selected="false" data-shot="installed">
               Installed Overview
             </button>
           </div>
+        </div>
 
-          <div class="showcase-frame">
-            <div class="showcase-inner" id="showcaseTrigger" role="button" tabindex="0" aria-label="Zoom screenshot">
-              <img
-                id="showcaseImg"
-                src="assets/software-centre.png"
-                alt="ArchEasy Software Centre with integrated workbench sidebar and multi-source search"
-              />
-            </div>
+        <div class="gallery-stage">
+          <div
+            class="wipe-frame gallery-frame"
+            data-reveal-wipe
+            id="showcaseTrigger"
+            role="button"
+            tabindex="0"
+            aria-label="Enlarge selected screenshot"
+          >
+            <img
+              id="showcaseImg"
+              src="assets/software-centre.png"
+              alt="ArchEasy Software Centre with integrated workbench sidebar and multi-source search"
+              width="1200"
+              height="1080"
+            />
           </div>
 
-          <div class="showcase-caption">
+          <div class="gallery-caption">
             <span id="showcaseCaptionText">
-              Software Centre — unified Pacman, AUR, Flatpak, and GitHub search with the always-visible workbench sidebar.
+              Software Centre — unified Pacman, AUR, Flatpak, and GitHub search with the always-visible workbench sidebar
             </span>
-            <span class="zoom-hint">Click image to enlarge</span>
+            <span class="caption-hint">Click image to enlarge</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         SLIDE 4: Integrated System Workbench
+         4. Integrated System Workbench
          ==================================================================== -->
-    <section class="slide" data-title="System Workbench" data-index="3">
-      <div class="slide-inner">
-        <div class="slide-header reveal-item" style="--d: 0ms">
-          <span class="eyebrow">04 &middot; Integrated Workbench</span>
-          <h2>One sidebar for your whole Arch desktop</h2>
-          <p>
-            Every module clearly distinguishes read-only diagnostics, reviewed changes, and guided manual recovery—so you stay in control.
+    <section class="section" id="workbench" data-reveal="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">03 · Integrated workbench</p>
+          <h2>One sidebar for your entire Arch desktop</h2>
+          <p class="section-lead">
+            Every module separates read-only diagnostics, reviewed changes, and guided manual recovery so nothing happens behind your back.
           </p>
         </div>
 
-        <div class="workbench-shell reveal-item" style="--d: 100ms">
+        <div class="workbench-shell">
           <aside class="wb-sidebar" role="tablist" aria-label="Workbench modules">
-            <div class="wb-sidebar-label">Workbench Modules</div>
+            <div class="wb-sidebar-label">Workbench modules</div>
             <button class="wb-nav-btn active" type="button" role="tab" aria-selected="true" data-wb="updates">
               System Updates &amp; Health
-            </button>
-            <button class="wb-nav-btn" type="button" role="tab" aria-selected="false" data-wb="fastfetch">
-              Fastfetch Gallery (164)
             </button>
             <button class="wb-nav-btn" type="button" role="tab" aria-selected="false" data-wb="gaming">
               Gaming &amp; Creator Studio
@@ -390,15 +377,20 @@
             <div>
               <div class="wb-panel-head">
                 <h3 id="wbTitle">System Updates &amp; Health</h3>
-                <span class="safety-badge reviewed" id="wbBadge">Reviewed Workflow</span>
+                <span class="status-tag reviewed" id="wbBadge">Reviewed workflow</span>
               </div>
               <p class="wb-lead" id="wbLead"></p>
               <ul class="wb-points" id="wbPoints"></ul>
             </div>
 
             <div class="wb-panel-footer">
-              <span>Diagnostics are read-only; system changes always require review.</span>
-              <a id="wbDocLink" href="https://github.com/danny19862025/ArchEasy/blob/main/docs/system-management.md" target="_blank" rel="noopener noreferrer">
+              <span>Diagnostics are read-only; system changes always require review</span>
+              <a
+                id="wbDocLink"
+                href="https://github.com/danny19862025/ArchEasy/blob/main/docs/system-management.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Read System Management Guide &rarr;
               </a>
             </div>
@@ -408,31 +400,29 @@
     </section>
 
     <!-- ====================================================================
-         SLIDE 5: Dedicated Fastfetch Gallery (164 Configs + Live Previews)
+         5. Dedicated Fastfetch Gallery (164 Configs)
          ==================================================================== -->
-    <section class="slide" data-title="Fastfetch Gallery" data-index="4">
-      <div class="slide-inner">
-        <div class="slide-header reveal-item" style="--d: 0ms">
-          <span class="eyebrow">05 &middot; New Sidebar Page</span>
-          <h2>164 Fastfetch configs, live-previewed on your PC</h2>
-          <p>
-            A dedicated <strong>Fastfetch</strong> page right above Configs. Browse Danny’s 2 built-in presets plus 162 commit-pinned community layouts from ten sources, preview real ANSI-coloured output, swap in any distro logo, Logo Bank image or your own picture, and apply in one click with instant undo.
+    <section class="section" id="fastfetch" data-reveal="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">04 · Fastfetch page</p>
+          <h2>164 Fastfetch configs, live-previewed on your machine</h2>
+          <p class="section-lead">
+            A dedicated Fastfetch page right above Configs. Browse Danny’s 2 built-in presets and 162 commit-pinned community layouts from ten sources, preview real ANSI output, swap distro or custom logos, and apply in one click with undo.
           </p>
         </div>
 
-        <div class="ff-shell reveal-item" style="--d: 90ms">
+        <div class="ff-shell">
           <div class="ff-toolbar">
-            <div class="ff-filter-row" id="ffSourceFilters" role="tablist" aria-label="Filter Fastfetch configs by source">
-              <button class="ff-filter-btn active" type="button" role="tab" aria-selected="true" data-ff-source="all">All sources (63)</button>
-              <button class="ff-filter-btn" type="button" role="tab" aria-selected="false" data-ff-source="danny">Danny’s presets (2)</button>
-              <button class="ff-filter-btn" type="button" role="tab" aria-selected="false" data-ff-source="lierb">LierB/fastfetch (8)</button>
-              <button class="ff-filter-btn" type="button" role="tab" aria-selected="false" data-ff-source="maheswara">Maheswara660 (14)</button>
-              <button class="ff-filter-btn" type="button" role="tab" aria-selected="false" data-ff-source="nuclear">iamanuclearwarhead (8)</button>
-              <button class="ff-filter-btn" type="button" role="tab" aria-selected="false" data-ff-source="official">Official examples (31)</button>
+            <div class="ff-filter-row" id="ffSourceFilters" role="tablist" aria-label="Filter featured Fastfetch presets by source">
+              <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-ff-source="all">All featured</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-ff-source="danny">Danny’s presets</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-ff-source="lierb">LierB/fastfetch</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-ff-source="maheswara">Maheswara660</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-ff-source="nuclear">iamanuclearwarhead</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-ff-source="official">Official examples</button>
             </div>
-            <div class="ff-toolbar-meta">
-              <span class="ff-pill-ok">Commit-pinned &middot; Git LFS SHA-256</span>
-            </div>
+            <span class="ff-meta-note">164 catalog configs · Commit-pinned · Git LFS SHA-256</span>
           </div>
 
           <div class="ff-workspace">
@@ -446,7 +436,7 @@
                 </div>
                 <div class="ff-preview-actions">
                   <button class="btn btn-primary btn-sm" type="button" id="ffApplyBtn">Apply</button>
-                  <button class="btn btn-ghost btn-sm" type="button" id="ffRestoreBtn">Restore previous</button>
+                  <button class="btn btn-secondary btn-sm" type="button" id="ffRestoreBtn">Restore previous</button>
                 </div>
               </div>
 
@@ -455,36 +445,41 @@
                   <div class="ff-logo-art" aria-hidden="true">
                     <img src="assets/archlinux-logo.svg" alt="" width="44" height="44" />
                   </div>
-                  <span id="ffLogoCaption">001.png &middot; Kitty image logo</span>
+                  <span id="ffLogoCaption">001.png · Kitty image logo</span>
                 </div>
                 <pre class="ff-terminal" id="ffTerminalOutput" aria-label="Simulated live fastfetch ANSI preview"></pre>
               </div>
 
               <div class="ff-status-bar">
-                <span id="ffStatusText">Previews render fastfetch’s real output on your machine (loaded 4 at a time).</span>
-                <a id="ffSourceLink" href="https://github.com/danny19862025/ArchEasy/blob/main/presets/fastfetch-gallery.json" target="_blank" rel="noopener noreferrer">
+                <span id="ffStatusText">Previews render fastfetch’s real output on your machine, loaded 4 at a time</span>
+                <a
+                  id="ffSourceLink"
+                  href="https://github.com/danny19862025/ArchEasy/blob/main/presets/fastfetch-gallery.json"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Catalog JSON &nearr;
                 </a>
               </div>
             </div>
           </div>
 
-          <div class="ff-highlights">
-            <div class="ff-hi-item">
-              <strong>Live ANSI Previews</strong>
-              <span>Renders your real PC’s fastfetch output with 16/256/24-bit colour escapes, 4 cards at a time.</span>
+          <div class="ff-highlights" data-stagger-grid>
+            <div class="ff-hi-item" data-stagger-item>
+              <strong>Live ANSI previews</strong>
+              <span>Renders your real machine’s fastfetch output with 16, 256, and 24-bit colour escapes, 4 cards at a time</span>
             </div>
-            <div class="ff-hi-item">
-              <strong>1-Click Apply &amp; Undo</strong>
-              <span>Backs up <code>~/.config/fastfetch/config.jsonc</code> automatically with an Undo toast and Restore button.</span>
+            <div class="ff-hi-item" data-stagger-item>
+              <strong>One-click apply &amp; undo</strong>
+              <span>Backs up <code>~/.config/fastfetch/config.jsonc</code> automatically with an Undo toast and Restore action</span>
             </div>
-            <div class="ff-hi-item">
-              <strong>On-Demand &amp; Verified</strong>
-              <span>Pinned to exact commit SHAs; Git LFS logo images are SHA-256 checked and paths rewritten cleanly.</span>
+            <div class="ff-hi-item" data-stagger-item>
+              <strong>Pinned &amp; verified</strong>
+              <span>Pinned to exact commit SHAs; Git LFS logo images are SHA-256 checked and paths rewritten cleanly</span>
             </div>
-            <div class="ff-hi-item">
-              <strong>Kitty Image Logos</strong>
-              <span>Shows logo previews beside the output for Kitty, Ghostty, WezTerm &amp; Konsole terminals.</span>
+            <div class="ff-hi-item" data-stagger-item>
+              <strong>Kitty image logos</strong>
+              <span>Shows logo previews beside output for Kitty, Ghostty, WezTerm, and Konsole terminals</span>
             </div>
           </div>
         </div>
@@ -492,213 +487,355 @@
     </section>
 
     <!-- ====================================================================
-         SLIDE 6: Core Features Bento Grid
+         6. Core Features (Asymmetric Grid)
          ==================================================================== -->
-    <section class="slide" data-title="Core Features" data-index="5">
-      <div class="slide-inner">
-        <div class="slide-header reveal-item" style="--d: 0ms">
-          <span class="eyebrow">06 &middot; Everyday Power</span>
+    <section class="section" id="features" data-reveal="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">05 · Core capabilities</p>
           <h2>Built for everyday Arch Linux desktops</h2>
-          <p>
-            Clarity for newcomers and full transparency for power users across packages, updates, configs, and cleanup.
+          <p class="section-lead">
+            Clarity for newcomers and full transparency for experienced users across packages, updates, configs, and cleanup.
           </p>
         </div>
 
-        <div class="features-grid">
-          <article class="feature-card reveal-item" style="--d: 60ms">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <div class="features-grid" data-stagger-grid>
+          <article class="card feature-card feature-wide" data-stagger-item>
+            <div class="card-top-row">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+              </div>
+              <span class="meta-label">Queue · Task search</span>
             </div>
-            <h3>Search &amp; Install Queue</h3>
-            <p>Queue packages across multiple searches and install them in order in one interactive terminal.</p>
-            <div class="feature-tags"><span class="tag">Queue</span><span class="tag">Task Search</span></div>
+            <h3>Search &amp; install queue</h3>
+            <p>Queue packages across multiple searches and install them in order in one interactive terminal session.</p>
           </article>
 
-          <article class="feature-card reveal-item" style="--d: 110ms">
-            <div class="feature-icon mint" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <article class="card feature-card feature-wide" data-stagger-item>
+            <div class="card-top-row">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+              </div>
+              <span class="meta-label">164 Fastfetch · Auto rollback</span>
             </div>
-            <h3>Reviewed System Updates</h3>
-            <p>Pre-flight lock &amp; space checks, fresh <code>checkupdates</code> preview, optional Timeshift/Snapper snapshots, and AUR updates.</p>
-            <div class="feature-tags"><span class="tag">Snapshots</span><span class="tag">Logs</span></div>
+            <h3>Fastfetch gallery &amp; configs</h3>
+            <p>Dedicated Fastfetch page with 164 live-previewed configs and a logo switcher, plus dry-run diffs and rollback for Fish, Starship, Ghostty, Kitty, and Hyprland.</p>
           </article>
 
-          <article class="feature-card reveal-item" style="--d: 160ms">
-            <div class="feature-icon lavender" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <article class="card feature-card" data-stagger-item>
+            <div class="card-top-row">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                  <path d="M3 3v5h5"></path>
+                  <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+                  <path d="M16 16h5v5"></path>
+                </svg>
+              </div>
+              <span class="meta-label">Snapshots · Logs</span>
             </div>
-            <h3>Fastfetch Gallery &amp; Configs</h3>
-            <p>Dedicated Fastfetch page with 164 live-previewed configs and a logo switcher, plus dry-run diffs &amp; rollback for Fish, Starship, Ghostty, Kitty, and Hyprland.</p>
-            <div class="feature-tags"><span class="tag">164 Fastfetch</span><span class="tag">Auto Rollback</span></div>
+            <h3>Reviewed system updates</h3>
+            <p>Pre-flight lock and space checks, fresh <code>checkupdates</code> preview, optional Timeshift or Snapper snapshots, and AUR updates.</p>
           </article>
 
-          <article class="feature-card reveal-item" style="--d: 210ms">
-            <div class="feature-icon amber" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>
+          <article class="card feature-card" data-stagger-item>
+            <div class="card-top-row">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="6" x2="10" y1="12" y2="12"></line>
+                  <line x1="8" x2="8" y1="10" y2="14"></line>
+                  <line x1="15" x2="15.01" y1="13" y2="13"></line>
+                  <line x1="18" x2="18.01" y1="11" y2="11"></line>
+                  <rect width="20" height="12" x="2" y="6" rx="2"></rect>
+                </svg>
+              </div>
+              <span class="meta-label">Vulkan · Dev presets</span>
             </div>
-            <h3>One-Click Gaming &amp; Dev</h3>
-            <p>Install Steam, Heroic, Lutris, Vulkan 64/32-bit libraries—or Full Stack, Linux App &amp; AI Developer stacks with live logs.</p>
-            <div class="feature-tags"><span class="tag">Vulkan + Multilib</span><span class="tag">Dev Presets</span></div>
+            <h3>Gaming &amp; developer setups</h3>
+            <p>Install Steam, Heroic, Lutris, and 64/32-bit Vulkan libraries — or Full Stack, Linux App, and AI Developer toolkits with live logs.</p>
           </article>
 
-          <article class="feature-card reveal-item" style="--d: 260ms">
-            <div class="feature-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+          <article class="card feature-card" data-stagger-item>
+            <div class="card-top-row">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 6h18"></path>
+                  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                </svg>
+              </div>
+              <span class="meta-label">Safe trash · Flatpak</span>
             </div>
-            <h3>AppCleaner &amp; Permissions</h3>
-            <p>Scan leftover app folders and move selected paths safely to Trash. Visually toggle per-user Flatpak overrides.</p>
-            <div class="feature-tags"><span class="tag">Safe Trash</span><span class="tag">Flatpak Overrides</span></div>
+            <h3>AppCleaner &amp; permissions</h3>
+            <p>Scan leftover application folders and move selected paths safely to Trash. Toggle per-user Flatpak overrides visually.</p>
           </article>
 
-          <article class="feature-card reveal-item" style="--d: 310ms">
-            <div class="feature-icon mint" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+          <article class="card feature-card" data-stagger-item>
+            <div class="card-top-row">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </div>
+              <span class="meta-label">SHA-256 · Ask AI</span>
             </div>
-            <h3>GitHub Releases &amp; Ask AI</h3>
-            <p>Verify SHA-256/512 checksums on AppImages &amp; binaries. Ask ChatGPT, Gemini, or Claude—suggestions only, never auto-executed.</p>
-            <div class="feature-tags"><span class="tag">SHA-256</span><span class="tag">✨ Ask AI</span></div>
+            <h3>GitHub releases &amp; Ask AI</h3>
+            <p>Verify SHA-256 and SHA-512 checksums on AppImages and binaries. Ask ChatGPT, Gemini, or Claude for suggestions — never auto-executed.</p>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         SLIDE 7: Design Philosophy & Live Theme Customizer
+         7. Philosophy & Live Accent Customizer
          ==================================================================== -->
-    <section class="slide" data-title="Philosophy &amp; Themes" data-index="6">
-      <div class="slide-inner">
-        <div class="slide-header reveal-item" style="--d: 0ms">
-          <span class="eyebrow">07 &middot; The Arch Way</span>
-          <h2>Beginner-friendly, never a black box</h2>
-          <p>
-            Every privileged action stays visible, reversible where possible, and under your direct confirmation—with full theme customisation.
+    <section class="section" id="philosophy" data-reveal="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">06 · The Arch way</p>
+          <h2>Approachable, never a black box</h2>
+          <p class="section-lead">
+            Every privileged action stays visible, reversible where possible, and under your direct confirmation — with live theme customisation.
           </p>
         </div>
 
-        <div class="principles-grid reveal-item" style="--d: 90ms">
-          <div class="principle-card">
-            <div class="principle-num">01 / TRANSPARENT</div>
-            <h3>Real Package Manager Terminals</h3>
+        <div class="principles-grid" data-stagger-grid>
+          <article class="card principle-card" data-stagger-item>
+            <span class="principle-num">01 · Transparent</span>
+            <h3>Real package manager terminals</h3>
             <p>Installs and upgrades open in your configured terminal with normal password prompts, dependency choices, and AUR PKGBUILD reviews.</p>
-          </div>
+          </article>
 
-          <div class="principle-card">
-            <div class="principle-num">02 / SAFE BY DEFAULT</div>
-            <h3>Dry Runs, Backups &amp; Trash</h3>
+          <article class="card principle-card" data-stagger-item>
+            <span class="principle-num">02 · Safe by default</span>
+            <h3>Dry runs, backups &amp; Trash</h3>
             <p>Config presets show exact diffs first and back up existing files automatically. AppCleaner moves leftovers to desktop Trash.</p>
-          </div>
+          </article>
 
-          <div class="principle-card">
-            <div class="principle-num">03 / NATIVE &amp; FAST</div>
-            <h3>Rust + GTK4 &amp; Custom Palettes</h3>
+          <article class="card principle-card" data-stagger-item>
+            <span class="principle-num">03 · Native &amp; fast</span>
+            <h3>Rust, GTK4 &amp; custom palettes</h3>
             <p>Zero Electron overhead. Supports System, Light, Dark, Stellar, and custom hex colour palettes with optional click audio.</p>
-          </div>
+          </article>
         </div>
 
-        <!-- Live Accent Switcher Widget -->
-        <div class="theme-studio reveal-item" style="--d: 180ms">
+        <div class="theme-studio">
           <div class="theme-studio-info">
-            <span class="eyebrow">Try Live Accent Palette</span>
-            <p>Pick an accent colour to preview ArchEasy’s live theming across this showcase:</p>
+            <span class="theme-studio-title">Live accent preview</span>
+            <p>Test ArchEasy’s accent colour and subtle click feedback across this page</p>
           </div>
-          <div class="accent-swatches" id="accentSwatches" role="radiogroup" aria-label="Accent color presets">
-            <button class="swatch active" type="button" data-accent="#9ed6ff" data-accent-2="#7fe0b4" style="--sw: #9ed6ff" title="Stellar Ice" aria-label="Stellar Ice"></button>
-            <button class="swatch" type="button" data-accent="#4bb6ef" data-accent-2="#55cbb6" style="--sw: #4bb6ef" title="Arch Blue" aria-label="Arch Blue"></button>
-            <button class="swatch" type="button" data-accent="#55cbb6" data-accent-2="#4bb6ef" style="--sw: #55cbb6" title="Mint" aria-label="Mint"></button>
-            <button class="swatch" type="button" data-accent="#9d8df1" data-accent-2="#4bb6ef" style="--sw: #9d8df1" title="Cosmic Lavender" aria-label="Cosmic Lavender"></button>
-            <button class="swatch" type="button" data-accent="#f5b856" data-accent-2="#f36f81" style="--sw: #f5b856" title="Amber Gold" aria-label="Amber Gold"></button>
-            <button class="swatch" type="button" data-accent="#f36f81" data-accent-2="#9d8df1" style="--sw: #f36f81" title="Coral Rose" aria-label="Coral Rose"></button>
+          <div class="theme-studio-controls">
+            <div class="accent-swatches" id="accentSwatches" role="radiogroup" aria-label="Accent color presets">
+              <button
+                class="swatch active"
+                type="button"
+                data-accent-dark="#ff7a5c"
+                data-accent-dark-hover="#ff8e73"
+                data-accent-dark-text="#ff947a"
+                data-accent-dark-ink="#1a0905"
+                data-accent-light="#df4f33"
+                data-accent-light-hover="#c94329"
+                data-accent-light-text="#c84228"
+                data-accent-light-ink="#ffffff"
+                style="--sw: #ff7a5c"
+                title="Coral Orange (default)"
+                aria-label="Coral Orange"
+                aria-checked="true"
+                role="radio"
+              ></button>
+              <button
+                class="swatch"
+                type="button"
+                data-accent-dark="#f2a93b"
+                data-accent-dark-hover="#f6b95c"
+                data-accent-dark-text="#f5be67"
+                data-accent-dark-ink="#1a1104"
+                data-accent-light="#b86b07"
+                data-accent-light-hover="#9e5a04"
+                data-accent-light-text="#9e5a04"
+                data-accent-light-ink="#ffffff"
+                style="--sw: #f2a93b"
+                title="Amber"
+                aria-label="Amber"
+                aria-checked="false"
+                role="radio"
+              ></button>
+              <button
+                class="swatch"
+                type="button"
+                data-accent-dark="#5bb8f5"
+                data-accent-dark-hover="#76c6f8"
+                data-accent-dark-text="#7cc7f7"
+                data-accent-dark-ink="#061420"
+                data-accent-light="#1a6ba8"
+                data-accent-light-hover="#15588c"
+                data-accent-light-text="#15588c"
+                data-accent-light-ink="#ffffff"
+                style="--sw: #5bb8f5"
+                title="Arch Blue"
+                aria-label="Arch Blue"
+                aria-checked="false"
+                role="radio"
+              ></button>
+              <button
+                class="swatch"
+                type="button"
+                data-accent-dark="#52c99e"
+                data-accent-dark-hover="#6cd4ae"
+                data-accent-dark-text="#6bd4ad"
+                data-accent-dark-ink="#051811"
+                data-accent-light="#167a58"
+                data-accent-light-hover="#116448"
+                data-accent-light-text="#116448"
+                data-accent-light-ink="#ffffff"
+                style="--sw: #52c99e"
+                title="Mint"
+                aria-label="Mint"
+                aria-checked="false"
+                role="radio"
+              ></button>
+              <button
+                class="swatch"
+                type="button"
+                data-accent-dark="#eb6b84"
+                data-accent-dark-hover="#f18499"
+                data-accent-dark-text="#f38da0"
+                data-accent-dark-ink="#1d070c"
+                data-accent-light="#c43452"
+                data-accent-light-hover="#a92944"
+                data-accent-light-text="#a92944"
+                data-accent-light-ink="#ffffff"
+                style="--sw: #eb6b84"
+                title="Rose"
+                aria-label="Rose"
+                aria-checked="false"
+                role="radio"
+              ></button>
+            </div>
+
+            <button
+              class="btn btn-secondary btn-sm sound-btn"
+              id="soundToggleBtn"
+              type="button"
+              aria-pressed="false"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path class="sound-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <line class="sound-mute" x1="22" y1="9" x2="16" y2="15"></line>
+                <line class="sound-mute" x1="16" y1="9" x2="22" y2="15"></line>
+              </svg>
+              <span id="soundToggleLabel">Click sound off</span>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         SLIDE 8: Complete Download & Installation Instructions + Guides
+         8. Download & Step-by-Step Installation
          ==================================================================== -->
-    <section class="slide" data-title="Download &amp; Install" data-index="7">
-      <div class="slide-inner">
-        <div class="slide-header reveal-item" style="--d: 0ms">
-          <span class="eyebrow">08 &middot; Download &amp; Installation</span>
-          <h2>Install ArchEasy, step by step</h2>
-          <p>
-            Use the one-line terminal command for the fastest setup, download the <code>.tar.gz</code> binary or source archive directly, or follow the five-step guide below.
-          </p>
+    <section class="section" id="install" data-reveal="section">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="section-kicker">07 · Download &amp; installation</p>
+            <h2>Install ArchEasy, step by step</h2>
+            <p class="section-lead">
+              Use the one-line terminal command, download the <code>.tar.gz</code> binary or source archive directly, or follow the five-step guide below.
+            </p>
+          </div>
+
+          <div class="direct-downloads">
+            <a
+              class="btn btn-primary btn-sm"
+              href="https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz"
+            >
+              Binary .tar.gz (v0.1.2)
+            </a>
+            <a
+              class="btn btn-secondary btn-sm"
+              href="https://github.com/danny19862025/ArchEasy/archive/refs/heads/main.tar.gz"
+            >
+              Source .tar.gz
+            </a>
+            <a
+              class="btn btn-ghost btn-sm"
+              href="https://github.com/danny19862025/ArchEasy/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Releases &amp; SHA-256 &nearr;
+            </a>
+          </div>
         </div>
 
-        <div class="direct-downloads-bar reveal-item" style="--d: 40ms">
-          <a
-            class="btn btn-primary btn-sm"
-            href="https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz"
-          >
-            &darr; Download Binary .tar.gz (v0.1.2)
-          </a>
-          <a
-            class="btn btn-secondary btn-sm"
-            href="https://github.com/danny19862025/ArchEasy/archive/refs/heads/main.tar.gz"
-          >
-            &lt;/&gt; Download Source (.tar.gz)
-          </a>
-          <a
-            class="btn btn-ghost btn-sm"
-            href="https://github.com/danny19862025/ArchEasy/releases/latest"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub Releases &amp; SHA-256 &nearr;
-          </a>
-        </div>
-
-        <div class="step-grid reveal-item" style="--d: 60ms">
-          <div class="step-card">
-            <div class="step-head"><span class="step-num">1</span><h3>Check the requirements</h3></div>
+        <div class="step-grid" data-stagger-grid>
+          <article class="card step-card" data-stagger-item>
+            <div class="step-head">
+              <span class="step-num">1</span>
+              <h3>Check the requirements</h3>
+            </div>
             <ul class="step-checklist">
               <li>Arch Linux (or Arch-based) with a graphical desktop</li>
-              <li><strong>GTK4 4.10+</strong> &amp; <strong>Libadwaita 1.2+</strong></li>
-              <li>A supported terminal: Ghostty, foot, Alacritty, WezTerm, Konsole, Kitty, GNOME Terminal, Xfce Terminal or xterm</li>
+              <li>GTK4 4.10+ and Libadwaita 1.2+</li>
+              <li>A supported terminal: Ghostty, foot, Alacritty, WezTerm, Konsole, Kitty, GNOME Terminal, Xfce Terminal, or xterm</li>
               <li><code>sudo</code> access and working Pacman mirrors</li>
             </ul>
-          </div>
-          <div class="step-card">
-            <div class="step-head"><span class="step-num">2</span><h3>Update &amp; install dependencies</h3></div>
+          </article>
+
+          <article class="card step-card" data-stagger-item>
+            <div class="step-head">
+              <span class="step-num">2</span>
+              <h3>Update &amp; install dependencies</h3>
+            </div>
             <div class="code-block">
               <button class="copy-btn" type="button">Copy</button>
               <pre>sudo pacman -Syu --needed gtk4 libadwaita curl python polkit sudo git base-devel</pre>
             </div>
             <p class="step-text"><code>git</code> and <code>base-devel</code> are needed to build from source (options A and C).</p>
-          </div>
+          </article>
         </div>
 
-        <div class="step-card step-card-wide reveal-item" style="--d: 120ms">
-          <div class="step-head"><span class="step-num">3</span><h3>Choose one way to install</h3></div>
+        <article class="card step-card step-card-wide">
+          <div class="step-head">
+            <span class="step-num">3</span>
+            <h3>Choose one way to install</h3>
+          </div>
 
           <div class="install-box">
             <div class="install-tabs" role="tablist" aria-label="Installation methods">
               <button class="install-tab active" type="button" role="tab" aria-selected="true" data-install-tab="easy">
-                ⚡ Easy Install (One-Line)
+                One-line install
               </button>
               <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="pkgbuild">
-                A &middot; Arch package <span class="tab-badge">Recommended</span>
+                A · Arch package
               </button>
               <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="binary">
-                B &middot; Manual .tar.gz (v0.1.2)
+                B · Manual .tar.gz
               </button>
               <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="cargo">
-                C &middot; Build from Source
+                C · Build from source
               </button>
               <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="manage">
                 Update &amp; uninstall
               </button>
               <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="docs">
-                Requirements &amp; Guides
+                Requirements &amp; guides
               </button>
             </div>
 
             <div class="install-body">
-              <!-- Easy One-Line Install -->
               <div class="install-panel active" data-install-panel="easy" role="tabpanel">
                 <p class="install-note">
-                  <strong>Fastest way:</strong> Copy and paste this single command into your Arch Linux terminal. It downloads the v0.1.2 <code>.tar.gz</code> + <code>.sha256</code>, verifies integrity, installs <code>archeasy</code> to <code>~/.local/bin</code>, and adds the app menu icon:
+                  Copy and paste this single command into your Arch Linux terminal. It downloads the v0.1.2 <code>.tar.gz</code> and <code>.sha256</code>, verifies integrity, installs <code>archeasy</code> to <code>~/.local/bin</code>, and adds the app menu icon.
                 </p>
                 <div class="code-block">
                   <button class="copy-btn" type="button">Copy</button>
@@ -710,107 +847,103 @@
   &amp;&amp; bash archeasy-0.1.2-x86_64-linux/scripts/install-desktop.sh</pre>
                 </div>
                 <div class="install-foot">
-                  <span>Ensure <code>~/.local/bin</code> is in your <code>PATH</code>, then launch <strong>ArchEasy</strong> from your app menu.</span>
-                  <a class="btn btn-primary btn-sm" href="https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz">Download .tar.gz &darr;</a>
+                  <span>Ensure <code>~/.local/bin</code> is in your <code>PATH</code>, then launch ArchEasy from your app menu</span>
+                  <a class="inline-link" href="https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz">Download .tar.gz &darr;</a>
                 </div>
               </div>
 
-              <!-- A: PKGBUILD -->
               <div class="install-panel" data-install-panel="pkgbuild" role="tabpanel">
-                <p class="install-note">Installs through Pacman, so it is easy to update and remove. Always builds the newest code.</p>
+                <p class="install-note">Recommended — installs through Pacman so updates and removal stay clean, always building the latest code.</p>
                 <ol class="step-list">
                   <li>
-                    <p>Download the source:</p>
+                    <p>Download the source</p>
                     <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre>git clone https://github.com/danny19862025/ArchEasy.git</pre></div>
                   </li>
                   <li>
-                    <p>Copy the recipe into its own build folder:</p>
+                    <p>Copy the recipe into its own build folder</p>
                     <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre>mkdir -p ~/archeasy-package
 cp ArchEasy/scripts/PKGBUILD ~/archeasy-package/
 cd ~/archeasy-package</pre></div>
                   </li>
                   <li>
-                    <p>Build and install &mdash; Pacman asks for confirmation and installs missing dependencies:</p>
+                    <p>Build and install — Pacman asks for confirmation and installs missing dependencies</p>
                     <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre>makepkg -si</pre></div>
                     <p class="step-text">The build runs the test suite, which pulls in a few extra test tools. To skip it, use <code>makepkg -si --nocheck</code>.</p>
                   </li>
                 </ol>
                 <div class="install-foot">
-                  <span>Installs the binary, app-menu launcher, icon and licenses. Not on the AUR yet.</span>
-                  <a href="https://github.com/danny19862025/ArchEasy/blob/main/scripts/PKGBUILD" target="_blank" rel="noopener noreferrer">View scripts/PKGBUILD &rarr;</a>
+                  <span>Installs the binary, app-menu launcher, icon, and licenses (not on the AUR yet)</span>
+                  <a class="inline-link" href="https://github.com/danny19862025/ArchEasy/blob/main/scripts/PKGBUILD" target="_blank" rel="noopener noreferrer">View scripts/PKGBUILD &rarr;</a>
                 </div>
               </div>
 
-              <!-- B: Binary release -->
               <div class="install-panel" data-install-panel="binary" role="tabpanel">
-                <p class="install-note">Quickest install, no compiling. Contains the features of the latest tagged release &mdash; newer additions such as the Stellar theme and 164-config Fastfetch gallery need option A or C.</p>
+                <p class="install-note">Quickest manual install with no compiling. Contains the latest tagged release — newer additions need option A or C.</p>
                 <ol class="step-list">
                   <li>
-                    <p>Download the archive and its checksum:</p>
+                    <p>Download the archive and its checksum</p>
                     <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre>cd ~/Downloads
 curl -LO https://github.com/danny19862025/ArchEasy/releases/download/v0.1.2/archeasy-0.1.2-x86_64-linux.tar.gz
 curl -LO https://github.com/danny19862025/ArchEasy/releases/download/v0.1.2/archeasy-0.1.2-x86_64-linux.tar.gz.sha256</pre></div>
                   </li>
                   <li>
-                    <p>Verify the download &mdash; it must print <code>OK</code>:</p>
+                    <p>Verify the download — it must print <code>OK</code></p>
                     <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre>sha256sum -c archeasy-0.1.2-x86_64-linux.tar.gz.sha256</pre></div>
                   </li>
                   <li>
-                    <p>Extract it and install the program and launcher:</p>
+                    <p>Extract it and install the program and launcher</p>
                     <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre>tar -xzf archeasy-0.1.2-x86_64-linux.tar.gz
 cd archeasy-0.1.2-x86_64-linux
 install -Dm755 archeasy "$HOME/.local/bin/archeasy"
 bash scripts/install-desktop.sh</pre></div>
                   </li>
                   <li>
-                    <p>If <code>archeasy</code> says &ldquo;command not found&rdquo;, add <code>~/.local/bin</code> to your <code>PATH</code>, then log out and back in:</p>
+                    <p>If <code>archeasy</code> says “command not found”, add <code>~/.local/bin</code> to <code>PATH</code> and log back in</p>
                     <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre>fish_add_path ~/.local/bin                                      # Fish
 echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.bashrc       # Bash</pre></div>
                   </li>
                 </ol>
                 <div class="install-foot">
-                  <span>Built on Arch for Arch &middot; GTK4 and Libadwaita are not bundled.</span>
-                  <a class="btn btn-primary btn-sm" href="https://github.com/danny19862025/ArchEasy/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases &rarr;</a>
+                  <span>Built on Arch for Arch · GTK4 and Libadwaita are not bundled</span>
+                  <a class="inline-link" href="https://github.com/danny19862025/ArchEasy/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases &rarr;</a>
                 </div>
               </div>
 
-              <!-- C: Cargo -->
               <div class="install-panel" data-install-panel="cargo" role="tabpanel">
-                <p class="install-note">For developers. Builds the newest code with Rust &amp; Cargo.</p>
+                <p class="install-note">For developers building the latest code directly with Rust and Cargo.</p>
                 <ol class="step-list">
                   <li>
-                    <p>Install Rust:</p>
+                    <p>Install Rust</p>
                     <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre>sudo pacman -S --needed rust</pre></div>
                   </li>
                   <li>
-                    <p>Download, build and install the program and launcher:</p>
+                    <p>Download, build, and install the binary and launcher</p>
                     <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre>git clone https://github.com/danny19862025/ArchEasy.git
 cd ArchEasy
 cargo install --path . --locked
 bash scripts/install-desktop.sh</pre></div>
                   </li>
                   <li>
-                    <p>If <code>archeasy</code> says &ldquo;command not found&rdquo;, add <code>~/.cargo/bin</code> to your <code>PATH</code>, then log out and back in:</p>
+                    <p>If <code>archeasy</code> says “command not found”, add <code>~/.cargo/bin</code> to <code>PATH</code> and log back in</p>
                     <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre>fish_add_path ~/.cargo/bin                                      # Fish
 echo 'export PATH="$HOME/.cargo/bin:$PATH"' &gt;&gt; ~/.bashrc       # Bash</pre></div>
                   </li>
                 </ol>
                 <div class="install-foot">
-                  <span>The launcher and icon go under <code>~/.local/share</code>.</span>
-                  <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/development.md" target="_blank" rel="noopener noreferrer">Development &amp; Build Guide &rarr;</a>
+                  <span>The launcher and icon install under <code>~/.local/share</code></span>
+                  <a class="inline-link" href="https://github.com/danny19862025/ArchEasy/blob/main/docs/development.md" target="_blank" rel="noopener noreferrer">Development &amp; Build Guide &rarr;</a>
                 </div>
               </div>
 
-              <!-- Update & uninstall -->
               <div class="install-panel" data-install-panel="manage" role="tabpanel">
                 <div class="req-docs-grid">
                   <div class="req-box">
                     <h4>Updating</h4>
                     <ul>
-                      <li><strong>A:</strong> in <code>~/archeasy-package</code> run <code>makepkg -si</code> again &mdash; it fetches the newest code.</li>
-                      <li><strong>B:</strong> repeat the option B steps with the newer release.</li>
-                      <li><strong>C:</strong> in the <code>ArchEasy</code> folder run <code>git pull &amp;&amp; cargo install --path . --locked --force</code>.</li>
-                      <li><strong>About &rarr; Check for updates</strong> in the app shows whether a newer release exists.</li>
+                      <li>Option A: in <code>~/archeasy-package</code> run <code>makepkg -si</code> again to fetch the newest code</li>
+                      <li>Option B: repeat option B with the newer release archive</li>
+                      <li>Option C: in <code>ArchEasy</code> run <code>git pull &amp;&amp; cargo install --path . --locked --force</code></li>
+                      <li>In the app, open About &rarr; Check for updates to see whether a newer release exists</li>
                     </ul>
                   </div>
                   <div class="req-box">
@@ -822,25 +955,24 @@ sudo pacman -R archeasy-git
 rm -f ~/.local/bin/archeasy ~/.cargo/bin/archeasy
 rm -f ~/.local/share/applications/archeasy.desktop \
       ~/.local/share/icons/hicolor/scalable/apps/archeasy.svg</pre></div>
-                    <p class="step-text">Settings live in <code>~/.config/archeasy</code> &mdash; delete it too for a clean removal.</p>
+                    <p class="step-text">Settings live in <code>~/.config/archeasy</code> — remove it too for a clean uninstall.</p>
                   </div>
                 </div>
               </div>
 
-              <!-- Requirements & Guides -->
               <div class="install-panel" data-install-panel="docs" role="tabpanel">
                 <div class="req-docs-grid">
                   <div class="req-box">
-                    <h4>System Requirements</h4>
+                    <h4>System requirements</h4>
                     <ul>
-                      <li><strong>Arch Linux desktop</strong> (x86_64 or aarch64 source build)</li>
-                      <li><strong>GTK4 4.10+</strong> &amp; <strong>Libadwaita 1.2+</strong></li>
-                      <li><code>pacman</code>, <code>curl</code>, <code>polkit</code> &amp; a supported terminal (Ghostty, foot, Alacritty, WezTerm, Konsole, Kitty, GNOME Terminal, Xfce Terminal, xterm)</li>
-                      <li>Run <strong>Setup ArchEasy</strong> inside the app to configure Flatpak, Flathub &amp; <code>paru</code></li>
+                      <li>Arch Linux desktop (x86_64 or aarch64 source build)</li>
+                      <li>GTK4 4.10+ and Libadwaita 1.2+</li>
+                      <li><code>pacman</code>, <code>curl</code>, <code>polkit</code>, and a supported terminal (Ghostty, foot, Alacritty, WezTerm, Konsole, Kitty, GNOME Terminal, Xfce Terminal, xterm)</li>
+                      <li>Run Setup ArchEasy inside the app to configure Flatpak, Flathub, and <code>paru</code></li>
                     </ul>
                   </div>
                   <div class="docs-links-box">
-                    <h4>Documentation Guides</h4>
+                    <h4>Documentation guides</h4>
                     <div class="mini-guides-grid">
                       <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/workbench.md" target="_blank" rel="noopener noreferrer">Workbench &nearr;</a>
                       <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/system-management.md" target="_blank" rel="noopener noreferrer">System Updates &nearr;</a>
@@ -856,64 +988,64 @@ rm -f ~/.local/share/applications/archeasy.desktop \
               </div>
             </div>
           </div>
-        </div>
+        </article>
 
-        <div class="step-grid reveal-item" style="--d: 160ms">
-          <div class="step-card">
-            <div class="step-head"><span class="step-num">4</span><h3>Launch ArchEasy</h3></div>
-            <p class="step-text">Open <strong>ArchEasy</strong> from your app menu, or run:</p>
+        <div class="step-grid step-grid-bottom" data-stagger-grid>
+          <article class="card step-card" data-stagger-item>
+            <div class="step-head">
+              <span class="step-num">4</span>
+              <h3>Launch ArchEasy</h3>
+            </div>
+            <p class="step-text">Open ArchEasy from your app menu, or run:</p>
             <div class="code-block"><button class="copy-btn" type="button">Copy</button><pre>archeasy</pre></div>
-          </div>
-          <div class="step-card">
-            <div class="step-head"><span class="step-num">5</span><h3>Run first-time setup</h3></div>
-            <p class="step-text">
-              Click <strong>Setup ArchEasy</strong> in the top bar. It upgrades your system, installs Flatpak, build tools and Python,
-              builds <code>paru</code> for AUR support (you review its PKGBUILD first) and adds Flathub. Then search Pacman, AUR,
-              Flatpak and GitHub together.
-            </p>
-          </div>
-        </div>
+          </article>
 
-        <footer class="slide-footer reveal-item" style="--d: 180ms">
-          <span>Created by <strong>Danny Rudd</strong> &middot; MIT License &middot; Not affiliated with Arch Linux.</span>
-          <div class="footer-links">
-            <a href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">Repository</a>
-            <a href="https://github.com/danny19862025/ArchEasy/releases" target="_blank" rel="noopener noreferrer">Releases</a>
-            <a href="https://github.com/danny19862025/ArchEasy/issues" target="_blank" rel="noopener noreferrer">Issues</a>
-            <a href="https://github.com/danny19862025/ArchEasy/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
-          </div>
-        </footer>
+          <article class="card step-card" data-stagger-item>
+            <div class="step-head">
+              <span class="step-num">5</span>
+              <h3>Run first-time setup</h3>
+            </div>
+            <p class="step-text">
+              Click Setup ArchEasy in the top bar. It upgrades your system, installs Flatpak, build tools, and Python,
+              builds <code>paru</code> for AUR support after you review its PKGBUILD, and adds Flathub.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         SLIDE 9: More Apps by Danny
+         9. More Apps by Danny
          ==================================================================== -->
-    <section class="slide" data-title="More Apps" data-index="8">
-      <div class="slide-inner">
-        <div class="slide-header reveal-item" style="--d: 0ms">
-          <span class="eyebrow">09 &middot; More by Danny</span>
-          <h2>Find more apps I built</h2>
-          <p>Free, open-source apps with their own websites &mdash; starting with the Linux tools that pair best with ArchEasy.</p>
+    <section class="section" id="more-apps" data-reveal="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">08 · More by Danny</p>
+          <h2>Other open-source tools I build</h2>
+          <p class="section-lead">
+            Free, open-source apps with their own websites — starting with the Linux tools that pair best with ArchEasy.
+          </p>
         </div>
 
-        <div class="dma-group reveal-item" style="--d: 60ms">
+        <div class="dma-group">
           <div class="dma-group-head">
-            <span class="dma-group-label"><span class="dma-related-dot" aria-hidden="true"></span>Related &middot; Linux &amp; GTK 4 Companions</span>
-            <span class="dma-group-sub">Native Rust + GTK 4 apps and Linux configs built the same way</span>
+            <h3 class="dma-group-label">Linux &amp; GTK 4 companions</h3>
+            <span class="dma-group-sub">Native Rust and GTK 4 apps and Linux configs built the same way</span>
           </div>
-          <div class="dma-grid">
-            <article class="dma-card is-related reveal-item" style="--d: 95ms">
+          <div class="dma-grid dma-grid-four" data-stagger-grid>
+            <article class="card dma-card is-related" data-stagger-item>
               <div class="dma-card-top">
-                <div class="dma-icon tone-sky" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
-                <span class="dma-badge is-related">Related</span>
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+                </div>
+                <span class="meta-label">Companion</span>
               </div>
               <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/spotlight/" target="_blank" rel="noopener noreferrer">Spotlight</a></h3>
-                <p>Fast native Rust + GTK 4 Linux launcher for apps, files, calculations, clipboard pins, and local AI from one shortcut.</p>
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/spotlight/" target="_blank" rel="noopener noreferrer">Spotlight</a></h4>
+                <p>Native Rust and GTK 4 Linux launcher for apps, files, calculations, clipboard pins, and local AI from one shortcut.</p>
               </div>
               <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Linux</span></div>
+                <span class="dma-platforms">Linux</span>
                 <div class="dma-links">
                   <a class="dma-repo-link" href="https://github.com/danny19862025/spotlight" target="_blank" rel="noopener noreferrer">GitHub</a>
                   <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
@@ -921,17 +1053,19 @@ rm -f ~/.local/share/applications/archeasy.desktop \
               </div>
             </article>
 
-            <article class="dma-card is-related reveal-item" style="--d: 130ms">
+            <article class="card dma-card is-related" data-stagger-item>
               <div class="dma-card-top">
-                <div class="dma-icon tone-violet" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
-                <span class="dma-badge is-related">Related</span>
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                </div>
+                <span class="meta-label">Companion</span>
               </div>
               <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/dotfiles/" target="_blank" rel="noopener noreferrer">NixOS &amp; Dotfiles</a></h3>
-                <p>Declarative NixOS Flakes, Home Manager, Hyprland &amp; GNOME desktop configs, automated backups, and k3s homelab setup.</p>
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/dotfiles/" target="_blank" rel="noopener noreferrer">NixOS &amp; Dotfiles</a></h4>
+                <p>Declarative NixOS Flakes, Home Manager, Hyprland and GNOME desktop configs, automated backups, and k3s homelab setup.</p>
               </div>
               <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">NixOS</span><span class="dma-chip">Linux</span></div>
+                <span class="dma-platforms">NixOS · Linux</span>
                 <div class="dma-links">
                   <a class="dma-repo-link" href="https://github.com/danny19862025/dotfiles" target="_blank" rel="noopener noreferrer">GitHub</a>
                   <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
@@ -939,17 +1073,19 @@ rm -f ~/.local/share/applications/archeasy.desktop \
               </div>
             </article>
 
-            <article class="dma-card is-related reveal-item" style="--d: 165ms">
+            <article class="card dma-card is-related" data-stagger-item>
               <div class="dma-card-top">
-                <div class="dma-icon tone-emerald" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6"/><path d="M19.8 16.5l-5.2-3"/><path d="M4.2 16.5l5.2-3"/></svg></div>
-                <span class="dma-badge is-related">Related</span>
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 3v6"></path><path d="M19.8 16.5l-5.2-3"></path><path d="M4.2 16.5l5.2-3"></path></svg>
+                </div>
+                <span class="meta-label">Companion</span>
               </div>
               <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/FileWheel/" target="_blank" rel="noopener noreferrer">FileWheel</a></h3>
-                <p>Native Rust + GTK 4 radial drag-and-drop file converter and tool wheel for images, audio, video, docs, and archives.</p>
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/FileWheel/" target="_blank" rel="noopener noreferrer">FileWheel</a></h4>
+                <p>Native Rust and GTK 4 radial drag-and-drop file converter and tool wheel for images, audio, video, docs, and archives.</p>
               </div>
               <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Linux</span><span class="dma-chip">Windows</span></div>
+                <span class="dma-platforms">Linux · Windows</span>
                 <div class="dma-links">
                   <a class="dma-repo-link" href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a>
                   <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
@@ -957,17 +1093,19 @@ rm -f ~/.local/share/applications/archeasy.desktop \
               </div>
             </article>
 
-            <article class="dma-card is-related reveal-item" style="--d: 200ms">
+            <article class="card dma-card is-related" data-stagger-item>
               <div class="dma-card-top">
-                <div class="dma-icon tone-amber" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
-                <span class="dma-badge is-related">Related</span>
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><polyline points="7 13 10 10 7 7"></polyline><line x1="12" y1="15" x2="17" y2="15"></line></svg>
+                </div>
+                <span class="meta-label">Companion</span>
               </div>
               <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/fastfetch-studio/" target="_blank" rel="noopener noreferrer">Fastfetch Studio</a></h3>
-                <p>One-click Fastfetch config studio with live PTY preview, 5 top community packs, custom PNG/SVG logo upload &amp; resize, and backups.</p>
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/fastfetch-studio/" target="_blank" rel="noopener noreferrer">Fastfetch Studio</a></h4>
+                <p>One-click Fastfetch config studio with live PTY preview, 5 community packs, custom PNG/SVG logo upload and resize, and backups.</p>
               </div>
               <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Linux</span></div>
+                <span class="dma-platforms">Linux</span>
                 <div class="dma-links">
                   <a class="dma-repo-link" href="https://github.com/danny19862025/fastfetch-studio" target="_blank" rel="noopener noreferrer">GitHub</a>
                   <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
@@ -977,23 +1115,25 @@ rm -f ~/.local/share/applications/archeasy.desktop \
           </div>
         </div>
 
-        <div class="dma-group reveal-item" style="--d: 140ms">
+        <div class="dma-group">
           <div class="dma-group-head">
-            <span class="dma-group-label">More Apps &amp; Websites</span>
+            <h3 class="dma-group-label">More apps &amp; websites</h3>
             <span class="dma-group-sub">Desktop widgets, file tools, and Windows &amp; Linux utilities</span>
           </div>
-          <div class="dma-grid">
-            <article class="dma-card reveal-item" style="--d: 175ms">
+          <div class="dma-grid" data-stagger-grid>
+            <article class="card dma-card" data-stagger-item>
               <div class="dma-card-top">
-                <div class="dma-icon tone-violet" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
-                <span class="dma-badge">Files</span>
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+                </div>
+                <span class="meta-label">Files</span>
               </div>
               <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/orbit-file-manager/" target="_blank" rel="noopener noreferrer">Orbit File Manager</a></h3>
-                <p>Fast, modern file manager with tabs, multiple views, instant fuzzy search, quick preview, themes, and locked folders.</p>
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/orbit-file-manager/" target="_blank" rel="noopener noreferrer">Orbit File Manager</a></h4>
+                <p>File manager with tabs, multiple views, instant fuzzy search, quick preview, themes, and locked folders.</p>
               </div>
               <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Windows</span><span class="dma-chip">Linux</span></div>
+                <span class="dma-platforms">Windows · Linux</span>
                 <div class="dma-links">
                   <a class="dma-repo-link" href="https://github.com/danny19862025/orbit-file-manager" target="_blank" rel="noopener noreferrer">GitHub</a>
                   <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
@@ -1001,17 +1141,19 @@ rm -f ~/.local/share/applications/archeasy.desktop \
               </div>
             </article>
 
-            <article class="dma-card reveal-item" style="--d: 200ms">
+            <article class="card dma-card" data-stagger-item>
               <div class="dma-card-top">
-                <div class="dma-icon tone-amber" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div>
-                <span class="dma-badge">Telemetry</span>
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"></path></svg>
+                </div>
+                <span class="meta-label">Telemetry</span>
               </div>
               <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/prism-monitor/" target="_blank" rel="noopener noreferrer">Prism Monitor</a></h3>
-                <p>Always-on-top quiet telemetry widget showing game FPS, CPU &amp; GPU temps, fan speeds, and Bluetooth batteries.</p>
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/prism-monitor/" target="_blank" rel="noopener noreferrer">Prism Monitor</a></h4>
+                <p>Always-on-top quiet telemetry widget showing game FPS, CPU and GPU temps, fan speeds, and Bluetooth batteries.</p>
               </div>
               <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Windows</span><span class="dma-chip">Linux</span></div>
+                <span class="dma-platforms">Windows · Linux</span>
                 <div class="dma-links">
                   <a class="dma-repo-link" href="https://github.com/danny19862025/prism-monitor" target="_blank" rel="noopener noreferrer">GitHub</a>
                   <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
@@ -1019,17 +1161,19 @@ rm -f ~/.local/share/applications/archeasy.desktop \
               </div>
             </article>
 
-            <article class="dma-card reveal-item" style="--d: 225ms">
+            <article class="card dma-card" data-stagger-item>
               <div class="dma-card-top">
-                <div class="dma-icon tone-indigo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M5.5 9h1"/><path d="M5.5 13h1"/></svg></div>
-                <span class="dma-badge">Sidebar</span>
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path><path d="M5.5 9h1"></path><path d="M5.5 13h1"></path></svg>
+                </div>
+                <span class="meta-label">Sidebar</span>
               </div>
               <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/sidestage/" target="_blank" rel="noopener noreferrer">Sidestage</a></h3>
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/sidestage/" target="_blank" rel="noopener noreferrer">Sidestage</a></h4>
                 <p>Favourite apps and minimized window preview cards tucked cleanly into one edge sidebar, inspired by Stage Manager.</p>
               </div>
               <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Windows</span><span class="dma-chip">Linux</span></div>
+                <span class="dma-platforms">Windows · Linux</span>
                 <div class="dma-links">
                   <a class="dma-repo-link" href="https://github.com/danny19862025/sidestage" target="_blank" rel="noopener noreferrer">GitHub</a>
                   <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
@@ -1037,17 +1181,19 @@ rm -f ~/.local/share/applications/archeasy.desktop \
               </div>
             </article>
 
-            <article class="dma-card reveal-item" style="--d: 250ms">
+            <article class="card dma-card" data-stagger-item>
               <div class="dma-card-top">
-                <div class="dma-icon tone-sky" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V4"/></svg></div>
-                <span class="dma-badge">Notch</span>
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M8 4v2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V4"></path></svg>
+                </div>
+                <span class="meta-label">Notch</span>
               </div>
               <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/easy-notch/" target="_blank" rel="noopener noreferrer">Easy Notch</a></h3>
-                <p>Dynamic Island-style desktop notch for clock, weather, now playing, focus timer, notes, clipboard, and per-app volume mixer.</p>
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/easy-notch/" target="_blank" rel="noopener noreferrer">Easy Notch</a></h4>
+                <p>Desktop notch for clock, weather, now playing, focus timer, notes, clipboard, and per-app volume mixer.</p>
               </div>
               <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Windows</span><span class="dma-chip">Linux</span></div>
+                <span class="dma-platforms">Windows · Linux</span>
                 <div class="dma-links">
                   <a class="dma-repo-link" href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">GitHub</a>
                   <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
@@ -1055,17 +1201,19 @@ rm -f ~/.local/share/applications/archeasy.desktop \
               </div>
             </article>
 
-            <article class="dma-card reveal-item" style="--d: 275ms">
+            <article class="card dma-card" data-stagger-item>
               <div class="dma-card-top">
-                <div class="dma-icon tone-sky" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-                <span class="dma-badge">Clock</span>
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+                </div>
+                <span class="meta-label">Clock</span>
               </div>
               <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/still-clock/" target="_blank" rel="noopener noreferrer">Still</a></h3>
-                <p>Quiet, deeply customizable desktop clock widget with 16 presets, zero telemetry, and no admin rights.</p>
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/still-clock/" target="_blank" rel="noopener noreferrer">Still</a></h4>
+                <p>Quiet, customizable desktop clock widget with 16 presets, zero telemetry, and no admin rights.</p>
               </div>
               <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Windows</span><span class="dma-chip">Linux</span></div>
+                <span class="dma-platforms">Windows · Linux</span>
                 <div class="dma-links">
                   <a class="dma-repo-link" href="https://github.com/danny19862025/still-clock" target="_blank" rel="noopener noreferrer">GitHub</a>
                   <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
@@ -1073,17 +1221,19 @@ rm -f ~/.local/share/applications/archeasy.desktop \
               </div>
             </article>
 
-            <article class="dma-card dma-card-all reveal-item" style="--d: 300ms">
+            <article class="card dma-card dma-card-all" data-stagger-item>
               <div class="dma-card-top">
-                <div class="dma-icon tone-sky" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.48A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg></div>
-                <span class="dma-badge">@danny19862025</span>
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+                </div>
+                <span class="meta-label">@danny19862025</span>
               </div>
               <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">All Projects on GitHub</a></h3>
-                <p>Explore every repository, release binary, and upcoming open-source experiment directly on my GitHub profile.</p>
+                <h4><a class="dma-primary-link" href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">All projects on GitHub</a></h4>
+                <p>Explore every repository, release binary, and open-source experiment directly on GitHub.</p>
               </div>
               <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Open Source</span></div>
+                <span class="dma-platforms">Open source</span>
                 <div class="dma-links">
                   <span class="dma-visit" aria-hidden="true">Explore &nearr;</span>
                 </div>
@@ -1093,83 +1243,23 @@ rm -f ~/.local/share/applications/archeasy.desktop \
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- Floating Bottom Taskbar & Slide Deck Controls -->
-  <nav class="deck-dock" aria-label="Slide navigation, download, and auto-slide controls">
-    <div class="dock-group">
-      <button class="dock-btn" id="prevSlideBtn" type="button" title="Previous slide (←)" aria-label="Previous slide">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-      </button>
-      <div class="slide-dots" id="slideDots" role="tablist" aria-label="Slides"></div>
-      <button class="dock-btn" id="nextSlideBtn" type="button" title="Next slide (→)" aria-label="Next slide">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-      </button>
-    </div>
-
-    <div class="dock-divider" aria-hidden="true"></div>
-
-    <div class="dock-group dock-quick-actions">
-      <a
-        class="dock-action-pill primary"
-        href="https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz"
-        title="Download prebuilt x86_64 binary (.tar.gz)"
-      >
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"></path>
-        </svg>
-        <span>.tar.gz</span>
-      </a>
-      <a
-        class="dock-action-pill"
-        href="https://github.com/danny19862025/ArchEasy/archive/refs/heads/main.tar.gz"
-        title="Download source code (.tar.gz)"
-      >
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="16 18 22 12 16 6"></polyline>
-          <polyline points="8 6 2 12 8 18"></polyline>
-        </svg>
-        <span>Source</span>
-      </a>
-      <button class="dock-action-pill" id="dockInstallBtn" type="button" title="Easy Install Command Line (I)">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="4 17 10 11 4 5"></polyline>
-          <line x1="12" y1="19" x2="20" y2="19"></line>
-        </svg>
-        <span>CLI</span>
-      </button>
-    </div>
-
-    <div class="dock-divider" aria-hidden="true"></div>
-
-    <div class="dock-group">
-      <button class="dock-play-btn" id="autoPlayToggleBtn" type="button" title="Toggle Auto-Slide (Space)" aria-pressed="true">
-        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
-        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
-        <span id="autoPlayLabel">Auto</span>
-      </button>
-      <button class="dock-speed-btn" id="speedCycleBtn" type="button" title="Cycle auto-slide interval">
-        <span id="speedLabel">8s</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Slide Overview Modal (Press O) -->
-  <div class="overview-modal" id="overviewModal" hidden aria-modal="true" role="dialog" aria-label="Slide overview">
-    <div class="overview-backdrop" id="overviewBackdrop"></div>
-    <div class="overview-content">
-      <div class="overview-head">
-        <h3>Slide Overview <span class="kbd-hint">Press 1–9 or click a slide</span></h3>
-        <button class="icon-btn" id="overviewCloseBtn" type="button" aria-label="Close overview">&times;</button>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Created by Danny Rudd · MIT License · Not affiliated with Arch Linux</span>
+      <div class="footer-links">
+        <a href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">Repository</a>
+        <a href="https://github.com/danny19862025/ArchEasy/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/danny19862025/ArchEasy/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://github.com/danny19862025/ArchEasy/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
       </div>
-      <div class="overview-grid" id="overviewGrid"></div>
     </div>
-  </div>
+  </footer>
 
   <!-- Screenshot Lightbox -->
   <div class="lightbox-modal" id="lightboxModal" hidden aria-modal="true" role="dialog" aria-label="Screenshot preview">
-    <div class="overview-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
     <figure class="lightbox-figure">
       <button class="lightbox-close" id="lightboxCloseBtn" type="button" aria-label="Close preview">&times;</button>
       <img id="lightboxImg" src="" alt="" />

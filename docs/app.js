@@ -1,62 +1,103 @@
 (() => {
   'use strict';
 
+  const root = document.documentElement;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   /* ========================================================================
-     Web Audio Subtle Click Feedback (Matches ArchEasy's optional click sound)
+     Subtle Optional Click Sound
      ======================================================================== */
   let audioCtx = null;
-  let soundEnabled = localStorage.getItem('archeasy-site-sound') !== 'false';
+  let soundEnabled = localStorage.getItem('archeasy-site-sound') === 'true';
   const soundToggleBtn = document.getElementById('soundToggleBtn');
+  const soundToggleLabel = document.getElementById('soundToggleLabel');
 
-  function updateSoundBtn() {
+  function updateSoundUI() {
     if (!soundToggleBtn) return;
     soundToggleBtn.setAttribute('aria-pressed', String(soundEnabled));
+    if (soundToggleLabel) {
+      soundToggleLabel.textContent = soundEnabled ? 'Click sound on' : 'Click sound off';
+    }
   }
-  updateSoundBtn();
 
-  function playClick(freq = 620) {
+  function playClick(freq = 600) {
     if (!soundEnabled) return;
+    const AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtor) return;
     try {
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        audioCtx = new Ctx();
+      if (!audioCtx) audioCtx = new AudioCtor();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => undefined);
       }
-      if (audioCtx.state === 'suspended') audioCtx.resume();
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
       osc.frequency.exponentialRampToValueAtTime(freq * 0.55, audioCtx.currentTime + 0.045);
-      gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.05);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start();
       osc.stop(audioCtx.currentTime + 0.055);
-    } catch {
-      // Ignore audio restrictions
+    } catch (err) {
+      console.warn('Click sound unavailable:', err);
     }
   }
 
+  updateSoundUI();
   if (soundToggleBtn) {
     soundToggleBtn.addEventListener('click', () => {
       soundEnabled = !soundEnabled;
       localStorage.setItem('archeasy-site-sound', String(soundEnabled));
-      updateSoundBtn();
-      if (soundEnabled) playClick(740);
+      updateSoundUI();
+      if (soundEnabled) playClick(720);
     });
   }
 
   /* ========================================================================
-     Theme & Live Accent Customizer
+     Theme & Live Accent Swatches
      ======================================================================== */
-  const root = document.documentElement;
   const themeToggle = document.getElementById('themeToggle');
+  const swatches = Array.from(document.querySelectorAll('.swatch'));
+  let activeSwatch = swatches.find((s) => s.classList.contains('active')) || swatches[0] || null;
+
+  function hexToRgba(hex, alpha) {
+    const clean = hex.replace('#', '');
+    const num = parseInt(clean, 16);
+    const r = (num >> 16) & 255;
+    const g = (num >> 8) & 255;
+    const b = num & 255;
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+
+  function applyAccentForTheme(swatchEl, theme) {
+    if (!swatchEl) return;
+    const isLight = theme === 'light';
+    const accent = swatchEl.getAttribute(isLight ? 'data-accent-light' : 'data-accent-dark');
+    const hover = swatchEl.getAttribute(isLight ? 'data-accent-light-hover' : 'data-accent-dark-hover');
+    const text = swatchEl.getAttribute(isLight ? 'data-accent-light-text' : 'data-accent-dark-text');
+    const ink = swatchEl.getAttribute(isLight ? 'data-accent-light-ink' : 'data-accent-dark-ink');
+    if (!accent || !hover || !text || !ink) return;
+
+    root.style.setProperty('--accent', accent);
+    root.style.setProperty('--accent-hover', hover);
+    root.style.setProperty('--accent-text', text);
+    root.style.setProperty('--accent-ink', ink);
+    root.style.setProperty('--accent-soft', hexToRgba(accent, isLight ? 0.1 : 0.12));
+    root.style.setProperty('--accent-border', hexToRgba(accent, isLight ? 0.28 : 0.34));
+  }
 
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
     localStorage.setItem('archeasy-site-theme', theme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'light' ? '#f6f7f9' : '#0c1017');
+    }
+    if (activeSwatch) {
+      applyAccentForTheme(activeSwatch, theme);
+    }
   }
 
   const savedTheme = localStorage.getItem('archeasy-site-theme');
@@ -68,268 +109,225 @@
     playClick(540);
   }
 
-  if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
-
-  function hexToRgb(hex) {
-    const clean = hex.replace('#', '');
-    const num = parseInt(clean, 16);
-    return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
+  if (themeToggle) {
+    themeToggle.addEventListener('click', toggleTheme);
   }
 
-  const swatches = document.querySelectorAll('.swatch');
   swatches.forEach((sw) => {
     sw.addEventListener('click', () => {
-      const c1 = sw.getAttribute('data-accent');
-      const c2 = sw.getAttribute('data-accent-2');
-      if (!c1 || !c2) return;
-      root.style.setProperty('--accent', c1);
-      root.style.setProperty('--accent-2', c2);
-      root.style.setProperty('--accent-rgb', hexToRgb(c1));
-      root.style.setProperty('--accent-2-rgb', hexToRgb(c2));
-      swatches.forEach((s) => s.classList.toggle('active', s === sw));
-      playClick(680);
+      activeSwatch = sw;
+      swatches.forEach((s) => {
+        const isCurrent = s === sw;
+        s.classList.toggle('active', isCurrent);
+        s.setAttribute('aria-checked', String(isCurrent));
+      });
+      applyAccentForTheme(sw, root.getAttribute('data-theme') || 'dark');
+      playClick(660);
     });
   });
 
   /* ========================================================================
-     Slide Deck Engine + Auto-Slide Progress Bar
+     Mobile Menu & Active Section Highlight
      ======================================================================== */
-  const slides = Array.from(document.querySelectorAll('.slide'));
-  const totalSlides = slides.length;
-  let currentIndex = 0;
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileNav = document.getElementById('mobileNav');
 
-  const topbarSlideLabel = document.getElementById('topbarSlideLabel');
-  const slideDotsContainer = document.getElementById('slideDots');
-  const prevSlideBtn = document.getElementById('prevSlideBtn');
-  const nextSlideBtn = document.getElementById('nextSlideBtn');
-  const brandHomeBtn = document.getElementById('brandHomeBtn');
-  const topbarInstallBtn = document.getElementById('topbarInstallBtn');
-  const dockInstallBtn = document.getElementById('dockInstallBtn');
-  const autoPlayToggleBtn = document.getElementById('autoPlayToggleBtn');
-  const autoPlayLabel = document.getElementById('autoPlayLabel');
-  const speedCycleBtn = document.getElementById('speedCycleBtn');
-  const speedLabel = document.getElementById('speedLabel');
-  const autoSlideFill = document.getElementById('autoSlideFill');
+  function setMobileMenu(open) {
+    if (!mobileMenuBtn || !mobileNav) return;
+    mobileNav.hidden = !open;
+    mobileMenuBtn.setAttribute('aria-expanded', String(open));
+  }
 
-  const SPEEDS = [5000, 8000, 12000];
-  let speedIdx = 1;
-  let autoPlay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let autoStartTime = performance.now();
-  let rafId = null;
-
-  // Build slide dots
-  const dotButtons = [];
-  if (slideDotsContainer) {
-    slides.forEach((slide, i) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'slide-dot' + (i === 0 ? ' active' : '');
-      btn.setAttribute('role', 'tab');
-      btn.setAttribute('aria-selected', String(i === 0));
-      btn.title = `${String(i + 1).padStart(2, '0')} · ${slide.dataset.title || ''}`;
-      btn.setAttribute('aria-label', `Go to slide ${i + 1}: ${slide.dataset.title || ''}`);
-      btn.addEventListener('click', () => goToSlide(i));
-      slideDotsContainer.appendChild(btn);
-      dotButtons.push(btn);
+  if (mobileMenuBtn && mobileNav) {
+    mobileMenuBtn.addEventListener('click', () => {
+      setMobileMenu(mobileNav.hidden);
+    });
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMobileMenu(false));
     });
   }
 
-  function updateHeaderAndDots() {
-    const title = slides[currentIndex]?.dataset.title || '';
-    const num = String(currentIndex + 1).padStart(2, '0');
-    const tot = String(totalSlides).padStart(2, '0');
-    if (topbarSlideLabel) {
-      topbarSlideLabel.textContent = `${num} / ${tot} · ${title}`;
-    }
-    dotButtons.forEach((d, idx) => {
-      const active = idx === currentIndex;
-      d.classList.toggle('active', active);
-      d.setAttribute('aria-selected', String(active));
-    });
-    updateOverviewCards();
+  const navLinks = Array.from(document.querySelectorAll('.site-nav a'));
+  const observedSections = navLinks
+    .map((a) => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && observedSections.length > 0) {
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = `#${entry.target.id}`;
+          navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === id));
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+    );
+    observedSections.forEach((sec) => navObserver.observe(sec));
   }
 
-  function goToSlide(index, silent = false) {
-    const next = ((index % totalSlides) + totalSlides) % totalSlides;
-    if (next === currentIndex) {
-      autoStartTime = performance.now();
+  /* ========================================================================
+     Reveal Effects Engine
+     1. Hero headline word-by-word fade & slide up on load
+     2. Sections fade in as they scroll into view
+     3. Cards appear one after another (staggered)
+     4. Images unmask with a smooth wipe
+     ======================================================================== */
+  function initHeroWordReveal() {
+    const headline = document.querySelector('[data-reveal-words]');
+    if (!headline) return;
+
+    const text = headline.textContent.trim();
+    const words = text.split(/\s+/);
+    headline.setAttribute('aria-label', text);
+    headline.textContent = '';
+
+    words.forEach((word, idx) => {
+      const mask = document.createElement('span');
+      mask.className = 'word-mask';
+      mask.setAttribute('aria-hidden', 'true');
+
+      const inner = document.createElement('span');
+      inner.className = 'word';
+      inner.style.setProperty('--word-index', String(idx));
+      inner.textContent = word;
+
+      mask.appendChild(inner);
+      headline.appendChild(mask);
+      if (idx < words.length - 1) {
+        headline.appendChild(document.createTextNode(' '));
+      }
+    });
+
+    if (prefersReducedMotion) {
+      headline.classList.add('is-revealed');
       return;
     }
 
-    slides.forEach((s, idx) => {
-      s.classList.remove('active', 'prev');
-      if (idx < next) s.classList.add('prev');
-    });
-
-    slides[next].classList.add('active');
-    slides[next].scrollTop = 0;
-    currentIndex = next;
-    autoStartTime = performance.now();
-    updateHeaderAndDots();
-    if (!silent) playClick(580);
-  }
-
-  function nextSlide() {
-    goToSlide(currentIndex + 1);
-  }
-
-  function prevSlide() {
-    goToSlide(currentIndex - 1);
-  }
-
-  if (prevSlideBtn) prevSlideBtn.addEventListener('click', prevSlide);
-  if (nextSlideBtn) nextSlideBtn.addEventListener('click', nextSlide);
-  if (brandHomeBtn) brandHomeBtn.addEventListener('click', () => goToSlide(0));
-
-  const detectedInstallIdx = slides.findIndex((s) => (s.dataset.title || '').includes('Install'));
-  const installSlideIndex = detectedInstallIdx !== -1 ? detectedInstallIdx : Math.max(0, totalSlides - 2);
-
-  // Opening the step-by-step install guide pauses auto-slide so readers can follow along.
-  function openInstallGuide() {
-    goToSlide(installSlideIndex);
-    if (autoPlay) {
-      autoPlay = false;
-      updateAutoPlayUI();
-    }
-  }
-  if (topbarInstallBtn) topbarInstallBtn.addEventListener('click', openInstallGuide);
-  if (dockInstallBtn) dockInstallBtn.addEventListener('click', openInstallGuide);
-
-  document.querySelectorAll('[data-goto-slide]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = Number(btn.getAttribute('data-goto-slide'));
-      if (target === installSlideIndex) openInstallGuide();
-      else if (!Number.isNaN(target)) goToSlide(target);
-    });
-  });
-
-  // Scrolling a long slide (such as the install guide) restarts the auto-slide timer.
-  slides.forEach((s) => s.addEventListener('scroll', () => { autoStartTime = performance.now(); }, { passive: true }));
-
-  // Auto-slide loop
-  function updateAutoPlayUI() {
-    if (autoPlayToggleBtn) autoPlayToggleBtn.setAttribute('aria-pressed', String(autoPlay));
-    if (autoPlayLabel) autoPlayLabel.textContent = autoPlay ? 'Auto' : 'Paused';
-    if (!autoPlay && autoSlideFill) autoSlideFill.style.width = '0%';
-  }
-
-  function tickAutoSlide(now) {
-    if (autoPlay && overviewModal?.hidden && lightboxModal?.hidden) {
-      const duration = SPEEDS[speedIdx];
-      const elapsed = now - autoStartTime;
-      const pct = Math.min(100, (elapsed / duration) * 100);
-      if (autoSlideFill) autoSlideFill.style.width = `${pct}%`;
-      if (elapsed >= duration) {
-        goToSlide(currentIndex + 1, true);
-      }
-    }
-    rafId = requestAnimationFrame(tickAutoSlide);
-  }
-
-  if (autoPlayToggleBtn) {
-    autoPlayToggleBtn.addEventListener('click', () => {
-      autoPlay = !autoPlay;
-      autoStartTime = performance.now();
-      updateAutoPlayUI();
-      playClick(640);
-    });
-  }
-
-  if (speedCycleBtn) {
-    speedCycleBtn.addEventListener('click', () => {
-      speedIdx = (speedIdx + 1) % SPEEDS.length;
-      if (speedLabel) speedLabel.textContent = `${SPEEDS[speedIdx] / 1000}s`;
-      autoStartTime = performance.now();
-      playClick(700);
-    });
-  }
-
-  // Pause progress while pointer is interacting with install code or controls
-  document.addEventListener('pointerdown', () => {
-    autoStartTime = performance.now();
-  });
-
-  /* ========================================================================
-     Slide Overview Modal (O) & Fullscreen (F)
-     ======================================================================== */
-  const overviewModal = document.getElementById('overviewModal');
-  const overviewGrid = document.getElementById('overviewGrid');
-  const overviewToggleBtn = document.getElementById('overviewToggleBtn');
-  const overviewCloseBtn = document.getElementById('overviewCloseBtn');
-  const overviewBackdrop = document.getElementById('overviewBackdrop');
-  const fullscreenBtn = document.getElementById('fullscreenBtn');
-
-  function buildOverview() {
-    if (!overviewGrid) return;
-    overviewGrid.innerHTML = '';
-    slides.forEach((s, idx) => {
-      const card = document.createElement('button');
-      card.type = 'button';
-      card.className = 'overview-card' + (idx === currentIndex ? ' active' : '');
-      card.innerHTML = `<span>${String(idx + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}</span><strong>${s.dataset.title || ''}</strong>`;
-      card.addEventListener('click', () => {
-        goToSlide(idx);
-        closeOverview();
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        headline.classList.add('is-revealed');
       });
-      overviewGrid.appendChild(card);
     });
   }
 
-  function updateOverviewCards() {
-    if (!overviewGrid) return;
-    Array.from(overviewGrid.children).forEach((el, idx) => {
-      el.classList.toggle('active', idx === currentIndex);
+  function initScrollReveals() {
+    const sections = Array.from(document.querySelectorAll('[data-reveal="section"]'));
+    const grids = Array.from(document.querySelectorAll('[data-stagger-grid]'));
+    const wipes = Array.from(document.querySelectorAll('[data-reveal-wipe]'));
+
+    grids.forEach((grid) => {
+      const items = grid.querySelectorAll('[data-stagger-item]');
+      items.forEach((item, index) => {
+        item.style.setProperty('--stagger-index', String(Math.min(index, 8)));
+      });
     });
-  }
 
-  function openOverview() {
-    if (!overviewModal) return;
-    overviewModal.hidden = false;
-    playClick(600);
-  }
-
-  function closeOverview() {
-    if (!overviewModal) return;
-    overviewModal.hidden = true;
-    autoStartTime = performance.now();
-  }
-
-  buildOverview();
-
-  if (overviewToggleBtn) {
-    overviewToggleBtn.addEventListener('click', () => {
-      if (overviewModal?.hidden) openOverview();
-      else closeOverview();
-    });
-  }
-  if (overviewCloseBtn) overviewCloseBtn.addEventListener('click', closeOverview);
-  if (overviewBackdrop) overviewBackdrop.addEventListener('click', closeOverview);
-
-  function toggleFullscreen() {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen?.().catch(() => {});
-    } else {
-      document.exitFullscreen?.().catch(() => {});
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      sections.forEach((el) => el.classList.add('is-visible'));
+      grids.forEach((el) => el.classList.add('is-visible'));
+      wipes.forEach((el) => el.classList.add('is-unmasked'));
+      return;
     }
-    playClick(660);
+
+    const sectionObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+    );
+    sections.forEach((sec) => sectionObserver.observe(sec));
+
+    const gridObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
+    );
+    grids.forEach((grid) => gridObserver.observe(grid));
+
+    const wipeObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const target = entry.target;
+          // Give the hero headline words a brief head start before wiping the hero screenshot
+          const delay = target.id === 'heroShotTrigger' ? 240 : 0;
+          setTimeout(() => target.classList.add('is-unmasked'), delay);
+          observer.unobserve(target);
+        });
+      },
+      { threshold: 0.12 }
+    );
+    wipes.forEach((wipe) => wipeObserver.observe(wipe));
   }
-  if (fullscreenBtn) fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+  function replayWipe(frameEl) {
+    if (!frameEl || prefersReducedMotion) return;
+    frameEl.classList.remove('is-unmasked');
+    frameEl.classList.add('is-rewiping');
+    // Force reflow so the instant reset takes effect before the smooth wipe plays
+    void frameEl.offsetWidth;
+    frameEl.classList.remove('is-rewiping');
+    requestAnimationFrame(() => {
+      frameEl.classList.add('is-unmasked');
+    });
+  }
+
+  initHeroWordReveal();
+  initScrollReveals();
 
   /* ========================================================================
-     Slide 1: Quick Download & Install Switcher on Main Slide
+     Copy to Clipboard Helper
+     ======================================================================== */
+  async function copyText(text, btn) {
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text.trim());
+      const prev = btn.textContent;
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      playClick(760);
+      setTimeout(() => {
+        btn.textContent = prev;
+        btn.classList.remove('copied');
+      }, 1600);
+    } catch (err) {
+      console.warn('Clipboard copy failed:', err);
+      btn.textContent = 'Select & copy';
+    }
+  }
+
+  document.querySelectorAll('.code-block .copy-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const pre = btn.closest('.code-block')?.querySelector('pre');
+      if (pre) copyText(pre.innerText, btn);
+    });
+  });
+
+  /* ========================================================================
+     Hero Quick Install Switcher
      ======================================================================== */
   const quickInstallData = {
     binary: {
       code: `curl -fLO https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz && curl -fLO https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz.sha256 && sha256sum -c archeasy-0.1.2-x86_64-linux.tar.gz.sha256 && tar -xzf archeasy-0.1.2-x86_64-linux.tar.gz && install -Dm755 archeasy-0.1.2-x86_64-linux/archeasy "$HOME/.local/bin/archeasy" && bash archeasy-0.1.2-x86_64-linux/scripts/install-desktop.sh`,
-      hint: 'Paste into your Arch terminal — downloads, verifies SHA-256, extracts &amp; installs launcher automatically.'
+      hint: 'Downloads, verifies SHA-256, extracts, and installs the desktop launcher'
     },
     cargo: {
       code: `git clone https://github.com/danny19862025/ArchEasy.git && cd ArchEasy && cargo install --path . --locked && bash scripts/install-desktop.sh`,
-      hint: 'Clones source, compiles release binary with Rust &amp; registers the desktop launcher under <code>~/.local/share</code>.'
+      hint: 'Clones source, builds the release binary with Cargo, and registers the launcher'
     },
     pkgbuild: {
       code: `git clone https://github.com/danny19862025/ArchEasy.git && mkdir -p ~/archeasy-package && cp ArchEasy/scripts/PKGBUILD ~/archeasy-package/ && cd ~/archeasy-package && makepkg -si`,
-      hint: 'Builds &amp; installs a native Arch Linux package cleanly through Pacman.'
+      hint: 'Builds and installs a native Arch Linux package managed by Pacman'
     }
   };
 
@@ -348,8 +346,9 @@
         t.classList.toggle('active', active);
         t.setAttribute('aria-selected', String(active));
       });
-      if (heroInstallCode) heroInstallCode.querySelector('code').textContent = data.code;
-      if (heroInstallHint) heroInstallHint.innerHTML = data.hint;
+      const codeEl = heroInstallCode?.querySelector('code');
+      if (codeEl) codeEl.textContent = data.code;
+      if (heroInstallHint) heroInstallHint.textContent = data.hint;
       playClick(620);
     });
   });
@@ -359,7 +358,7 @@
   }
 
   /* ========================================================================
-     Slide 2: Interactive Live Task Search Preview
+     Section 2: Interactive Live Task Search Preview
      ======================================================================== */
   const demoQueries = {
     video: [
@@ -373,8 +372,8 @@
       { name: 'mangohud', desc: 'Vulkan & OpenGL performance overlay', src: 'Pacman' }
     ],
     terminal: [
-      { name: 'ghostty', desc: 'Fast GPU-accelerated native terminal', src: 'Pacman' },
-      { name: 'starship', desc: 'Minimal, blazing-fast shell prompt', src: 'Pacman' },
+      { name: 'ghostty', desc: 'GPU-accelerated native terminal', src: 'Pacman' },
+      { name: 'starship', desc: 'Minimal, fast shell prompt', src: 'Pacman' },
       { name: 'danny19862025/ArchEasy', desc: 'Root PKGBUILD & verified release', src: 'GitHub' }
     ]
   };
@@ -385,47 +384,59 @@
   function renderDemoQuery(key) {
     const items = demoQueries[key];
     if (!items || !demoResults) return;
-    demoResults.innerHTML = items
-      .map(
-        (item) => `
-        <div class="demo-item">
-          <div>
-            <strong>${item.name}</strong>
-            <small>${item.desc}</small>
-          </div>
-          <span class="demo-src-pill">${item.src}</span>
-        </div>`
-      )
-      .join('');
+    demoResults.textContent = '';
+
+    items.forEach((item) => {
+      const row = document.createElement('div');
+      row.className = 'demo-item';
+
+      const info = document.createElement('div');
+      const strong = document.createElement('strong');
+      strong.textContent = item.name;
+      const small = document.createElement('small');
+      small.textContent = item.desc;
+      info.append(strong, small);
+
+      const src = document.createElement('span');
+      src.className = 'demo-src';
+      src.textContent = item.src;
+
+      row.append(info, src);
+      demoResults.appendChild(row);
+    });
   }
 
   demoChips.forEach((chip) => {
     chip.addEventListener('click', () => {
-      demoChips.forEach((c) => c.classList.toggle('active', c === chip));
+      demoChips.forEach((c) => {
+        const active = c === chip;
+        c.classList.toggle('active', active);
+        c.setAttribute('aria-selected', String(active));
+      });
       renderDemoQuery(chip.getAttribute('data-demo-query'));
-      playClick(640);
+      playClick(620);
     });
   });
   renderDemoQuery('video');
 
   /* ========================================================================
-     Slide 3: Screenshot Gallery & Lightbox
+     Section 3: Screenshot Gallery & Lightbox (with Smooth Wipe)
      ======================================================================== */
   const screenshots = {
     software: {
       src: 'assets/software-centre.png',
       alt: 'ArchEasy Software Centre with integrated workbench sidebar and multi-source search',
-      caption: 'Software Centre — unified Pacman, AUR, Flatpak, and GitHub search with the always-visible workbench sidebar.'
+      caption: 'Software Centre — unified Pacman, AUR, Flatpak, and GitHub search with the always-visible workbench sidebar'
     },
     configs: {
       src: 'assets/configs-workbench.png',
       alt: 'ArchEasy Configs page with built-in presets, dry-run preview, and backup controls',
-      caption: 'Configs & Presets — preview changes before applying, back up to ZIP or Google Drive, and browse Config Timeline diffs.'
+      caption: 'Configs & Presets — preview changes before applying, back up to ZIP or Google Drive, and browse Config Timeline diffs'
     },
     installed: {
       src: 'assets/installed.png',
-      alt: 'ArchEasy Installed tab showing animated percentage circles for Pacman, AUR, and Flatpak',
-      caption: 'Installed Software — animated source breakdown for Pacman, AUR, and Flatpak with instant filtering and removal.'
+      alt: 'ArchEasy Installed tab showing source breakdown for Pacman, AUR, and Flatpak',
+      caption: 'Installed Software — source breakdown for Pacman, AUR, and Flatpak with instant filtering and removal'
     }
   };
 
@@ -433,6 +444,7 @@
   const showcaseCaptionText = document.getElementById('showcaseCaptionText');
   const showcaseTabs = document.querySelectorAll('[data-shot]');
   const showcaseTrigger = document.getElementById('showcaseTrigger');
+  const heroShotTrigger = document.getElementById('heroShotTrigger');
 
   showcaseTabs.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -446,6 +458,7 @@
       showcaseImg.src = item.src;
       showcaseImg.alt = item.alt;
       if (showcaseCaptionText) showcaseCaptionText.textContent = item.caption;
+      replayWipe(showcaseTrigger);
       playClick(600);
     });
   });
@@ -456,42 +469,58 @@
   const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
   const lightboxBackdrop = document.getElementById('lightboxBackdrop');
 
-  function openLightbox() {
-    if (!lightboxModal || !lightboxImg || !showcaseImg) return;
-    lightboxImg.src = showcaseImg.src;
-    lightboxImg.alt = showcaseImg.alt;
-    if (lightboxCaption && showcaseCaptionText) {
-      lightboxCaption.textContent = showcaseCaptionText.textContent;
-    }
+  function openLightbox(src, alt, caption) {
+    if (!lightboxModal || !lightboxImg) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = alt;
+    if (lightboxCaption) lightboxCaption.textContent = caption;
     lightboxModal.hidden = false;
-    playClick(650);
+    lightboxCloseBtn?.focus();
+    playClick(640);
   }
 
   function closeLightbox() {
     if (!lightboxModal) return;
     lightboxModal.hidden = true;
-    autoStartTime = performance.now();
   }
 
-  if (showcaseTrigger) {
-    showcaseTrigger.addEventListener('click', openLightbox);
-    showcaseTrigger.addEventListener('keydown', (e) => {
+  function bindLightboxTrigger(el, getPayload) {
+    if (!el) return;
+    el.addEventListener('click', () => {
+      const { src, alt, caption } = getPayload();
+      openLightbox(src, alt, caption);
+    });
+    el.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        openLightbox();
+        const { src, alt, caption } = getPayload();
+        openLightbox(src, alt, caption);
       }
     });
   }
+
+  bindLightboxTrigger(heroShotTrigger, () => ({
+    src: screenshots.software.src,
+    alt: screenshots.software.alt,
+    caption: screenshots.software.caption
+  }));
+
+  bindLightboxTrigger(showcaseTrigger, () => ({
+    src: showcaseImg?.src || screenshots.software.src,
+    alt: showcaseImg?.alt || screenshots.software.alt,
+    caption: showcaseCaptionText?.textContent || screenshots.software.caption
+  }));
+
   if (lightboxCloseBtn) lightboxCloseBtn.addEventListener('click', closeLightbox);
   if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
 
   /* ========================================================================
-     Slide 4: Interactive Workbench Explorer
+     Section 4: Integrated Workbench Explorer
      ======================================================================== */
   const wbModules = {
     updates: {
       title: 'System Updates & Health',
-      badgeText: 'Reviewed Workflow',
+      badgeText: 'Reviewed workflow',
       badgeClass: 'reviewed',
       lead: 'Inspect live system health metrics and run reviewed official Arch upgrades with pre-flight safety checks, optional snapshots, and persistent logs.',
       points: [
@@ -505,32 +534,14 @@
       docLabel: 'Read System Management Guide',
       docUrl: 'https://github.com/danny19862025/ArchEasy/blob/main/docs/system-management.md'
     },
-    fastfetch: {
-      title: 'Fastfetch Gallery (164 Configs)',
-      badgeText: '1-Click Apply + Undo',
-      badgeClass: 'reviewed',
-      lead: 'A dedicated sidebar page above Configs featuring Danny’s 2 presets plus 162 curated community layouts from ten commit-pinned GitHub sources with live ANSI previews and a Fastfetch Studio logo switcher.',
-      points: [
-        '164 configs total: Danny’s 2 + LierB (8), Maheswara660 (14), iamanuclearwarhead (8), Official examples (31), HyDE (3), FastCat (73), jan-rex (5), HANCORE (4), Deckster’s Lab (1) & FFThemes (15)',
-        'Logo switcher: any built-in distro logo in custom colors, 494 Logo Bank images & ASCII art, or your own PNG/JPG/SVG/ASCII with size & protocol controls',
-        'Edit the JSONC before applying, try any config in a terminal, search & favorite configs',
-        'Renders fastfetch’s real ANSI-coloured output on your PC, loading 4 previews at a time',
-        'Source filter dropdown narrows cards by repository with live counts',
-        'One-click Apply backs up ~/.config/fastfetch/config.jsonc with an Undo toast & Restore button',
-        'Downloads logo images & ASCII art on demand, rewriting paths to ~/.config/fastfetch/',
-        'Resolves Git LFS images with SHA-256 checksum verification; displays image logos beside previews'
-      ],
-      docLabel: 'Read Configs & Fastfetch Guide',
-      docUrl: 'https://github.com/danny19862025/ArchEasy/blob/main/docs/configs.md#community-preset-store'
-    },
     gaming: {
-      title: 'One-Click Gaming & Creator Studio',
-      badgeText: 'Reviewed Install',
+      title: 'Gaming & Creator Studio',
+      badgeText: 'Reviewed install',
       badgeClass: 'reviewed',
-      lead: 'Get an x86_64 Arch Linux desktop ready for gaming or content creation with matching 64/32-bit Vulkan libraries, live logs, and graphical polkit auth.',
+      lead: 'Prepare an x86_64 Arch Linux desktop for gaming or content creation with matching 64/32-bit Vulkan libraries, live logs, and graphical polkit auth.',
       points: [
         'Steam, Heroic, Lutris, MangoHud, GameMode, and Vulkan tools',
-        'Explicit approval + backup for multilib repository changes',
+        'Explicit approval and backup for multilib repository changes',
         'Prefers official Arch packages with approved Flathub fallbacks',
         'Creator Studio for video, audio, 3D, and streaming workflows',
         'Stage cancellation, retry incomplete tools, and summary reports',
@@ -540,8 +551,8 @@
       docUrl: 'https://github.com/danny19862025/ArchEasy/blob/main/docs/gaming.md'
     },
     developer: {
-      title: 'One-Click Developer Tools',
-      badgeText: 'Reviewed Install',
+      title: 'Developer Tools',
+      badgeText: 'Reviewed install',
       badgeClass: 'reviewed',
       lead: 'Bootstrap languages, editors, containers, databases, Linux GUI toolkits, and AI coding tools with customizable presets and environment checks.',
       points: [
@@ -556,26 +567,26 @@
       docUrl: 'https://github.com/danny19862025/ArchEasy/blob/main/docs/developer-tools.md'
     },
     backups: {
-      title: 'Backup & Restore + Migration',
-      badgeText: 'Reviewed & Guided',
+      title: 'Backup, Restore & Migration',
+      badgeText: 'Reviewed & guided',
       badgeClass: 'reviewed',
       lead: 'Combine manual filesystem snapshots, encrypted Restic file backups, ZIP/Drive config archives, and portable setup-my-pc.sh exports.',
       points: [
-        'Filesystem & snapshot provider inspection (Timeshift / Snapper)',
+        'Filesystem and snapshot provider inspection (Timeshift / Snapper)',
         'Encrypted Restic file backups to local-mounted repositories',
         'Export my system: generates portable setup-my-pc.sh script',
         'Config Timeline with dated versions and side-by-side diffs',
         'Automatic Fish syntax validation and transaction rollback',
-        'Root restore & snapshot scheduling stay guided for safety'
+        'Root restore and snapshot scheduling stay guided for safety'
       ],
       docLabel: 'Read Backups & Recovery Guide',
       docUrl: 'https://github.com/danny19862025/ArchEasy/blob/main/docs/backups.md'
     },
     hardware: {
       title: 'Hardware, Drivers & Laptop',
-      badgeText: 'Read-Only + Reviewed',
+      badgeText: 'Read-only + reviewed',
       badgeClass: 'readonly',
-      lead: 'Understand your running kernel, GPU PCI devices, NVIDIA DKMS headers, power profiles, and display backlight without blind auto-configuration.',
+      lead: 'Inspect your running kernel, GPU PCI devices, NVIDIA DKMS headers, power profiles, and display backlight without blind auto-configuration.',
       points: [
         'Detects linux, linux-zen, linux-lts, and linux-hardened kernels',
         'Inspects GPU PCI info and distinguishes DKMS vs kernel drivers',
@@ -589,9 +600,9 @@
     },
     rescue: {
       title: 'Disk, Network & System Rescue',
-      badgeText: 'Read-Only + Guided',
+      badgeText: 'Read-only + guided',
       badgeClass: 'guided',
-      lead: 'Diagnose storage health, network/firewall posture, orphan packages, and Pacman cache bloat—keeping destructive repairs strictly guided and manual.',
+      lead: 'Diagnose storage health, network and firewall posture, orphan packages, and Pacman cache bloat while keeping destructive repairs guided and manual.',
       points: [
         'Disk Manager & SMART hardware inspection (with smartmontools)',
         'Network & Security read-only diagnostics for firewall & SSH',
@@ -623,12 +634,19 @@
     if (wbTitle) wbTitle.textContent = mod.title;
     if (wbBadge) {
       wbBadge.textContent = mod.badgeText;
-      wbBadge.className = 'safety-badge ' + mod.badgeClass;
+      wbBadge.className = `status-tag ${mod.badgeClass}`;
     }
     if (wbLead) wbLead.textContent = mod.lead;
-    if (wbPoints) wbPoints.innerHTML = mod.points.map((p) => `<li>${p}</li>`).join('');
+    if (wbPoints) {
+      wbPoints.textContent = '';
+      mod.points.forEach((point) => {
+        const li = document.createElement('li');
+        li.textContent = point;
+        wbPoints.appendChild(li);
+      });
+    }
     if (wbDocLink) {
-      wbDocLink.textContent = mod.docLabel + ' →';
+      wbDocLink.textContent = `${mod.docLabel} →`;
       wbDocLink.href = mod.docUrl;
     }
   }
@@ -642,7 +660,7 @@
   renderWorkbench('updates');
 
   /* ========================================================================
-     Slide 5: Interactive Fastfetch Gallery Showcase (164 Configs)
+     Section 5: Interactive Fastfetch Gallery (164 Configs)
      ======================================================================== */
   const ffPresets = [
     {
@@ -651,7 +669,7 @@
       sourceLabel: 'Danny’s presets',
       name: 'Arch ASCII Compact',
       badge: 'Built-in',
-      desc: 'Clean Arch ASCII art paired with kernel, Hyprland, Fish, memory, and disk telemetry.',
+      desc: 'Arch ASCII art paired with kernel, Hyprland, Fish, memory, and disk telemetry.',
       logo: null,
       url: 'https://github.com/danny19862025/ArchEasy/blob/main/presets/fastfetch-gallery.json',
       output: `<span class="ff-c-sky">       /\\</span>        <span class="ff-c-sky ff-b">danny</span><span class="ff-c-dim">@</span><span class="ff-c-mint ff-b">archlinux</span>
@@ -667,26 +685,24 @@
       id: 'nuclear-catppuccin',
       source: 'nuclear',
       sourceLabel: 'iamanuclearwarhead',
-      name: 'Catppuccin',
+      name: 'Catppuccin Mocha',
       badge: '8 themes',
-      desc: 'Box-framed Mocha palette from iamanuclearwarhead/fastfetch-configs (also Tokyo Night, Gruvbox, Nordic & more).',
+      desc: 'Box-framed Mocha palette from iamanuclearwarhead/fastfetch-configs (plus Tokyo Night, Gruvbox, and Nordic).',
       logo: null,
       url: 'https://github.com/iamanuclearwarhead/fastfetch-configs',
-      output: `<span class="ff-c-lav">╭─────────────</span> <span class="ff-c-pink ff-b">Catppuccin Mocha</span> <span class="ff-c-lav">─────────────╮</span>
-<span class="ff-c-lav">│</span> <span class="ff-c-sky">OS</span>      Arch Linux x86_64                  <span class="ff-c-lav">│</span>
-<span class="ff-c-lav">│</span> <span class="ff-c-mint">Kernel</span>  6.18.2-arch1-1                     <span class="ff-c-lav">│</span>
-<span class="ff-c-lav">│</span> <span class="ff-c-amber">Pkgs</span>    942 (pacman), 18 (flatpak)         <span class="ff-c-lav">│</span>
-<span class="ff-c-lav">│</span> <span class="ff-c-pink">Term</span>    Ghostty 1.2 · Starship             <span class="ff-c-lav">│</span>
-<span class="ff-c-lav">│</span> <span class="ff-c-coral">CPU</span>     AMD Ryzen 7 · 16 Threads           <span class="ff-c-lav">│</span>
-<span class="ff-c-lav">╰────────────────────────────────────────────╯</span>`
+      output: `<div class="ff-box"><span class="ff-box-title">Catppuccin Mocha</span><span class="ff-c-sky">OS</span>      Arch Linux x86_64
+<span class="ff-c-mint">Kernel</span>  6.18.2-arch1-1
+<span class="ff-c-amber">Pkgs</span>    942 (pacman), 18 (flatpak)
+<span class="ff-c-pink">Term</span>    Ghostty 1.2 · Starship
+<span class="ff-c-coral">CPU</span>     AMD Ryzen 7 · 16 Threads</div>`
     },
     {
       id: 'maheswara-01',
       source: 'maheswara',
       sourceLabel: 'Maheswara660',
       name: 'Maheswara660 · Preset 01',
-      badge: 'Image logo · Git LFS',
-      desc: 'One of 14 image-logo presets (01–14). Downloads its matching PNG via Git LFS with SHA-256 check and rewrites paths to ~/.config/fastfetch/.',
+      badge: 'Git LFS',
+      desc: 'One of 14 image-logo presets (01–14). Downloads its matching PNG via Git LFS with SHA-256 verification and rewrites paths cleanly.',
       logo: '001.png · Kitty image logo',
       url: 'https://github.com/Maheswara660/fastfetch',
       output: `<span class="ff-c-pink ff-b">┌─ System</span>
@@ -704,7 +720,7 @@
       sourceLabel: 'LierB/fastfetch',
       name: 'LierB · Minimal',
       badge: '8 layouts',
-      desc: 'Ultra-clean minimalist layout from LierB/fastfetch (alongside small Arch logo, ASCII art & ASCII cat presets).',
+      desc: 'Minimalist layout from LierB/fastfetch alongside small Arch logo, ASCII art, and ASCII cat presets.',
       logo: null,
       url: 'https://github.com/LierB/fastfetch',
       output: `  <span class="ff-c-sky ff-b">os</span>      Arch Linux
@@ -763,43 +779,53 @@
       ffSourceLink.textContent = `${preset.sourceLabel} ↗`;
     }
     if (ffPresetList) {
-      ffPresetList.querySelectorAll('.ff-card').forEach((c) => {
-        const active = c.dataset.ffId === preset.id;
-        c.classList.toggle('active', active);
-        c.setAttribute('aria-selected', String(active));
+      ffPresetList.querySelectorAll('.ff-card').forEach((card) => {
+        const active = card.dataset.ffId === preset.id;
+        card.classList.toggle('active', active);
+        card.setAttribute('aria-selected', String(active));
       });
     }
   }
 
   function renderFfList(sourceKey) {
+    if (!ffPresetList) return;
     const filtered = sourceKey === 'all'
       ? ffPresets
       : ffPresets.filter((p) => p.source === sourceKey);
-    if (!ffPresetList) return;
-    ffPresetList.innerHTML = filtered
-      .map(
-        (p) => `
-        <button class="ff-card${p.id === ffCurrentId ? ' active' : ''}" type="button" role="option" aria-selected="${p.id === ffCurrentId}" data-ff-id="${p.id}">
-          <div class="ff-card-top">
-            <strong>${p.name}</strong>
-            <span class="ff-card-badge">${p.badge}</span>
-          </div>
-          <small>${p.sourceLabel}</small>
-        </button>`
-      )
-      .join('');
-    ffPresetList.querySelectorAll('.ff-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        const found = ffPresets.find((p) => p.id === card.dataset.ffId);
-        if (found) {
-          renderFfPreview(found);
-          if (ffStatusText) {
-            ffStatusText.textContent = 'Previews render fastfetch’s real output on your machine (loaded 4 at a time).';
-          }
-          playClick(620);
+
+    ffPresetList.textContent = '';
+    filtered.forEach((preset) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `ff-card${preset.id === ffCurrentId ? ' active' : ''}`;
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', String(preset.id === ffCurrentId));
+      btn.dataset.ffId = preset.id;
+
+      const top = document.createElement('div');
+      top.className = 'ff-card-top';
+      const strong = document.createElement('strong');
+      strong.textContent = preset.name;
+      const badge = document.createElement('span');
+      badge.className = 'ff-card-badge';
+      badge.textContent = preset.badge;
+      top.append(strong, badge);
+
+      const small = document.createElement('small');
+      small.textContent = preset.sourceLabel;
+
+      btn.append(top, small);
+      btn.addEventListener('click', () => {
+        renderFfPreview(preset);
+        if (ffStatusText) {
+          ffStatusText.textContent = 'Previews render fastfetch’s real output on your machine, loaded 4 at a time';
         }
+        playClick(620);
       });
+
+      ffPresetList.appendChild(btn);
     });
+
     const activeInList = filtered.find((p) => p.id === ffCurrentId) || filtered[0];
     if (activeInList) renderFfPreview(activeInList);
   }
@@ -821,16 +847,16 @@
     ffApplyBtn.addEventListener('click', () => {
       const found = ffPresets.find((p) => p.id === ffCurrentId);
       if (found && ffStatusText) {
-        ffStatusText.textContent = `Applied ${found.name} → ~/.config/fastfetch/config.jsonc (previous config backed up · Undo ready).`;
+        ffStatusText.textContent = `Applied ${found.name} → ~/.config/fastfetch/config.jsonc (previous config backed up · Undo ready)`;
       }
-      playClick(740);
+      playClick(720);
     });
   }
 
   if (ffRestoreBtn) {
     ffRestoreBtn.addEventListener('click', () => {
       if (ffStatusText) {
-        ffStatusText.textContent = 'Restored the fastfetch config from before your last Apply.';
+        ffStatusText.textContent = 'Restored the fastfetch config from before your last Apply';
       }
       playClick(540);
     });
@@ -839,7 +865,7 @@
   renderFfList('all');
 
   /* ========================================================================
-     Slide 7: Install Tabs & Copy Buttons
+     Section 8: Install Method Tabs
      ======================================================================== */
   const installTabs = document.querySelectorAll('[data-install-tab]');
   const installPanels = document.querySelectorAll('[data-install-panel]');
@@ -859,103 +885,23 @@
     });
   });
 
-  async function copyText(text, btn) {
-    if (!text) return;
-    try {
-      await navigator.clipboard.writeText(text.trim());
-      const prev = btn.textContent;
-      btn.textContent = 'Copied!';
-      btn.classList.add('copied');
-      playClick(780);
-      setTimeout(() => {
-        btn.textContent = prev;
-        btn.classList.remove('copied');
-      }, 1700);
-    } catch {
-      btn.textContent = 'Select & copy';
-    }
-  }
-
-  document.querySelectorAll('.code-block .copy-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const pre = btn.closest('.code-block')?.querySelector('pre');
-      if (pre) copyText(pre.innerText, btn);
-    });
-  });
-
   /* ========================================================================
-     Keyboard & Touch Swipe Navigation
+     Keyboard Shortcuts (Escape closes Lightbox/Menu, T toggles theme)
      ======================================================================== */
   document.addEventListener('keydown', (e) => {
     if (e.target.closest('input, textarea, select')) return;
 
     if (e.key === 'Escape') {
-      if (!lightboxModal?.hidden) closeLightbox();
-      else if (!overviewModal?.hidden) closeOverview();
-      return;
-    }
-
-    if (!lightboxModal?.hidden) return;
-
-    if (e.key === 'o' || e.key === 'O') {
-      e.preventDefault();
-      if (overviewModal?.hidden) openOverview();
-      else closeOverview();
-      return;
-    }
-
-    if (!overviewModal?.hidden) return;
-
-    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
-      e.preventDefault();
-      nextSlide();
-    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-      e.preventDefault();
-      prevSlide();
-    } else if (e.key === ' ') {
-      if (!e.target.closest('button, a')) {
-        e.preventDefault();
-        autoPlay = !autoPlay;
-        autoStartTime = performance.now();
-        updateAutoPlayUI();
+      if (lightboxModal && !lightboxModal.hidden) {
+        closeLightbox();
+      } else if (mobileNav && !mobileNav.hidden) {
+        setMobileMenu(false);
       }
-    } else if (e.key === 't' || e.key === 'T') {
+      return;
+    }
+
+    if ((e.key === 't' || e.key === 'T') && (!lightboxModal || lightboxModal.hidden)) {
       toggleTheme();
-    } else if (e.key === 'f' || e.key === 'F') {
-      toggleFullscreen();
-    } else if (e.key === 'i' || e.key === 'I') {
-      goToSlide(installSlideIndex);
-    } else if (/^[1-9]$/.test(e.key)) {
-      const idx = Number(e.key) - 1;
-      if (idx < totalSlides) goToSlide(idx);
     }
   });
-
-  let touchStartX = 0;
-  let touchStartY = 0;
-  document.addEventListener(
-    'touchstart',
-    (e) => {
-      touchStartX = e.changedTouches[0].clientX;
-      touchStartY = e.changedTouches[0].clientY;
-    },
-    { passive: true }
-  );
-  document.addEventListener(
-    'touchend',
-    (e) => {
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-        if (dx < 0) nextSlide();
-        else prevSlide();
-      }
-    },
-    { passive: true }
-  );
-
-  // Initialize
-  updateHeaderAndDots();
-  updateAutoPlayUI();
-  rafId = requestAnimationFrame(tickAutoSlide);
 })();
