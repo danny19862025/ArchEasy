@@ -5,7 +5,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-const LOGO: &[u8] = include_bytes!("../assets/archlinux-logo.svg");
+const LOGO: &[u8] = include_bytes!("../assets/archeasy-mark.svg");
 const CLICK: &[u8] = include_bytes!("../assets/click.wav");
 const BRAND_FONT: &[u8] = include_bytes!("../assets/fonts/Ribeye-Regular.ttf");
 
@@ -106,6 +106,18 @@ pub fn splash(app: &gtk::Application, title: &gtk::Label, done: impl FnOnce() + 
         .title("ArchEasy")
         .build();
     window.add_css_class("archeasy-splash");
+    // User themes (e.g. Matugen's ~/.config/gtk-4.0/gtk.css) set an opaque
+    // `window { background }` at USER priority, which beats app CSS and would
+    // paint a black screen behind the logo. Outrank it for the splash only.
+    let clear = gtk::CssProvider::new();
+    clear.load_from_data(
+        "window.archeasy-splash, window.archeasy-splash.background { background: transparent; box-shadow: none; }",
+    );
+    gtk::style_context_add_provider_for_display(
+        &WidgetExt::display(&window),
+        &clear,
+        gtk::STYLE_PROVIDER_PRIORITY_USER + 1,
+    );
     let canvas = gtk::DrawingArea::builder()
         .hexpand(true)
         .vexpand(true)
@@ -520,7 +532,7 @@ pub fn background(content: &gtk::Box) -> gtk::Overlay {
     };
     let behind = orbit_area(behind, false);
     overlay.add_overlay(&behind);
-    // Keep the system's actual Arch vector logo crisp at every display scale.
+    // Keep the ArchEasy vector logo crisp at every display scale.
     let mut logo_picture = None;
     if let Ok(loader) = gtk::gdk_pixbuf::PixbufLoader::with_type("svg")
         && loader.write(LOGO).is_ok()

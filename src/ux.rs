@@ -72,7 +72,7 @@ fn empty(entry: &gtk::Entry, tabs: &gtk::Stack) -> gtk::Box {
     body.set_vexpand(true);
     body.set_margin_top(28);
     body.set_margin_bottom(28);
-    let bytes = glib::Bytes::from_static(include_bytes!("../assets/archlinux-logo.svg"));
+    let bytes = glib::Bytes::from_static(include_bytes!("../assets/archeasy-mark.svg"));
     let stream = gtk::gio::MemoryInputStream::from_bytes(&bytes);
     if let Ok(pixbuf) =
         gtk::gdk_pixbuf::Pixbuf::from_stream(&stream, None::<&gtk::gio::Cancellable>)
