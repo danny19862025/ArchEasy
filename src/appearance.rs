@@ -5,7 +5,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-const LOGO: &[u8] = include_bytes!("../assets/archeasy-mark.svg");
+const LOGO: &[u8] = include_bytes!("../assets/archlinux-logo.svg");
 const CLICK: &[u8] = include_bytes!("../assets/click.wav");
 const BRAND_FONT: &[u8] = include_bytes!("../assets/fonts/Ribeye-Regular.ttf");
 
@@ -532,7 +532,7 @@ pub fn background(content: &gtk::Box) -> gtk::Overlay {
     };
     let behind = orbit_area(behind, false);
     overlay.add_overlay(&behind);
-    // Keep the ArchEasy vector logo crisp at every display scale.
+    // Keep the system's actual Arch vector logo crisp at every display scale.
     let mut logo_picture = None;
     if let Ok(loader) = gtk::gdk_pixbuf::PixbufLoader::with_type("svg")
         && loader.write(LOGO).is_ok()

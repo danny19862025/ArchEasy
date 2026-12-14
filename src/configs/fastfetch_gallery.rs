@@ -560,10 +560,36 @@ fn run_action(
     );
 }
 
+/// Fastfetch Studio's logo (same file as its website) and name, shown at the
+/// top of the page this app absorbed.
+fn studio_header() -> gtk::Box {
+    let header = gtk::Box::new(gtk::Orientation::Horizontal, 12);
+    header.set_widget_name("fastfetch-studio-header");
+    if let Ok(loader) = gtk::gdk_pixbuf::PixbufLoader::with_type("svg") {
+        loader.set_size(40, 40);
+        if loader
+            .write(include_bytes!("../../assets/fastfetch-studio.svg"))
+            .is_ok()
+            && loader.close().is_ok()
+            && let Some(pixbuf) = loader.pixbuf()
+        {
+            let logo = gtk::Image::from_paintable(Some(&gtk::gdk::Texture::for_pixbuf(&pixbuf)));
+            logo.set_pixel_size(40);
+            logo.set_widget_name("fastfetch-studio-logo");
+            header.append(&logo);
+        }
+    }
+    let name = crate::label("Fastfetch Studio", "title-2");
+    name.set_valign(gtk::Align::Center);
+    header.append(&name);
+    header
+}
+
 pub fn page(parent: &gtk::ApplicationWindow) -> gtk::Box {
     install_css();
     let page = gtk::Box::new(gtk::Orientation::Vertical, 12);
     page.set_widget_name("fastfetch-page");
+    page.append(&studio_header());
     let intro = crate::label(
         "Pick a fastfetch look. Previews are fastfetch’s real output on this PC. Apply replaces ~/.config/fastfetch/config.jsonc in one click and backs up your current config first.",
         "subtitle",
