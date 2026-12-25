@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArchEasy — 适用于 Arch Linux 的软件浏览器与系统工作台</title>
+  <meta
+    name="description"
+    content="ArchEasy 是用 Rust 和 GTK4 打造的原生软件浏览器与系统工作台，面向 Arch Linux。可同时搜索 Pacman、AUR、Flatpak 和 GitHub，并管理经审阅的更新、备份、Fastfetch 预设以及游戏或开发环境。"
+  />
+  <meta property="og:title" content="ArchEasy — 让 Arch Linux 软件更简单" />
+  <meta
+    property="og:description"
+    content="用 Rust 和 GTK4/Libadwaita 打造的 Arch Linux 原生软件中心与系统工作台。支持 Pacman、AUR、Flatpak、GitHub 版本、经审阅的更新、加密备份和 164 个可实时预览的 Fastfetch 配置。"
+  />
+  <meta property="og:image" content="https://danny19862025.github.io/ArchEasy/assets/software-centre.png" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#060b11" />
+  <link rel="icon" type="image/svg+xml" href="../assets/archeasy.svg" />
+  <link rel="canonical" href="https://danny19862025.github.io/ArchEasy/zh/">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="en" href="https://danny19862025.github.io/ArchEasy/">
+  <link rel="alternate" hreflang="fa" href="https://danny19862025.github.io/ArchEasy/fa/">
+  <link rel="alternate" hreflang="es" href="https://danny19862025.github.io/ArchEasy/es/">
+  <link rel="alternate" hreflang="fr" href="https://danny19862025.github.io/ArchEasy/fr/">
+  <link rel="alternate" hreflang="de" href="https://danny19862025.github.io/ArchEasy/de/">
+  <link rel="alternate" hreflang="pt-BR" href="https://danny19862025.github.io/ArchEasy/pt/">
+  <link rel="alternate" hreflang="ar" href="https://danny19862025.github.io/ArchEasy/ar/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://danny19862025.github.io/ArchEasy/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://danny19862025.github.io/ArchEasy/">
+  <!-- /hreflang -->
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../lang.css" />
+</head>
+<body>
+  <a class="skip-link" href="#overview">跳到正文</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#overview" aria-label="ArchEasy 首页">
+        <img src="../assets/archeasy.svg" alt="" width="28" height="28" class="brand-mark" />
+        <span class="brand-word">ARCHEASY<sup>v0.1.2</sup></span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="主导航">
+        <a href="#interface">界面</a>
+        <a href="#sources">来源</a>
+        <a href="#workbench">工作台</a>
+        <a href="#fastfetch">Fastfetch</a>
+        <a href="#install">安装</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          class="nav-text-link"
+          href="https://github.com/danny19862025/ArchEasy"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+
+        <a
+          href="https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz"
+          class="header-cta"
+        >
+          <span>下载 .tar.gz</span>
+          <svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M0 5h16M12 1l4 4-4 4" />
+          </svg>
+        </a>
+
+        <!-- languages --><details class="lang" translate="no"><summary aria-label="Language: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">简体中文</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../fa/" lang="fa" hreflang="fa">فارسی</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">简体中文</a></li></ul></details><!-- /languages -->
+
+        <button
+          class="icon-btn nav-menu-btn"
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="切换导航菜单"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" hidden aria-label="移动端导航">
+      <a href="#interface">界面</a>
+      <a href="#sources">来源</a>
+      <a href="#workbench">工作台</a>
+      <a href="#fastfetch">Fastfetch</a>
+      <a href="#install">安装</a>
+      <a href="#more-apps">更多应用</a>
+      <a href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="stage" id="overview" aria-label="ArchEasy 子系统概览">
+      <div class="bg" aria-hidden="true"></div>
+      <div class="matrix" id="matrix" aria-hidden="true"></div>
+      <canvas id="swarm" aria-hidden="true"></canvas>
+      <div class="noise" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <div class="stage-layout">
+        <section class="visual" id="visual" aria-label="互动模块图">
+          <div class="orbit-wrap" id="orbitWrap">
+            <svg class="orbit o1" viewBox="0 0 400 400" aria-hidden="true">
+              <circle cx="200" cy="200" r="197" stroke-width="1" />
+            </svg>
+            <svg class="orbit o3" viewBox="0 0 400 400" id="ticks" aria-hidden="true"></svg>
+          </div>
+
+          <div class="hud-br">
+            <div class="stat">
+              <span class="hud-k" id="stLabel1">来源</span>
+              <span class="hud-v" id="stVal1">4</span>
+            </div>
+            <div class="stat">
+              <span class="hud-k" id="stLabel2">Fastfetch</span>
+              <span class="hud-v" id="stVal2">164</span>
+            </div>
+            <div class="stat">
+              <span class="hud-k" id="stLabel3">运行环境</span>
+              <span class="hud-v" id="stVal3">GTK4</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="content" id="content">
+          <div class="content-inner is-in" id="contentInner">
+            <div class="hero-title-row r" style="--d: 0">
+              <div class="title-num" aria-hidden="true">
+                <span class="tn-digits" id="idx">01</span>
+              </div>
+              <h1 class="hero-name" id="name" translate="no">STORE</h1>
+            </div>
+
+            <p class="hero-tagline r" style="--d: 1" id="tagline">
+              让 Arch Linux 软件更简单。
+            </p>
+
+            <div class="brief r" style="--d: 2">
+              <div>
+                <h5><span id="role">软件包中心</span><i>/</i><span id="topoShort">四个来源统一查询</span></h5>
+                <p id="desc">
+                  在一款原生 Rust 和 GTK4 桌面应用中同时搜索 Pacman、AUR、Flatpak 和 GitHub。可跨来源排队软件包，并在真实终端中运行经审阅的安装。
+                </p>
+              </div>
+            </div>
+
+            <div class="abilities r" style="--d: 3" id="abilities"></div>
+
+            <div class="ability-detail r" style="--d: 4" aria-live="polite">
+              <span class="ad-key" id="adKey">1</span>
+              <div>
+                <strong id="adName">Pacman 官方仓库</strong>
+                <span id="adDesc">搜索本地同步的 Arch 仓库，经审阅后通过 sudo pacman -Syu --needed 安装。</span>
+              </div>
+            </div>
+
+            <div class="cta r" style="--d: 5">
+              <span class="deploy-wrap">
+                <a
+                  href="https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz"
+                  class="deploy"
+                >
+                  <span id="deployLabel">下载 v0.1.2</span>
+                  <svg viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M0 6h24M19 1l5 5-5 5" />
+                  </svg>
+                </a>
+              </span>
+              <a href="#sources" class="spec-link" id="jumpLink">查看来源</a>
+            </div>
+          </div>
+        </section>
+
+        <nav class="module-nav" id="moduleNav" aria-label="ArchEasy 模块"></nav>
+      </div>
+
+      <footer class="statusbar">
+        <div class="sb-meta">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Rust · GTK4 / Libadwaita · Arch Linux x86_64 · 没有 Electron</span>
+        </div>
+
+        <div class="sb-controls">
+          <a href="#interface" class="sb-explore">滚动到界面</a>
+          <div class="sb-count">
+            <button class="sb-arrow" id="prev" type="button" aria-label="上一个模块">
+              <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" /></svg>
+            </button>
+            <span><b id="counter">01</b> / 05</span>
+            <button class="sb-arrow" id="next" type="button" aria-label="下一个模块">
+              <svg viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" /></svg>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <section class="section" id="interface">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <h2>快速、安静，纯正原生</h2>
+            <p class="section-lead">
+              用 Rust、GTK4 和 Libadwaita 构建，带动态来源占比和始终可见的工作台侧边栏，没有 Electron 的负担。
+            </p>
+          </div>
+
+          <div class="segmented-tabs" role="tablist" aria-label="ArchEasy 界面截图">
+            <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-shot="software">
+              软件中心
+            </button>
+            <button class="seg-tab" type="button" role="tab" aria-selected="false" data-shot="configs">
+              配置与预设
+            </button>
+            <button class="seg-tab" type="button" role="tab" aria-selected="false" data-shot="installed">
+              已安装概览
+            </button>
+          </div>
+        </div>
+
+        <div class="gallery-stage">
+          <div
+            class="gallery-frame"
+            id="showcaseTrigger"
+            role="button"
+            tabindex="0"
+            aria-label="放大所选截图"
+          >
+            <img
+              id="showcaseImg"
+              src="../assets/software-centre.png"
+              alt="ArchEasy 软件中心，带集成的工作台侧边栏和多来源搜索"
+              width="1200"
+              height="1080"
+            />
+          </div>
+
+          <div class="gallery-caption">
+            <span id="showcaseCaptionText">
+              软件中心 — 统一搜索 Pacman、AUR、Flatpak 和 GitHub，工作台侧边栏始终可见
+            </span>
+            <span class="caption-hint">点击图片放大</span>
+          </div>
+        </div>
+
+        <div class="cli-card">
+          <div class="cli-head">
+            <div class="cli-tabs" role="tablist" aria-label="命令行快速安装选项">
+              <button class="cli-tab active" type="button" role="tab" aria-selected="true" data-quick-install="binary">
+                二进制
+              </button>
+              <button class="cli-tab" type="button" role="tab" aria-selected="false" data-quick-install="cargo">
+                源代码
+              </button>
+              <button class="cli-tab" type="button" role="tab" aria-selected="false" data-quick-install="pkgbuild">
+                PKGBUILD
+              </button>
+            </div>
+            <button class="copy-btn" type="button" id="heroCopyBtn">复制</button>
+          </div>
+          <pre class="cli-code" id="heroInstallCode"><code>curl -fLO https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz &amp;&amp; curl -fLO https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz.sha256 &amp;&amp; sha256sum -c archeasy-0.1.2-x86_64-linux.tar.gz.sha256 &amp;&amp; tar -xzf archeasy-0.1.2-x86_64-linux.tar.gz &amp;&amp; install -Dm755 archeasy-0.1.2-x86_64-linux/archeasy "$HOME/.local/bin/archeasy" &amp;&amp; bash archeasy-0.1.2-x86_64-linux/scripts/install-desktop.sh</code></pre>
+          <div class="cli-foot">
+            <span id="heroInstallHint">下载、校验 SHA-256、解压并安装桌面启动项</span>
+            <a href="https://github.com/danny19862025/ArchEasy/archive/refs/heads/main.tar.gz" class="cli-source-link">
+              源码 .tar.gz
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sources">
+      <div class="container">
+        <div class="section-head">
+          <h2>一个搜索框，四个 Arch Linux 生态</h2>
+          <p class="section-lead">
+            可按软件包名称搜索，也可用“video editor like Premiere”这样的描述搜索，不调用 AI。跨来源排队软件包，并在一个透明的终端中安装。
+          </p>
+        </div>
+
+        <div class="sources-layout">
+          <div class="sources-list">
+            <article class="source-row">
+              <div class="row-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3 4 20l8-4 8 4-8-17Z" />
+                </svg>
+              </div>
+              <div>
+                <h3>Pacman 官方仓库</h3>
+                <p>搜索本地同步的 Arch 仓库，经审阅后通过 <code>sudo pacman -Syu --needed</code> 安装。</p>
+              </div>
+            </article>
+
+            <article class="source-row">
+              <div class="row-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" />
+                  <path d="M12 12 4 7.5M12 12l8-4.5M12 12v9" />
+                </svg>
+              </div>
+              <div>
+                <h3>通过 paru 或 yay 使用 AUR</h3>
+                <p>查询 AUR 在线接口，并在终端中完整检查 PKGBUILD 后构建。</p>
+              </div>
+            </article>
+
+            <article class="source-row">
+              <div class="row-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <path d="M3 12h18M12 3v18" />
+                </svg>
+              </div>
+              <div>
+                <h3>Flatpak 与 Flathub</h3>
+                <p>浏览 AppStream 目录，并可直观地切换每个用户的沙箱权限。</p>
+              </div>
+            </article>
+
+            <article class="source-row">
+              <div class="row-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg>
+              </div>
+              <div>
+                <h3>GitHub 构建与版本</h3>
+                <p>审阅并构建 PKGBUILD，或安装经 SHA-256 校验的 AppImage 和 Linux 程序。</p>
+              </div>
+            </article>
+          </div>
+
+          <aside class="panel search-demo-panel" aria-label="互动任务搜索预览">
+            <div class="panel-bar">
+              <span class="panel-bar-title">任务搜索预览</span>
+              <span class="panel-bar-meta">不调用 AI</span>
+            </div>
+            <div class="demo-chips" role="tablist" aria-label="搜索示例">
+              <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-demo-query="video">
+                类似 Premiere 的视频编辑器
+              </button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-demo-query="gaming">
+                steam 与游戏
+              </button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-demo-query="terminal">
+                ghostty 终端
+              </button>
+            </div>
+            <div class="demo-results" id="demoResults"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workbench">
+      <div class="container">
+        <div class="section-head">
+          <h2>一个侧边栏，管理整个 Arch 桌面</h2>
+          <p class="section-lead">
+            每个模块都把只读诊断、经审阅的更改和有指引的手动恢复分开，不会背着你做任何事。
+          </p>
+        </div>
+
+        <div class="workbench-shell">
+          <aside class="wb-sidebar" role="tablist" aria-label="工作台模块">
+            <div class="wb-sidebar-label">工作台模块</div>
+            <button class="wb-nav-btn active" type="button" role="tab" aria-selected="true" data-wb="updates">
+              系统更新与健康
+            </button>
+            <button class="wb-nav-btn" type="button" role="tab" aria-selected="false" data-wb="gaming">
+              游戏与创作工作室
+            </button>
+            <button class="wb-nav-btn" type="button" role="tab" aria-selected="false" data-wb="developer">
+              开发者工具
+            </button>
+            <button class="wb-nav-btn" type="button" role="tab" aria-selected="false" data-wb="backups">
+              备份、恢复与迁移
+            </button>
+            <button class="wb-nav-btn" type="button" role="tab" aria-selected="false" data-wb="hardware">
+              硬件、驱动与笔记本
+            </button>
+            <button class="wb-nav-btn" type="button" role="tab" aria-selected="false" data-wb="rescue">
+              磁盘、网络与救援
+            </button>
+          </aside>
+
+          <div class="wb-panel" role="tabpanel">
+            <div>
+              <div class="wb-panel-head">
+                <h3 id="wbTitle">系统更新与健康</h3>
+                <span class="status-tag reviewed" id="wbBadge">经审阅的流程</span>
+              </div>
+              <p class="wb-lead" id="wbLead"></p>
+              <ul class="wb-points" id="wbPoints"></ul>
+            </div>
+
+            <div class="wb-panel-footer">
+              <span>诊断只读；系统更改始终需要审阅</span>
+              <a
+                id="wbDocLink"
+                href="https://github.com/danny19862025/ArchEasy/blob/main/docs/system-management.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                阅读系统管理指南 →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fastfetch">
+      <div class="container">
+        <div class="section-head">
+          <h2>164 个 Fastfetch 配置，在你的机器上实时预览</h2>
+          <p class="section-lead">
+            Configs 上方专设 Fastfetch 页面。浏览 Danny 的 2 个内置预设和来自十个来源、固定提交的 162 个社区布局，预览真实 ANSI 输出，更换发行版或自定义徽标，一键应用并可撤销。
+          </p>
+        </div>
+
+        <div class="ff-shell">
+          <div class="ff-toolbar">
+            <div class="ff-filter-row" id="ffSourceFilters" role="tablist" aria-label="按来源筛选精选 Fastfetch 预设">
+              <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-ff-source="all">全部精选</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-ff-source="danny">Danny 的预设</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-ff-source="lierb">LierB/fastfetch</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-ff-source="maheswara">Maheswara660</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-ff-source="nuclear">iamanuclearwarhead</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-ff-source="official">官方示例</button>
+            </div>
+            <span class="ff-meta-note">164 个目录配置 · 固定提交 · Git LFS SHA-256</span>
+          </div>
+
+          <div class="ff-workspace">
+            <div class="ff-list" id="ffPresetList" role="listbox" aria-label="精选 Fastfetch 预设"></div>
+
+            <div class="ff-preview-pane">
+              <div class="ff-preview-head">
+                <div>
+                  <h3 id="ffActiveName">Catppuccin Mocha</h3>
+                  <p id="ffActiveDesc"></p>
+                </div>
+                <div class="ff-preview-actions">
+                  <button class="btn btn-primary btn-sm" type="button" id="ffApplyBtn">应用</button>
+                  <button class="btn btn-secondary btn-sm" type="button" id="ffRestoreBtn">恢复上一个</button>
+                </div>
+              </div>
+
+              <div class="ff-terminal-wrap" translate="no">
+                <div class="ff-logo-card" id="ffLogoCard" hidden>
+                  <div class="ff-logo-art" aria-hidden="true">
+                    <img src="../assets/archlinux-logo.svg" alt="" width="44" height="44" />
+                  </div>
+                  <span id="ffLogoCaption">001.png · Kitty image logo</span>
+                </div>
+                <pre class="ff-terminal" id="ffTerminalOutput" aria-label="Simulated live fastfetch ANSI preview"></pre>
+              </div>
+
+              <div class="ff-status-bar">
+                <span id="ffStatusText">预览会在你的机器上渲染 fastfetch 的真实输出，每次加载 4 个</span>
+                <a
+                  id="ffSourceLink"
+                  href="https://github.com/danny19862025/ArchEasy/blob/main/presets/fastfetch-gallery.json"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  目录 JSON ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="ff-highlights">
+            <div class="ff-hi-item">
+              <strong>实时 ANSI 预览</strong>
+              <span>以 16 色、256 色和 24 位色渲染你机器上的真实 fastfetch 输出，每次 4 张卡片</span>
+            </div>
+            <div class="ff-hi-item">
+              <strong>一键应用与撤销</strong>
+              <span>自动备份 <code>~/.config/fastfetch/config.jsonc</code>，并提供 Undo 提示和 Restore 操作</span>
+            </div>
+            <div class="ff-hi-item">
+              <strong>固定且经校验</strong>
+              <span>固定到确切的提交 SHA；Git LFS 徽标图片经 SHA-256 校验，路径也会正确改写</span>
+            </div>
+            <div class="ff-hi-item">
+              <strong>Kitty 图片徽标</strong>
+              <span>在 Kitty、Ghostty、WezTerm 和 Konsole 终端的输出旁显示徽标预览</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="principles">
+      <div class="container">
+        <div class="section-head">
+          <h2>平易近人，绝非黑箱</h2>
+          <p class="section-lead">
+            每个需要权限的操作都可见、尽可能可逆，并由你直接确认；本页还可实时切换主题。
+          </p>
+        </div>
+
+        <div class="principles-rail">
+          <article class="principle-col">
+            <span class="principle-tag">透明</span>
+            <h3>真实的软件包管理器终端</h3>
+            <p>安装和升级在你设定的终端中打开，照常提示密码、选择依赖并审阅 AUR 的 PKGBUILD。</p>
+          </article>
+
+          <article class="principle-col">
+            <span class="principle-tag">默认安全</span>
+            <h3>试运行、备份与回收站</h3>
+            <p>配置预设会先显示确切差异，并自动备份现有文件。AppCleaner 把残留移到桌面回收站，Ask AI 绝不自动执行命令。</p>
+          </article>
+
+          <article class="principle-col">
+            <span class="principle-tag">原生且快速</span>
+            <h3>Rust、GTK4 与自定义配色</h3>
+            <p>没有 Electron 的负担。支持 System、Light、Dark、Stellar 和自定义十六进制配色，可选点击音效。</p>
+          </article>
+        </div>
+
+        <div class="theme-studio">
+          <div class="theme-studio-info">
+            <span class="theme-studio-title">实时配色与音效工作室</span>
+            <p>在整个页面切换 ArchEasy 的配色，或开关点击音效</p>
+          </div>
+
+          <div class="theme-studio-controls">
+            <div class="accent-swatches" id="accentSwatches" role="radiogroup" aria-label="子系统配色预设">
+              <button
+                class="swatch active"
+                type="button"
+                data-module-idx="0"
+                style="--sw: #3daee9"
+                title="Arch 蓝（Store）"
+                aria-label="Arch 蓝"
+                aria-checked="true"
+                role="radio"
+              ></button>
+              <button
+                class="swatch"
+                type="button"
+                data-module-idx="1"
+                style="--sw: #ff7a5c"
+                title="珊瑚色（Workbench）"
+                aria-label="珊瑚色"
+                aria-checked="false"
+                role="radio"
+              ></button>
+              <button
+                class="swatch"
+                type="button"
+                data-module-idx="2"
+                style="--sw: #34c98e"
+                title="薄荷绿（Fastfetch）"
+                aria-label="薄荷绿"
+                aria-checked="false"
+                role="radio"
+              ></button>
+              <button
+                class="swatch"
+                type="button"
+                data-module-idx="3"
+                style="--sw: #eab043"
+                title="琥珀金（Stacks）"
+                aria-label="琥珀金"
+                aria-checked="false"
+                role="radio"
+              ></button>
+              <button
+                class="swatch"
+                type="button"
+                data-module-idx="4"
+                style="--sw: #4ec6c0"
+                title="青绿色（Snapshots）"
+                aria-label="青绿色"
+                aria-checked="false"
+                role="radio"
+              ></button>
+            </div>
+
+            <button
+              class="btn btn-secondary btn-sm sound-btn"
+              id="soundToggleBtn"
+              type="button"
+              aria-pressed="false"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path class="sound-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <line class="sound-mute" x1="22" y1="9" x2="16" y2="15"></line>
+                <line class="sound-mute" x1="16" y1="9" x2="22" y2="15"></line>
+              </svg>
+              <span id="soundToggleLabel">点击音效已关闭</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <h2>逐步安装 ArchEasy</h2>
+            <p class="section-lead">
+              使用一行终端命令，直接下载 <code>.tar.gz</code> 二进制或源码包，或按照下面的五步指南操作。
+            </p>
+          </div>
+
+          <div class="direct-downloads">
+            <a
+              class="btn btn-primary btn-sm"
+              href="https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz"
+            >
+              Binary .tar.gz (v0.1.2)
+            </a>
+            <a
+              class="btn btn-secondary btn-sm"
+              href="https://github.com/danny19862025/ArchEasy/archive/refs/heads/main.tar.gz"
+            >
+              源码 .tar.gz
+            </a>
+            <a
+              class="btn btn-ghost btn-sm"
+              href="https://github.com/danny19862025/ArchEasy/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              版本与 SHA-256 ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="step-grid">
+          <article class="card step-card">
+            <div class="step-head">
+              <span class="step-num">1</span>
+              <h3>检查要求</h3>
+            </div>
+            <ul class="step-checklist">
+              <li>带图形桌面的 Arch Linux（或基于 Arch 的发行版）</li>
+              <li>GTK4 4.10+ and Libadwaita 1.2+</li>
+              <li>受支持的终端：Ghostty、foot、Alacritty、WezTerm、Konsole、Kitty、GNOME Terminal、Xfce Terminal 或 xterm</li>
+              <li><code>sudo</code> 权限和可用的 Pacman 镜像</li>
+            </ul>
+          </article>
+
+          <article class="card step-card">
+            <div class="step-head">
+              <span class="step-num">2</span>
+              <h3>更新并安装依赖</h3>
+            </div>
+            <div class="code-block">
+              <button class="copy-btn" type="button">复制</button>
+              <pre>sudo pacman -Syu --needed gtk4 libadwaita curl python polkit sudo git base-devel</pre>
+            </div>
+            <p class="step-text">从源码构建（方案 A 和 C）需要 <code>git</code> 和 <code>base-devel</code>。</p>
+          </article>
+        </div>
+
+        <article class="card step-card step-card-wide">
+          <div class="step-head">
+            <span class="step-num">3</span>
+            <h3>选择一种安装方式</h3>
+          </div>
+
+          <div class="install-box">
+            <div class="install-tabs" role="tablist" aria-label="安装方式">
+              <button class="install-tab active" type="button" role="tab" aria-selected="true" data-install-tab="easy">
+                一行安装
+              </button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="pkgbuild">
+                A · Arch 软件包
+              </button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="binary">
+                B · 手动 .tar.gz
+              </button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="cargo">
+                C · 从源码构建
+              </button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="manage">
+                更新与卸载
+              </button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="docs">
+                要求与指南
+              </button>
+            </div>
+
+            <div class="install-body">
+              <div class="install-panel active" data-install-panel="easy" role="tabpanel">
+                <p class="install-note">
+                  把这一条命令粘贴到 Arch Linux 终端。它会下载 v0.1.2 的 <code>.tar.gz</code> 和 <code>.sha256</code>，校验完整性，把 <code>archeasy</code> 安装到 <code>~/.local/bin</code>，并添加应用菜单图标。
+                </p>
+                <div class="code-block">
+                  <button class="copy-btn" type="button">复制</button>
+                  <pre>curl -fLO https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz \
+  &amp;&amp; curl -fLO https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz.sha256 \
+  &amp;&amp; sha256sum -c archeasy-0.1.2-x86_64-linux.tar.gz.sha256 \
+  &amp;&amp; tar -xzf archeasy-0.1.2-x86_64-linux.tar.gz \
+  &amp;&amp; install -Dm755 archeasy-0.1.2-x86_64-linux/archeasy "$HOME/.local/bin/archeasy" \
+  &amp;&amp; bash archeasy-0.1.2-x86_64-linux/scripts/install-desktop.sh</pre>
+                </div>
+                <div class="install-foot">
+                  <span>确保 <code>~/.local/bin</code> 在 <code>PATH</code> 中，然后从应用菜单启动 ArchEasy</span>
+                  <a class="inline-link" href="https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz">下载 .tar.gz ↓</a>
+                </div>
+              </div>
+
+              <div class="install-panel" data-install-panel="pkgbuild" role="tabpanel">
+                <p class="install-note">推荐：通过 Pacman 安装，更新和移除都很干净，并始终构建最新代码。</p>
+                <ol class="step-list">
+                  <li>
+                    <p>下载源码</p>
+                    <div class="code-block"><button class="copy-btn" type="button">复制</button><pre>git clone https://github.com/danny19862025/ArchEasy.git</pre></div>
+                  </li>
+                  <li>
+                    <p>把配方复制到单独的构建文件夹</p>
+                    <div class="code-block"><button class="copy-btn" type="button">复制</button><pre>mkdir -p ~/archeasy-package
+cp ArchEasy/scripts/PKGBUILD ~/archeasy-package/
+cd ~/archeasy-package</pre></div>
+                  </li>
+                  <li>
+                    <p>构建并安装：Pacman 会请求确认并安装缺少的依赖</p>
+                    <div class="code-block"><button class="copy-btn" type="button">复制</button><pre>makepkg -si</pre></div>
+                    <p class="step-text">构建时会运行测试，需要额外的几个测试工具。要跳过测试，请使用 <code>makepkg -si --nocheck</code>。</p>
+                  </li>
+                </ol>
+                <div class="install-foot">
+                  <span>安装程序、应用菜单启动项、图标和许可证（尚未上架 AUR）</span>
+                  <a class="inline-link" href="https://github.com/danny19862025/ArchEasy/blob/main/scripts/PKGBUILD" target="_blank" rel="noopener noreferrer">查看 scripts/PKGBUILD →</a>
+                </div>
+              </div>
+
+              <div class="install-panel" data-install-panel="binary" role="tabpanel">
+                <p class="install-note">最快的手动安装，无需编译。包含最新发布版本；更新的内容请用方案 A 或 C。</p>
+                <ol class="step-list">
+                  <li>
+                    <p>下载压缩包及其校验和</p>
+                    <div class="code-block"><button class="copy-btn" type="button">复制</button><pre>cd ~/Downloads
+curl -LO https://github.com/danny19862025/ArchEasy/releases/download/v0.1.2/archeasy-0.1.2-x86_64-linux.tar.gz
+curl -LO https://github.com/danny19862025/ArchEasy/releases/download/v0.1.2/archeasy-0.1.2-x86_64-linux.tar.gz.sha256</pre></div>
+                  </li>
+                  <li>
+                    <p>校验下载：必须显示 <code>OK</code></p>
+                    <div class="code-block"><button class="copy-btn" type="button">复制</button><pre>sha256sum -c archeasy-0.1.2-x86_64-linux.tar.gz.sha256</pre></div>
+                  </li>
+                  <li>
+                    <p>解压并安装程序和启动项</p>
+                    <div class="code-block"><button class="copy-btn" type="button">复制</button><pre>tar -xzf archeasy-0.1.2-x86_64-linux.tar.gz
+cd archeasy-0.1.2-x86_64-linux
+install -Dm755 archeasy "$HOME/.local/bin/archeasy"
+bash scripts/install-desktop.sh</pre></div>
+                  </li>
+                  <li>
+                    <p>如果 <code>archeasy</code> 提示“command not found”，请把 <code>~/.local/bin</code> 加入 <code>PATH</code> 并重新登录</p>
+                    <div class="code-block"><button class="copy-btn" type="button">复制</button><pre>fish_add_path ~/.local/bin                                      # Fish
+echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.bashrc       # Bash</pre></div>
+                  </li>
+                </ol>
+                <div class="install-foot">
+                  <span>在 Arch 上为 Arch 构建 · 不包含 GTK4 和 Libadwaita</span>
+                  <a class="inline-link" href="https://github.com/danny19862025/ArchEasy/releases/latest" target="_blank" rel="noopener noreferrer">GitHub 版本 →</a>
+                </div>
+              </div>
+
+              <div class="install-panel" data-install-panel="cargo" role="tabpanel">
+                <p class="install-note">适合直接用 Rust 和 Cargo 构建最新代码的开发者。</p>
+                <ol class="step-list">
+                  <li>
+                    <p>安装 Rust</p>
+                    <div class="code-block"><button class="copy-btn" type="button">复制</button><pre>sudo pacman -S --needed rust</pre></div>
+                  </li>
+                  <li>
+                    <p>下载、构建并安装程序和启动项</p>
+                    <div class="code-block"><button class="copy-btn" type="button">复制</button><pre>git clone https://github.com/danny19862025/ArchEasy.git
+cd ArchEasy
+cargo install --path . --locked
+bash scripts/install-desktop.sh</pre></div>
+                  </li>
+                  <li>
+                    <p>如果 <code>archeasy</code> 提示“command not found”，请把 <code>~/.cargo/bin</code> 加入 <code>PATH</code> 并重新登录</p>
+                    <div class="code-block"><button class="copy-btn" type="button">复制</button><pre>fish_add_path ~/.cargo/bin                                      # Fish
+echo 'export PATH="$HOME/.cargo/bin:$PATH"' &gt;&gt; ~/.bashrc       # Bash</pre></div>
+                  </li>
+                </ol>
+                <div class="install-foot">
+                  <span>启动项和图标安装在 <code>~/.local/share</code> 下</span>
+                  <a class="inline-link" href="https://github.com/danny19862025/ArchEasy/blob/main/docs/development.md" target="_blank" rel="noopener noreferrer">开发与构建指南 →</a>
+                </div>
+              </div>
+
+              <div class="install-panel" data-install-panel="manage" role="tabpanel">
+                <div class="req-docs-grid">
+                  <div class="req-box">
+                    <h4>更新</h4>
+                    <ul>
+                      <li>方案 A：在 <code>~/archeasy-package</code> 中再次运行 <code>makepkg -si</code> 获取最新代码</li>
+                      <li>方案 B：用更新的版本压缩包重复方案 B</li>
+                      <li>方案 C：在 <code>ArchEasy</code> 中运行 <code>git pull &amp;&amp; cargo install --path . --locked --force</code></li>
+                      <li>在应用中打开 About → Check for updates，查看是否有新版本</li>
+                    </ul>
+                  </div>
+                  <div class="req-box">
+                    <h4>卸载</h4>
+                    <div class="code-block"><button class="copy-btn" type="button">复制</button><pre># Option A
+sudo pacman -R archeasy-git
+
+# Options B and C
+rm -f ~/.local/bin/archeasy ~/.cargo/bin/archeasy
+rm -f ~/.local/share/applications/archeasy.desktop \
+      ~/.local/share/icons/hicolor/scalable/apps/archeasy.svg</pre></div>
+                    <p class="step-text">设置位于 <code>~/.config/archeasy</code>，要彻底卸载请一并删除。</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="install-panel" data-install-panel="docs" role="tabpanel">
+                <div class="req-docs-grid">
+                  <div class="req-box">
+                    <h4>系统要求</h4>
+                    <ul>
+                      <li>Arch Linux 桌面（x86_64，或从源码构建的 aarch64）</li>
+                      <li>GTK4 4.10+ and Libadwaita 1.2+</li>
+                      <li><code>pacman</code>、<code>curl</code>、<code>polkit</code> 和受支持的终端（Ghostty、foot、Alacritty、WezTerm、Konsole、Kitty、GNOME Terminal、Xfce Terminal、xterm）</li>
+                      <li>在应用中运行 Setup ArchEasy，配置 Flatpak、Flathub 和 <code>paru</code></li>
+                    </ul>
+                  </div>
+                  <div class="docs-links-box">
+                    <h4>文档指南</h4>
+                    <div class="mini-guides-grid">
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/workbench.md" target="_blank" rel="noopener noreferrer">工作台 ↗</a>
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/system-management.md" target="_blank" rel="noopener noreferrer">系统更新 ↗</a>
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/gaming.md" target="_blank" rel="noopener noreferrer">游戏设置 ↗</a>
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/developer-tools.md" target="_blank" rel="noopener noreferrer">开发者工具 ↗</a>
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/github-releases.md" target="_blank" rel="noopener noreferrer">GitHub 发布页 ↗</a>
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/configs.md" target="_blank" rel="noopener noreferrer">配置与预设 ↗</a>
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/backups.md" target="_blank" rel="noopener noreferrer">备份与导出 ↗</a>
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/ask-ai.md" target="_blank" rel="noopener noreferrer">询问 AI ↗</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="step-grid step-grid-bottom">
+          <article class="card step-card">
+            <div class="step-head">
+              <span class="step-num">4</span>
+              <h3>启动 ArchEasy</h3>
+            </div>
+            <p class="step-text">从应用菜单打开 ArchEasy，或运行：</p>
+            <div class="code-block"><button class="copy-btn" type="button">复制</button><pre>archeasy</pre></div>
+          </article>
+
+          <article class="card step-card">
+            <div class="step-head">
+              <span class="step-num">5</span>
+              <h3>运行首次设置</h3>
+            </div>
+            <p class="step-text">
+              点击顶栏的 Setup ArchEasy。它会升级系统，安装 Flatpak、构建工具和 Python，在你审阅 PKGBUILD 后构建 <code>paru</code> 以支持 AUR，并添加 Flathub。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="more-apps">
+      <div class="container">
+        <div class="section-head">
+          <h2>我做的其他开源工具</h2>
+          <p class="section-lead">
+            免费开源、各有独立网站的应用，先从最适合搭配 ArchEasy 的 Linux 工具开始。
+          </p>
+        </div>
+
+        <div class="dma-group">
+          <div class="dma-group-head">
+            <h3 class="dma-group-label">Linux 与 GTK 4 伙伴应用</h3>
+            <span class="dma-group-sub">以同样方式打造的原生 Rust 和 GTK 4 应用与 Linux 配置</span>
+          </div>
+          <div class="dma-grid dma-grid-four">
+            <article class="card dma-card is-related">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.35-4.35" /></svg>
+                </div>
+                <span class="meta-label">伙伴</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/spotlight/" target="_blank" rel="noopener noreferrer">Spotlight</a></h4>
+                <p>原生 Rust 和 GTK 4 Linux 启动器：应用、文件、计算、剪贴板和本地 AI，一个快捷键搞定。</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/spotlight" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">网站 ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card is-related">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5" /><line x1="12" y1="19" x2="20" y2="19" /></svg>
+                </div>
+                <span class="meta-label">伙伴</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/dotfiles/" target="_blank" rel="noopener noreferrer">NixOS 与 Dotfiles</a></h4>
+                <p>声明式 NixOS Flakes、Home Manager、Hyprland 和 GNOME 桌面配置、自动备份和 k3s 家庭实验室。</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">NixOS · Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/dotfiles" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">网站 ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card is-related">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" /><path d="M12 3v6" /><path d="M19.8 16.5l-5.2-3" /><path d="M4.2 16.5l5.2-3" /></svg>
+                </div>
+                <span class="meta-label">伙伴</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/FileWheel/" target="_blank" rel="noopener noreferrer">FileWheel</a></h4>
+                <p>原生 Rust 和 GTK 4 环形拖放转换器与工具轮盘，支持图片、音频、视频、文档和压缩包。</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Linux · Windows</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">网站 ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card is-related">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><polyline points="7 13 10 10 7 7" /><line x1="12" y1="15" x2="17" y2="15" /></svg>
+                </div>
+                <span class="meta-label">伙伴</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/fastfetch-studio/" target="_blank" rel="noopener noreferrer">Fastfetch Studio</a></h4>
+                <p>一键式 Fastfetch 配置工作室，带实时 PTY 预览、5 个社区包、自定义 PNG/SVG 徽标上传缩放和备份。</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/fastfetch-studio" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">网站 ↗</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="dma-group">
+          <div class="dma-group-head">
+            <h3 class="dma-group-label">更多应用与网站</h3>
+            <span class="dma-group-sub">桌面小组件、文件工具以及 Windows 和 Linux 实用程序</span>
+          </div>
+          <div class="dma-grid">
+            <article class="card dma-card">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+                </div>
+                <span class="meta-label">文件</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/orbit-file-manager/" target="_blank" rel="noopener noreferrer">Orbit File Manager</a></h4>
+                <p>文件管理器，支持标签页、多种视图、即时模糊搜索、快速预览、主题和锁定文件夹。</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Windows · Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/orbit-file-manager" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">网站 ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4" /></svg>
+                </div>
+                <span class="meta-label">系统监测</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/prism-monitor/" target="_blank" rel="noopener noreferrer">Prism Monitor</a></h4>
+                <p>始终置顶的安静小组件，显示游戏 FPS、CPU 和 GPU 温度、风扇转速和蓝牙电量。</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Windows · Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/prism-monitor" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">网站 ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16" /><path d="M5.5 9h1" /><path d="M5.5 13h1" /></svg>
+                </div>
+                <span class="meta-label">侧边栏</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/sidestage/" target="_blank" rel="noopener noreferrer">Sidestage</a></h4>
+                <p>常用应用和最小化窗口预览收在一个边缘侧边栏里，灵感来自 Stage Manager。</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Windows · Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/sidestage" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">网站 ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M8 4v2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V4" /></svg>
+                </div>
+                <span class="meta-label">刘海</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/easy-notch/" target="_blank" rel="noopener noreferrer">Easy Notch</a></h4>
+                <p>桌面刘海：时钟、天气、正在播放、专注计时、笔记、剪贴板和分应用音量混合器。</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Windows · Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">网站 ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                </div>
+                <span class="meta-label">时钟</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/still-clock/" target="_blank" rel="noopener noreferrer">Still</a></h4>
+                <p>安静可定制的桌面时钟小组件，16 款预设，没有遥测，无需管理员权限。</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Windows · Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/still-clock" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">网站 ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card dma-card-all">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+                </div>
+                <span class="meta-label">@danny19862025</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">GitHub 上的所有项目</a></h4>
+                <p>直接在 GitHub 上浏览所有仓库、发布程序和开源实验。</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">开源</span>
+                <div class="dma-links">
+                  <span class="dma-visit" aria-hidden="true">浏览 ↗</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>由 Danny Rudd 制作 · MIT 许可 · 与 Arch Linux 无关联</span>
+      <div class="footer-links">
+        <a href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">仓库</a>
+        <a href="https://github.com/danny19862025/ArchEasy/releases" target="_blank" rel="noopener noreferrer">版本发布</a>
+        <a href="https://github.com/danny19862025/ArchEasy/issues" target="_blank" rel="noopener noreferrer">问题反馈</a>
+        <a href="https://github.com/danny19862025/ArchEasy/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">许可证</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox-modal" id="lightboxModal" hidden aria-modal="true" role="dialog" aria-label="截图预览">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <figure class="lightbox-figure">
+      <button class="lightbox-close" id="lightboxCloseBtn" type="button" aria-label="关闭预览">&times;</button>
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script type="application/json" id="js-text">{
+ "Click sound on": "点击音效已开启",
+ "Click sound off": "点击音效已关闭",
+ "Package Centre": "软件包中心",
+ "Unified four-source query": "四个来源统一查询",
+ "Software made simple for Arch Linux.": "让 Arch Linux 软件更简单。",
+ "Search Pacman, AUR, Flatpak, and GitHub together in one native Rust and GTK4 desktop app. Queue packages across sources and run reviewed installs in your real terminal.": "在一款原生 Rust 和 GTK4 桌面应用中同时搜索 Pacman、AUR、Flatpak 和 GitHub。可跨来源排队软件包，并在真实终端中运行经审阅的安装。",
+ "Sources": "来源",
+ "Fastfetch": "Fastfetch",
+ "Runtime": "运行环境",
+ "Inspect sources": "查看来源",
+ "Pacman official": "Pacman 官方仓库",
+ "Searches locally synced Arch repositories and installs through reviewed sudo pacman -Syu --needed.": "搜索本地同步的 Arch 仓库，经审阅后通过 sudo pacman -Syu --needed 安装。",
+ "AUR via paru or yay": "通过 paru 或 yay 使用 AUR",
+ "Queries the online AUR RPC API and builds with full PKGBUILD inspection inside your terminal.": "查询 AUR 在线接口，并在终端中完整检查 PKGBUILD 后构建。",
+ "Flatpak & Flathub": "Flatpak 与 Flathub",
+ "Browses AppStream catalogs and lets you toggle per-user sandbox permissions visually.": "浏览 AppStream 目录，并可直观地切换每个用户的沙箱权限。",
+ "GitHub & task search": "GitHub 与任务搜索",
+ "Matches plain task queries like \"video editor like Premiere\" without AI calls and verifies SHA-256 releases.": "无需 AI 即可匹配 \"video editor like Premiere\" 这样的查询，并用 SHA-256 校验版本。",
+ "System Sidebar": "系统侧边栏",
+ "Diagnostics & updates": "诊断与更新",
+ "One sidebar for your entire Arch desktop.": "一个侧边栏，管理整个 Arch 桌面。",
+ "Every workbench module separates read-only hardware diagnostics, reviewed package updates, and guided manual recovery so nothing happens behind your back.": "每个工作台模块都把只读硬件诊断、经审阅的软件包更新和有指引的手动恢复分开，不会背着你做任何事。",
+ "Modules": "模块",
+ "Check": "检查",
+ "Auth": "授权",
+ "Explore workbench": "浏览工作台",
+ "Reviewed updates": "经审阅的更新",
+ "Runs pre-flight lock and space checks, fresh checkupdates previews, and optional snapshots before upgrading.": "升级前检查锁和空间，显示最新的 checkupdates 预览，并可选创建快照。",
+ "Live telemetry": "实时监测",
+ "Displays CPU, memory, GPU, swap, disk health, and failed systemd units in read-only views.": "以只读方式显示 CPU、内存、GPU、交换空间、磁盘健康和失败的 systemd 单元。",
+ "Driver & kernel check": "驱动与内核检查",
+ "Detects linux, zen, lts, and hardened kernels plus matching DKMS headers without blind edits.": "检测 linux、zen、lts 和 hardened 内核及对应的 DKMS 头文件，不做盲目修改。",
+ "AppCleaner & rescue": "AppCleaner 与救援",
+ "Scans leftover app folders into desktop Trash and keeps disk or boot recovery guided and manual.": "把残留的应用文件夹移到桌面回收站，磁盘或启动恢复始终有指引并手动进行。",
+ "Config Gallery": "配置画廊",
+ "164 commit-pinned layouts": "164 个固定提交的布局",
+ "Live-previewed on your real machine.": "在你的真实机器上实时预览。",
+ "Browse Danny’s 2 built-in presets and 162 commit-pinned community layouts from ten sources. Preview real ANSI escape output, swap logos, and apply in one click with undo.": "浏览 Danny 的 2 个内置预设和来自十个来源、固定提交的 162 个社区布局。预览真实 ANSI 输出，更换徽标，一键应用并可撤销。",
+ "Configs": "配置",
+ "Images": "图片",
+ "Open Fastfetch gallery": "打开 Fastfetch 画廊",
+ "Live ANSI previews": "实时 ANSI 预览",
+ "Renders your real machine fastfetch output with 16, 256, and 24-bit colour escapes, 4 cards at a time.": "以 16 色、256 色和 24 位色渲染你机器上的真实 fastfetch 输出，每次 4 张卡片。",
+ "One-click undo": "一键撤销",
+ "Backs up ~/.config/fastfetch/config.jsonc automatically with an Undo toast and Restore action.": "自动备份 ~/.config/fastfetch/config.jsonc，并提供 Undo 提示和 Restore 操作。",
+ "Commit-pinned": "固定提交",
+ "Pinned to exact commit SHAs; Git LFS logo assets are SHA-256 checked and paths rewritten cleanly.": "固定到确切的提交 SHA；Git LFS 徽标文件经 SHA-256 校验，路径也会正确改写。",
+ "Kitty image logos": "Kitty 图片徽标",
+ "Renders custom PNG/SVG logo previews alongside output for Kitty, Ghostty, WezTerm, and Konsole.": "在 Kitty、Ghostty、WezTerm 和 Konsole 的输出旁显示自定义 PNG/SVG 徽标预览。",
+ "Setup Presets": "环境预设",
+ "Gaming & Developer kits": "游戏与开发套件",
+ "Curated stacks with live terminal logs.": "精选组合，附实时终端日志。",
+ "Prepare an x86_64 Arch desktop for gaming or software development with matching 64/32-bit Vulkan libraries, container runtimes, and interactive log streaming.": "为游戏或软件开发准备 x86_64 Arch 桌面：匹配的 64/32 位 Vulkan 库、容器运行时和互动日志。",
+ "Dev kits": "开发套件",
+ "Vulkan": "Vulkan",
+ "Shells": "终端",
+ "View install guide": "查看安装指南",
+ "Gaming & Creator": "游戏与创作",
+ "Installs Steam, Heroic, Lutris, MangoHud, GameMode, and multilib Vulkan drivers with explicit approval.": "在你明确同意后安装 Steam、Heroic、Lutris、MangoHud、GameMode 和 multilib Vulkan 驱动。",
+ "Developer presets": "开发者预设",
+ "Provides Basic, Full Stack, Linux App, and AI Developer toolkits with environment version checks.": "提供 Basic、Full Stack、Linux App 和 AI Developer 工具包，并检查环境版本。",
+ "Retry incomplete": "重试未完成项",
+ "Cancel mid-stage safely or retry only incomplete tools after an interrupted installation run.": "可在中途安全取消，或在安装中断后只重试未完成的工具。",
+ "Ask AI suggestions": "Ask AI 建议",
+ "Optional ChatGPT, Gemini, or Claude suggestions stay read-only and are never auto-executed.": "可选的 ChatGPT、Gemini 或 Claude 建议仅供阅读，绝不自动执行。",
+ "Backup & Rollback": "备份与回滚",
+ "Restic, diffs & Trash": "Restic、差异与回收站",
+ "Approachable, never a black box.": "平易近人，绝非黑箱。",
+ "Pair Timeshift or Snapper filesystem snapshots with encrypted Restic file backups, Config Timeline diffs, and portable setup-my-pc.sh exports.": "把 Timeshift 或 Snapper 文件系统快照与加密的 Restic 备份、Config Timeline 差异和可移植的 setup-my-pc.sh 导出结合使用。",
+ "Engine": "引擎",
+ "License": "许可证",
+ "Read safety model": "阅读安全模型",
+ "Snapshots & Restic": "快照与 Restic",
+ "Inspect Timeshift or Snapper providers and create encrypted Restic backups to local-mounted storage.": "检查 Timeshift 或 Snapper，并在本地挂载的存储上创建加密的 Restic 备份。",
+ "Config Timeline": "Config Timeline",
+ "Preview exact dry-run diffs, validate Fish syntax before saving, and roll back dated config versions.": "预览确切的试运行差异，保存前验证 Fish 语法，并可回滚到带日期的版本。",
+ "Portable exports": "可移植导出",
+ "Export full setup archives to ZIP or Google Drive, or generate a portable setup-my-pc.sh script.": "把完整配置导出为 ZIP 或到 Google Drive，或生成可移植的 setup-my-pc.sh 脚本。",
+ "Safe Trash cleanup": "安全清理到回收站",
+ "AppCleaner and orphan checks move selected leftover folders to desktop Trash rather than rm -rf.": "AppCleaner 和孤立包检查会把所选残留文件夹移到桌面回收站，而不是 rm -rf。",
+ "Copied": "已复制",
+ "Select & copy": "选中并复制",
+ "Downloads, verifies SHA-256, extracts, and installs the desktop launcher": "下载、校验 SHA-256、解压并安装桌面启动项",
+ "Clones source, builds the release binary with Cargo, and registers the launcher": "克隆源码，用 Cargo 构建发布版本，并注册启动项",
+ "Builds and installs a native Arch Linux package managed by Pacman": "构建并安装由 Pacman 管理的原生 Arch Linux 软件包",
+ "Non-linear video editor (KDE)": "非线性视频编辑器（KDE）",
+ "Cross-platform video editor": "跨平台视频编辑器",
+ "Professional editing & colour grading": "专业剪辑与调色",
+ "Valve digital storefront & Proton runtime": "Valve 数字商店与 Proton 运行时",
+ "Epic, GOG & Amazon launcher": "Epic、GOG 和 Amazon 启动器",
+ "Vulkan & OpenGL performance overlay": "Vulkan 与 OpenGL 性能叠加层",
+ "GPU-accelerated native terminal": "GPU 加速的原生终端",
+ "Minimal, fast shell prompt": "极简快速的 shell 提示符",
+ "Root PKGBUILD & verified release": "PKGBUILD 与经校验的版本",
+ "ArchEasy Software Centre with integrated workbench sidebar and multi-source search": "ArchEasy 软件中心，带集成的工作台侧边栏和多来源搜索",
+ "Software Centre — unified Pacman, AUR, Flatpak, and GitHub search with the always-visible workbench sidebar": "软件中心 — 统一搜索 Pacman、AUR、Flatpak 和 GitHub，工作台侧边栏始终可见",
+ "ArchEasy Configs page with built-in presets, dry-run preview, and backup controls": "ArchEasy 的 Configs 页面，带内置预设、试运行预览和备份控制",
+ "Configs & Presets — preview changes before applying, back up to ZIP or Google Drive, and browse Config Timeline diffs": "配置与预设 — 应用前预览更改，备份到 ZIP 或 Google Drive，并浏览 Config Timeline 差异",
+ "ArchEasy Installed tab showing source breakdown for Pacman, AUR, and Flatpak": "ArchEasy 的 Installed 标签页，显示 Pacman、AUR 和 Flatpak 的来源占比",
+ "Installed Software — source breakdown for Pacman, AUR, and Flatpak with instant filtering and removal": "已安装软件 — 按 Pacman、AUR 和 Flatpak 分类，可即时筛选和移除",
+ "System Updates & Health": "系统更新与健康",
+ "Reviewed workflow": "经审阅的流程",
+ "Inspect live system health metrics and run reviewed official Arch upgrades with pre-flight safety checks, optional snapshots, and persistent logs.": "查看实时系统健康指标，并在预先安全检查、可选快照和持久日志的保障下运行经审阅的 Arch 官方升级。",
+ "Pre-flight lock, disk space, and repository checks": "预先检查锁、磁盘空间和仓库",
+ "Fresh checkupdates preview before launching sudo pacman -Syu": "运行 sudo pacman -Syu 前显示最新 checkupdates 预览",
+ "Optional Timeshift or Snapper snapshot before upgrading": "升级前可选创建 Timeshift 或 Snapper 快照",
+ "Follows up with paru or yay (-Sua) for AUR packages": "随后用 paru 或 yay (-Sua) 更新 AUR 软件包",
+ "Separate Flatpak update workflow & persistent private logs": "独立的 Flatpak 更新流程和持久的私有日志",
+ "Live CPU, memory, GPU, swap, disk, and failed-unit viewers": "实时查看 CPU、内存、GPU、交换空间、磁盘和失败单元",
+ "Read System Management Guide": "阅读系统管理指南",
+ "Gaming & Creator Studio": "游戏与创作工作室",
+ "Reviewed install": "经审阅的安装",
+ "Prepare an x86_64 Arch Linux desktop for gaming or content creation with matching 64/32-bit Vulkan libraries, live logs, and graphical polkit auth.": "为游戏或内容创作准备 x86_64 Arch Linux 桌面：匹配的 64/32 位 Vulkan 库、实时日志和图形化 polkit 授权。",
+ "Steam, Heroic, Lutris, MangoHud, GameMode, and Vulkan tools": "Steam、Heroic、Lutris、MangoHud、GameMode 和 Vulkan 工具",
+ "Explicit approval and backup for multilib repository changes": "更改 multilib 仓库前需明确同意并备份",
+ "Prefers official Arch packages with approved Flathub fallbacks": "优先使用 Arch 官方软件包，经同意可改用 Flathub",
+ "Creator Studio for video, audio, 3D, and streaming workflows": "面向视频、音频、3D 和直播的 Creator Studio",
+ "Stage cancellation, retry incomplete tools, and summary reports": "取消阶段、重试未完成工具和总结报告",
+ "No third-party repos or hidden AUR helpers added automatically": "不会自动添加第三方仓库或隐藏的 AUR 助手",
+ "Read Gaming Setup Guide": "阅读游戏设置指南",
+ "Developer Tools": "开发者工具",
+ "Bootstrap languages, editors, containers, databases, Linux GUI toolkits, and AI coding tools with customizable presets and environment checks.": "用可定制的预设和环境检查，配置语言、编辑器、容器、数据库、Linux 图形工具包和 AI 编程工具。",
+ "Presets: Basic, Full Stack, Linux App, and AI Developer": "预设：Basic、Full Stack、Linux App 和 AI Developer",
+ "Environment check reports tool versions and missing deps": "环境检查会报告工具版本和缺少的依赖",
+ "Review exact operations and package sources before installing": "安装前审阅确切操作和软件包来源",
+ "Expandable live logs with interactive prompt response field": "可展开的实时日志，带互动回复框",
+ "Retry only incomplete tools after an interrupted run": "中断后只重试未完成的工具",
+ "Never silently edits shell profiles, user groups, or services": "绝不悄悄修改 shell 配置、用户组或服务",
+ "Read Developer Tools Guide": "阅读开发者工具指南",
+ "Backup, Restore & Migration": "备份、恢复与迁移",
+ "Reviewed & guided": "经审阅且有指引",
+ "Combine manual filesystem snapshots, encrypted Restic file backups, ZIP/Drive config archives, and portable setup-my-pc.sh exports.": "结合手动文件系统快照、加密的 Restic 备份、ZIP/Drive 配置归档和可移植的 setup-my-pc.sh 导出。",
+ "Filesystem and snapshot provider inspection (Timeshift / Snapper)": "检查文件系统和快照工具（Timeshift / Snapper）",
+ "Encrypted Restic file backups to local-mounted repositories": "把加密的 Restic 备份存到本地挂载的仓库",
+ "Export my system: generates portable setup-my-pc.sh script": "Export my system：生成可移植的 setup-my-pc.sh 脚本",
+ "Config Timeline with dated versions and side-by-side diffs": "Config Timeline 提供带日期的版本和并排差异",
+ "Automatic Fish syntax validation and transaction rollback": "自动验证 Fish 语法并回滚事务",
+ "Root restore and snapshot scheduling stay guided for safety": "为安全起见，root 恢复和快照计划保持指引式操作",
+ "Read Backups & Recovery Guide": "阅读备份与恢复指南",
+ "Hardware, Drivers & Laptop": "硬件、驱动与笔记本",
+ "Read-only + reviewed": "只读 + 经审阅",
+ "Inspect your running kernel, GPU PCI devices, NVIDIA DKMS headers, power profiles, and display backlight without blind auto-configuration.": "查看运行中的内核、GPU PCI 设备、NVIDIA DKMS 头文件、电源配置和屏幕背光，不做盲目的自动配置。",
+ "Detects linux, linux-zen, linux-lts, and linux-hardened kernels": "检测 linux、linux-zen、linux-lts 和 linux-hardened 内核",
+ "Inspects GPU PCI info and distinguishes DKMS vs kernel drivers": "查看 GPU PCI 信息，区分 DKMS 与内核驱动",
+ "Verifies matching kernel headers for detected DKMS setups": "为检测到的 DKMS 验证匹配的内核头文件",
+ "Laptop Optimisation: review existing power profiles & backlight": "笔记本优化：查看现有电源配置和背光",
+ "Desktop Customisation: GNOME colour preference with revert": "桌面定制：GNOME 颜色偏好，可还原",
+ "Direct links to Arch Wiki driver guides; no silent boot edits": "直达 Arch Wiki 驱动指南；不会悄悄修改启动项",
+ "Read Workbench Capability Matrix": "阅读工作台功能对照表",
+ "Disk, Network & System Rescue": "磁盘、网络与系统救援",
+ "Read-only + guided": "只读 + 有指引",
+ "Diagnose storage health, network and firewall posture, orphan packages, and Pacman cache bloat while keeping destructive repairs guided and manual.": "诊断存储健康、网络和防火墙状态、孤立软件包和 Pacman 缓存膨胀；破坏性修复始终有指引并手动进行。",
+ "Disk Manager & SMART hardware inspection (with smartmontools)": "磁盘管理与 SMART 硬件检查（需 smartmontools）",
+ "Network & Security read-only diagnostics for firewall & SSH": "防火墙和 SSH 的只读网络与安全诊断",
+ "Find orphan packages (pacman -Qdt) with re-checked removal": "查找孤立软件包 (pacman -Qdt)，移除前再次检查",
+ "Clean Pacman cache safely with paccache --remove --keep 3": "用 paccache --remove --keep 3 安全清理 Pacman 缓存",
+ "AppCleaner scans app caches & moves selected paths to Trash": "AppCleaner 扫描应用缓存，把所选路径移到回收站",
+ "Boot/disk repair and hibernation remain guided, never risky": "启动/磁盘修复和休眠始终有指引，绝不冒险",
+ "Read Workbench & Rescue Guide": "阅读工作台与救援指南",
+ "Danny’s presets": "Danny 的预设",
+ "Built-in": "内置",
+ "Arch ASCII art paired with kernel, Hyprland, Fish, memory, and disk telemetry.": "Arch ASCII 艺术，搭配内核、Hyprland、Fish、内存和磁盘信息。",
+ "8 themes": "8 款主题",
+ "Box-framed Mocha palette from iamanuclearwarhead/fastfetch-configs (plus Tokyo Night, Gruvbox, and Nordic).": "来自 iamanuclearwarhead/fastfetch-configs 的带框 Mocha 配色（另有 Tokyo Night、Gruvbox 和 Nordic）。",
+ "Git LFS": "Git LFS",
+ "One of 14 image-logo presets (01–14). Downloads its matching PNG via Git LFS with SHA-256 verification and rewrites paths cleanly.": "14 个图片徽标预设（01–14）之一。通过 Git LFS 下载对应 PNG，用 SHA-256 校验，并正确改写路径。",
+ "8 layouts": "8 种布局",
+ "Minimalist layout from LierB/fastfetch alongside small Arch logo, ASCII art, and ASCII cat presets.": "来自 LierB/fastfetch 的极简布局，另有小号 Arch 徽标、ASCII 艺术和 ASCII 猫预设。",
+ "Official examples": "官方示例",
+ "31 upstream": "31 个官方示例",
+ "All 31 upstream fastfetch example configs pinned to an exact commit from fastfetch-cli/fastfetch.": "全部 31 个 fastfetch 官方示例配置，固定到 fastfetch-cli/fastfetch 的确切提交。",
+ "Previews render fastfetch’s real output on your machine, loaded 4 at a time": "预览会在你的机器上渲染 fastfetch 的真实输出，每次加载 4 个",
+ "Applied {name} → ~/.config/fastfetch/config.jsonc (previous config backed up · Undo ready)": "已应用 {name} → ~/.config/fastfetch/config.jsonc（已备份之前的配置 · 可 Undo）",
+ "Restored the fastfetch config from before your last Apply": "已恢复上次应用前的 fastfetch 配置"
+}</script>
+  <script src="../i18n.js"></script>
+  <script src="../app.js?v=2"></script>
+</body>
+</html>

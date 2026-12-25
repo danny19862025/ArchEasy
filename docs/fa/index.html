@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArchEasy — مرورگر نرم‌افزار و میز کار سیستم برای Arch Linux</title>
+  <meta
+    name="description"
+    content="ArchEasy مرورگر نرم‌افزار و میز کار سیستم بومی با Rust و GTK4 برای Arch Linux است. Pacman، AUR، Flatpak و GitHub را با هم جستجو کنید و به‌روزرسانی‌های بازبینی‌شده، پشتیبان، طرح‌های Fastfetch و آماده‌سازی بازی یا توسعه را مدیریت کنید."
+  />
+  <meta property="og:title" content="ArchEasy — نرم‌افزار ساده برای Arch Linux" />
+  <meta
+    property="og:description"
+    content="مرکز نرم‌افزار و میز کار سیستم بومی با Rust و GTK4/Libadwaita برای Arch Linux. ‏Pacman، AUR، Flatpak، نسخه‌های GitHub، به‌روزرسانی بازبینی‌شده، پشتیبان رمزشده و 164 پیکربندی Fastfetch با پیش‌نمایش زنده."
+  />
+  <meta property="og:image" content="https://danny19862025.github.io/ArchEasy/assets/software-centre.png" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#060b11" />
+  <link rel="icon" type="image/svg+xml" href="../assets/archeasy.svg" />
+  <link rel="canonical" href="https://danny19862025.github.io/ArchEasy/fa/">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="en" href="https://danny19862025.github.io/ArchEasy/">
+  <link rel="alternate" hreflang="fa" href="https://danny19862025.github.io/ArchEasy/fa/">
+  <link rel="alternate" hreflang="es" href="https://danny19862025.github.io/ArchEasy/es/">
+  <link rel="alternate" hreflang="fr" href="https://danny19862025.github.io/ArchEasy/fr/">
+  <link rel="alternate" hreflang="de" href="https://danny19862025.github.io/ArchEasy/de/">
+  <link rel="alternate" hreflang="pt-BR" href="https://danny19862025.github.io/ArchEasy/pt/">
+  <link rel="alternate" hreflang="ar" href="https://danny19862025.github.io/ArchEasy/ar/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://danny19862025.github.io/ArchEasy/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://danny19862025.github.io/ArchEasy/">
+  <!-- /hreflang -->
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../lang.css" />
+</head>
+<body>
+  <a class="skip-link" href="#overview">رفتن به محتوا</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#overview" aria-label="صفحهٔ اصلی ArchEasy">
+        <img src="../assets/archeasy.svg" alt="" width="28" height="28" class="brand-mark" />
+        <span class="brand-word">ARCHEASY<sup>v0.1.2</sup></span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="منوی اصلی">
+        <a href="#interface">رابط</a>
+        <a href="#sources">منابع</a>
+        <a href="#workbench">میز کار</a>
+        <a href="#fastfetch">Fastfetch</a>
+        <a href="#install">نصب</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          class="nav-text-link"
+          href="https://github.com/danny19862025/ArchEasy"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+
+        <a
+          href="https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz"
+          class="header-cta"
+        >
+          <span>دانلود ‎.tar.gz</span>
+          <svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M0 5h16M12 1l4 4-4 4" />
+          </svg>
+        </a>
+
+        <!-- languages --><details class="lang" translate="no"><summary aria-label="Language: فارسی"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">فارسی</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../fa/" lang="fa" hreflang="fa" aria-current="true">فارسی</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details><!-- /languages -->
+
+        <button
+          class="icon-btn nav-menu-btn"
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="باز و بسته کردن منوی ناوبری"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" hidden aria-label="ناوبری موبایل">
+      <a href="#interface">رابط</a>
+      <a href="#sources">منابع</a>
+      <a href="#workbench">میز کار</a>
+      <a href="#fastfetch">Fastfetch</a>
+      <a href="#install">نصب</a>
+      <a href="#more-apps">برنامه‌های دیگر</a>
+      <a href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="stage" id="overview" aria-label="نمای کلی بخش‌های ArchEasy">
+      <div class="bg" aria-hidden="true"></div>
+      <div class="matrix" id="matrix" aria-hidden="true"></div>
+      <canvas id="swarm" aria-hidden="true"></canvas>
+      <div class="noise" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <div class="stage-layout">
+        <section class="visual" id="visual" aria-label="نقشهٔ تعاملی ماژول‌ها">
+          <div class="orbit-wrap" id="orbitWrap">
+            <svg class="orbit o1" viewBox="0 0 400 400" aria-hidden="true">
+              <circle cx="200" cy="200" r="197" stroke-width="1" />
+            </svg>
+            <svg class="orbit o3" viewBox="0 0 400 400" id="ticks" aria-hidden="true"></svg>
+          </div>
+
+          <div class="hud-br">
+            <div class="stat">
+              <span class="hud-k" id="stLabel1">منابع</span>
+              <span class="hud-v" id="stVal1">4</span>
+            </div>
+            <div class="stat">
+              <span class="hud-k" id="stLabel2">Fastfetch</span>
+              <span class="hud-v" id="stVal2">164</span>
+            </div>
+            <div class="stat">
+              <span class="hud-k" id="stLabel3">محیط اجرا</span>
+              <span class="hud-v" id="stVal3">GTK4</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="content" id="content">
+          <div class="content-inner is-in" id="contentInner">
+            <div class="hero-title-row r" style="--d: 0">
+              <div class="title-num" aria-hidden="true">
+                <span class="tn-digits" id="idx">01</span>
+              </div>
+              <h1 class="hero-name" id="name" translate="no">STORE</h1>
+            </div>
+
+            <p class="hero-tagline r" style="--d: 1" id="tagline">
+              نرم‌افزار ساده برای Arch Linux.
+            </p>
+
+            <div class="brief r" style="--d: 2">
+              <div>
+                <h5><span id="role">مرکز بسته</span><i>/</i><span id="topoShort">جستجوی یکپارچه در چهار منبع</span></h5>
+                <p id="desc">
+                  Pacman، AUR، Flatpak و GitHub را در یک برنامهٔ بومی Rust و GTK4 با هم جستجو کنید. بسته‌ها را از چند منبع در صف بگذارید و نصب بازبینی‌شده را در ترمینال واقعی خودتان اجرا کنید.
+                </p>
+              </div>
+            </div>
+
+            <div class="abilities r" style="--d: 3" id="abilities"></div>
+
+            <div class="ability-detail r" style="--d: 4" aria-live="polite">
+              <span class="ad-key" id="adKey">1</span>
+              <div>
+                <strong id="adName">Pacman رسمی</strong>
+                <span id="adDesc">مخزن‌های همگام‌شدهٔ Arch را محلی جستجو و با sudo pacman ‎-Syu ‎--needed پس از بازبینی نصب می‌کند.</span>
+              </div>
+            </div>
+
+            <div class="cta r" style="--d: 5">
+              <span class="deploy-wrap">
+                <a
+                  href="https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz"
+                  class="deploy"
+                >
+                  <span id="deployLabel">دانلود v0.1.2</span>
+                  <svg viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M0 6h24M19 1l5 5-5 5" />
+                  </svg>
+                </a>
+              </span>
+              <a href="#sources" class="spec-link" id="jumpLink">دیدن منابع</a>
+            </div>
+          </div>
+        </section>
+
+        <nav class="module-nav" id="moduleNav" aria-label="ماژول‌های ArchEasy"></nav>
+      </div>
+
+      <footer class="statusbar">
+        <div class="sb-meta">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Rust · GTK4 / Libadwaita · Arch Linux x86_64 · بدون Electron</span>
+        </div>
+
+        <div class="sb-controls">
+          <a href="#interface" class="sb-explore">رفتن به رابط</a>
+          <div class="sb-count">
+            <button class="sb-arrow" id="prev" type="button" aria-label="ماژول قبلی">
+              <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" /></svg>
+            </button>
+            <span><b id="counter">01</b> / 05</span>
+            <button class="sb-arrow" id="next" type="button" aria-label="ماژول بعدی">
+              <svg viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" /></svg>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <section class="section" id="interface">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <h2>سریع، آرام و کاملاً بومی</h2>
+            <p class="section-lead">
+              ساخته‌شده با Rust، ‏GTK4 و Libadwaita، با نمودار متحرک منابع و نوار کناری همیشه‌پیدای میز کار؛ بدون سربار Electron.
+            </p>
+          </div>
+
+          <div class="segmented-tabs" role="tablist" aria-label="تصاویر رابط ArchEasy">
+            <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-shot="software">
+              مرکز نرم‌افزار
+            </button>
+            <button class="seg-tab" type="button" role="tab" aria-selected="false" data-shot="configs">
+              پیکربندی و طرح‌ها
+            </button>
+            <button class="seg-tab" type="button" role="tab" aria-selected="false" data-shot="installed">
+              نمای نصب‌شده‌ها
+            </button>
+          </div>
+        </div>
+
+        <div class="gallery-stage">
+          <div
+            class="gallery-frame"
+            id="showcaseTrigger"
+            role="button"
+            tabindex="0"
+            aria-label="بزرگ کردن تصویر انتخاب‌شده"
+          >
+            <img
+              id="showcaseImg"
+              src="../assets/software-centre.png"
+              alt="مرکز نرم‌افزار ArchEasy با نوار کناری میز کار و جستجوی چندمنبعی"
+              width="1200"
+              height="1080"
+            />
+          </div>
+
+          <div class="gallery-caption">
+            <span id="showcaseCaptionText">
+              مرکز نرم‌افزار — جستجوی یکپارچهٔ Pacman، AUR، Flatpak و GitHub با نوار کناری همیشه‌پیدای میز کار
+            </span>
+            <span class="caption-hint">برای بزرگ‌نمایی روی تصویر کلیک کنید</span>
+          </div>
+        </div>
+
+        <div class="cli-card">
+          <div class="cli-head">
+            <div class="cli-tabs" role="tablist" aria-label="گزینه‌های نصب سریع در خط فرمان">
+              <button class="cli-tab active" type="button" role="tab" aria-selected="true" data-quick-install="binary">
+                فایل اجرایی
+              </button>
+              <button class="cli-tab" type="button" role="tab" aria-selected="false" data-quick-install="cargo">
+                کد منبع
+              </button>
+              <button class="cli-tab" type="button" role="tab" aria-selected="false" data-quick-install="pkgbuild">
+                PKGBUILD
+              </button>
+            </div>
+            <button class="copy-btn" type="button" id="heroCopyBtn">کپی</button>
+          </div>
+          <pre class="cli-code" id="heroInstallCode"><code>curl -fLO https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz &amp;&amp; curl -fLO https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz.sha256 &amp;&amp; sha256sum -c archeasy-0.1.2-x86_64-linux.tar.gz.sha256 &amp;&amp; tar -xzf archeasy-0.1.2-x86_64-linux.tar.gz &amp;&amp; install -Dm755 archeasy-0.1.2-x86_64-linux/archeasy "$HOME/.local/bin/archeasy" &amp;&amp; bash archeasy-0.1.2-x86_64-linux/scripts/install-desktop.sh</code></pre>
+          <div class="cli-foot">
+            <span id="heroInstallHint">دانلود، بررسی SHA-256، باز کردن و نصب میان‌بر دسکتاپ</span>
+            <a href="https://github.com/danny19862025/ArchEasy/archive/refs/heads/main.tar.gz" class="cli-source-link">
+              کد منبع ‎.tar.gz
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sources">
+      <div class="container">
+        <div class="section-head">
+          <h2>چهار اکوسیستم Arch Linux در یک کادر جستجو</h2>
+          <p class="section-lead">
+            با نام بسته یا توصیف سادهٔ کار مثل «video editor like Premiere» جستجو کنید، بدون فراخوانی هوش مصنوعی. بسته‌ها را از چند منبع در صف بگذارید و در یک ترمینال شفاف نصب کنید.
+          </p>
+        </div>
+
+        <div class="sources-layout">
+          <div class="sources-list">
+            <article class="source-row">
+              <div class="row-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3 4 20l8-4 8 4-8-17Z" />
+                </svg>
+              </div>
+              <div>
+                <h3>Pacman رسمی</h3>
+                <p>مخزن‌های همگام‌شدهٔ Arch را محلی جستجو و پس از بازبینی با <code>sudo pacman -Syu --needed</code> نصب می‌کند.</p>
+              </div>
+            </article>
+
+            <article class="source-row">
+              <div class="row-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" />
+                  <path d="M12 12 4 7.5M12 12l8-4.5M12 12v9" />
+                </svg>
+              </div>
+              <div>
+                <h3>AUR با paru یا yay</h3>
+                <p>از API آنلاین AUR می‌پرسد و با بازبینی کامل PKGBUILD در ترمینال شما می‌سازد.</p>
+              </div>
+            </article>
+
+            <article class="source-row">
+              <div class="row-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <path d="M3 12h18M12 3v18" />
+                </svg>
+              </div>
+              <div>
+                <h3>Flatpak و Flathub</h3>
+                <p>کاتالوگ AppStream را مرور می‌کند و مجوزهای هر کاربر را دیداری روشن و خاموش می‌کند.</p>
+              </div>
+            </article>
+
+            <article class="source-row">
+              <div class="row-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg>
+              </div>
+              <div>
+                <h3>ساخت و نسخه‌های GitHub</h3>
+                <p>PKGBUILDهای اصلی را بازبینی و بسازید یا AppImage و فایل لینوکس تأییدشده با SHA-256 نصب کنید.</p>
+              </div>
+            </article>
+          </div>
+
+          <aside class="panel search-demo-panel" aria-label="پیش‌نمایش تعاملی جستجوی کار">
+            <div class="panel-bar">
+              <span class="panel-bar-title">پیش‌نمایش جستجوی کار</span>
+              <span class="panel-bar-meta">بدون هوش مصنوعی</span>
+            </div>
+            <div class="demo-chips" role="tablist" aria-label="نمونهٔ جستجو">
+              <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-demo-query="video">
+                ویرایشگر ویدیو مثل Premiere
+              </button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-demo-query="gaming">
+                steam و بازی
+              </button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-demo-query="terminal">
+                ترمینال ghostty
+              </button>
+            </div>
+            <div class="demo-results" id="demoResults"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workbench">
+      <div class="container">
+        <div class="section-head">
+          <h2>یک نوار کناری برای کل دسکتاپ Arch شما</h2>
+          <p class="section-lead">
+            هر ماژول، تشخیص فقط‌خواندنی، تغییر بازبینی‌شده و بازیابی دستی راهنمایی‌شده را جدا می‌کند تا چیزی پنهانی رخ ندهد.
+          </p>
+        </div>
+
+        <div class="workbench-shell">
+          <aside class="wb-sidebar" role="tablist" aria-label="ماژول‌های میز کار">
+            <div class="wb-sidebar-label">ماژول‌های میز کار</div>
+            <button class="wb-nav-btn active" type="button" role="tab" aria-selected="true" data-wb="updates">
+              به‌روزرسانی و سلامت سیستم
+            </button>
+            <button class="wb-nav-btn" type="button" role="tab" aria-selected="false" data-wb="gaming">
+              استودیوی بازی و تولید محتوا
+            </button>
+            <button class="wb-nav-btn" type="button" role="tab" aria-selected="false" data-wb="developer">
+              ابزار توسعه‌دهنده
+            </button>
+            <button class="wb-nav-btn" type="button" role="tab" aria-selected="false" data-wb="backups">
+              پشتیبان، بازیابی و مهاجرت
+            </button>
+            <button class="wb-nav-btn" type="button" role="tab" aria-selected="false" data-wb="hardware">
+              سخت‌افزار، درایور و لپ‌تاپ
+            </button>
+            <button class="wb-nav-btn" type="button" role="tab" aria-selected="false" data-wb="rescue">
+              دیسک، شبکه و نجات
+            </button>
+          </aside>
+
+          <div class="wb-panel" role="tabpanel">
+            <div>
+              <div class="wb-panel-head">
+                <h3 id="wbTitle">به‌روزرسانی و سلامت سیستم</h3>
+                <span class="status-tag reviewed" id="wbBadge">روند بازبینی‌شده</span>
+              </div>
+              <p class="wb-lead" id="wbLead"></p>
+              <ul class="wb-points" id="wbPoints"></ul>
+            </div>
+
+            <div class="wb-panel-footer">
+              <span>تشخیص فقط‌خواندنی است؛ تغییر سیستم همیشه بازبینی می‌خواهد</span>
+              <a
+                id="wbDocLink"
+                href="https://github.com/danny19862025/ArchEasy/blob/main/docs/system-management.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                خواندن راهنمای مدیریت سیستم ←
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fastfetch">
+      <div class="container">
+        <div class="section-head">
+          <h2>164 پیکربندی Fastfetch با پیش‌نمایش زنده روی دستگاه شما</h2>
+          <p class="section-lead">
+            صفحه‌ای اختصاصی برای Fastfetch درست بالای Configs. ‏2 طرح داخلی Danny و 162 چیدمان جامعه از ده منبع با کامیت ثابت را ببینید، خروجی واقعی ANSI را پیش‌نمایش کنید، لوگو را عوض و با یک کلیک اعمال کنید؛ با امکان بازگشت.
+          </p>
+        </div>
+
+        <div class="ff-shell">
+          <div class="ff-toolbar">
+            <div class="ff-filter-row" id="ffSourceFilters" role="tablist" aria-label="فیلتر طرح‌های برگزیدهٔ Fastfetch بر اساس منبع">
+              <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-ff-source="all">همهٔ برگزیده‌ها</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-ff-source="danny">طرح‌های Danny</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-ff-source="lierb">LierB/fastfetch</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-ff-source="maheswara">Maheswara660</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-ff-source="nuclear">iamanuclearwarhead</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-ff-source="official">نمونه‌های رسمی</button>
+            </div>
+            <span class="ff-meta-note">164 پیکربندی · کامیت ثابت · Git LFS SHA-256</span>
+          </div>
+
+          <div class="ff-workspace">
+            <div class="ff-list" id="ffPresetList" role="listbox" aria-label="طرح‌های برگزیدهٔ Fastfetch"></div>
+
+            <div class="ff-preview-pane">
+              <div class="ff-preview-head">
+                <div>
+                  <h3 id="ffActiveName">Catppuccin Mocha</h3>
+                  <p id="ffActiveDesc"></p>
+                </div>
+                <div class="ff-preview-actions">
+                  <button class="btn btn-primary btn-sm" type="button" id="ffApplyBtn">اعمال</button>
+                  <button class="btn btn-secondary btn-sm" type="button" id="ffRestoreBtn">بازگرداندن قبلی</button>
+                </div>
+              </div>
+
+              <div class="ff-terminal-wrap" translate="no">
+                <div class="ff-logo-card" id="ffLogoCard" hidden>
+                  <div class="ff-logo-art" aria-hidden="true">
+                    <img src="../assets/archlinux-logo.svg" alt="" width="44" height="44" />
+                  </div>
+                  <span id="ffLogoCaption">001.png · Kitty image logo</span>
+                </div>
+                <pre class="ff-terminal" id="ffTerminalOutput" aria-label="Simulated live fastfetch ANSI preview"></pre>
+              </div>
+
+              <div class="ff-status-bar">
+                <span id="ffStatusText">پیش‌نمایش‌ها خروجی واقعی fastfetch را روی دستگاه شما نشان می‌دهند، هر بار 4 تا</span>
+                <a
+                  id="ffSourceLink"
+                  href="https://github.com/danny19862025/ArchEasy/blob/main/presets/fastfetch-gallery.json"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  JSON کاتالوگ ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="ff-highlights">
+            <div class="ff-hi-item">
+              <strong>پیش‌نمایش زندهٔ ANSI</strong>
+              <span>خروجی واقعی fastfetch دستگاه شما را با رنگ 16، 256 و 24 بیتی نشان می‌دهد، هر بار 4 کارت</span>
+            </div>
+            <div class="ff-hi-item">
+              <strong>اعمال و بازگشت با یک کلیک</strong>
+              <span>از <code>~/.config/fastfetch/config.jsonc</code> خودکار پشتیبان می‌گیرد، با پیام Undo و گزینهٔ Restore</span>
+            </div>
+            <div class="ff-hi-item">
+              <strong>ثابت و تأییدشده</strong>
+              <span>روی SHA دقیق کامیت ثابت است؛ تصویر لوگوی Git LFS با SHA-256 بررسی و مسیرها تمیز بازنویسی می‌شوند</span>
+            </div>
+            <div class="ff-hi-item">
+              <strong>لوگوی تصویری Kitty</strong>
+              <span>پیش‌نمایش لوگو را کنار خروجی در Kitty، Ghostty، WezTerm و Konsole نشان می‌دهد</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="principles">
+      <div class="container">
+        <div class="section-head">
+          <h2>آسان، نه جعبهٔ سیاه</h2>
+          <p class="section-lead">
+            هر کار نیازمند دسترسی، دیدنی، تا حد ممکن برگشت‌پذیر و با تأیید مستقیم شماست؛ با تغییر زندهٔ پوسته در همین صفحه.
+          </p>
+        </div>
+
+        <div class="principles-rail">
+          <article class="principle-col">
+            <span class="principle-tag">شفاف</span>
+            <h3>ترمینال واقعی مدیر بسته</h3>
+            <p>نصب و ارتقا در ترمینال خودتان باز می‌شود، با همان درخواست رمز، انتخاب وابستگی و بازبینی PKGBUILDهای AUR.</p>
+          </article>
+
+          <article class="principle-col">
+            <span class="principle-tag">امن به‌طور پیش‌فرض</span>
+            <h3>اجرای آزمایشی، پشتیبان و سطل زباله</h3>
+            <p>طرح‌ها اول تفاوت دقیق را نشان می‌دهند و خودکار پشتیبان می‌گیرند. AppCleaner باقی‌مانده‌ها را به سطل زباله می‌برد و Ask AI هرگز دستوری را خودکار اجرا نمی‌کند.</p>
+          </article>
+
+          <article class="principle-col">
+            <span class="principle-tag">بومی و سریع</span>
+            <h3>Rust، ‏GTK4 و پالت دلخواه</h3>
+            <p>بدون سربار Electron. با پوسته‌های System، Light، Dark، Stellar و پالت hex دلخواه و صدای کلیک اختیاری.</p>
+          </article>
+        </div>
+
+        <div class="theme-studio">
+          <div class="theme-studio-info">
+            <span class="theme-studio-title">استودیوی زندهٔ رنگ و صدا</span>
+            <p>پالت ArchEasy را در نقشهٔ بالا و کل صفحه عوض کنید یا صدای کلیک را روشن و خاموش کنید</p>
+          </div>
+
+          <div class="theme-studio-controls">
+            <div class="accent-swatches" id="accentSwatches" role="radiogroup" aria-label="پالت‌های آماده">
+              <button
+                class="swatch active"
+                type="button"
+                data-module-idx="0"
+                style="--sw: #3daee9"
+                title="آبی Arch ‏(Store)"
+                aria-label="آبی Arch"
+                aria-checked="true"
+                role="radio"
+              ></button>
+              <button
+                class="swatch"
+                type="button"
+                data-module-idx="1"
+                style="--sw: #ff7a5c"
+                title="مرجانی (Workbench)"
+                aria-label="مرجانی"
+                aria-checked="false"
+                role="radio"
+              ></button>
+              <button
+                class="swatch"
+                type="button"
+                data-module-idx="2"
+                style="--sw: #34c98e"
+                title="سبز نعنایی (Fastfetch)"
+                aria-label="سبز نعنایی"
+                aria-checked="false"
+                role="radio"
+              ></button>
+              <button
+                class="swatch"
+                type="button"
+                data-module-idx="3"
+                style="--sw: #eab043"
+                title="طلایی کهربایی (Stacks)"
+                aria-label="طلایی کهربایی"
+                aria-checked="false"
+                role="radio"
+              ></button>
+              <button
+                class="swatch"
+                type="button"
+                data-module-idx="4"
+                style="--sw: #4ec6c0"
+                title="سبزآبی (Snapshots)"
+                aria-label="سبزآبی"
+                aria-checked="false"
+                role="radio"
+              ></button>
+            </div>
+
+            <button
+              class="btn btn-secondary btn-sm sound-btn"
+              id="soundToggleBtn"
+              type="button"
+              aria-pressed="false"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path class="sound-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <line class="sound-mute" x1="22" y1="9" x2="16" y2="15"></line>
+                <line class="sound-mute" x1="16" y1="9" x2="22" y2="15"></line>
+              </svg>
+              <span id="soundToggleLabel">صدای کلیک خاموش</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <h2>نصب ArchEasy گام به گام</h2>
+            <p class="section-lead">
+              از دستور یک‌خطی استفاده کنید، فایل اجرایی <code>.tar.gz</code> یا کد منبع را دانلود کنید یا راهنمای پنج‌گامی زیر را دنبال کنید.
+            </p>
+          </div>
+
+          <div class="direct-downloads">
+            <a
+              class="btn btn-primary btn-sm"
+              href="https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz"
+            >
+              Binary ‎.tar.gz (v0.1.2)
+            </a>
+            <a
+              class="btn btn-secondary btn-sm"
+              href="https://github.com/danny19862025/ArchEasy/archive/refs/heads/main.tar.gz"
+            >
+              کد منبع ‎.tar.gz
+            </a>
+            <a
+              class="btn btn-ghost btn-sm"
+              href="https://github.com/danny19862025/ArchEasy/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              نسخه‌ها و SHA-256 ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="step-grid">
+          <article class="card step-card">
+            <div class="step-head">
+              <span class="step-num">1</span>
+              <h3>نیازمندی‌ها را بررسی کنید</h3>
+            </div>
+            <ul class="step-checklist">
+              <li>Arch Linux (یا مبتنی بر Arch) با دسکتاپ گرافیکی</li>
+              <li>GTK4 4.10+ and Libadwaita 1.2+</li>
+              <li>یک ترمینال پشتیبانی‌شده: Ghostty، foot، Alacritty، WezTerm، Konsole، Kitty، GNOME Terminal، Xfce Terminal یا xterm</li>
+              <li>دسترسی <code>sudo</code> و آینه‌های سالم Pacman</li>
+            </ul>
+          </article>
+
+          <article class="card step-card">
+            <div class="step-head">
+              <span class="step-num">2</span>
+              <h3>به‌روزرسانی و نصب وابستگی‌ها</h3>
+            </div>
+            <div class="code-block">
+              <button class="copy-btn" type="button">کپی</button>
+              <pre>sudo pacman -Syu --needed gtk4 libadwaita curl python polkit sudo git base-devel</pre>
+            </div>
+            <p class="step-text"><code>git</code> و <code>base-devel</code> برای ساخت از کد منبع لازم‌اند (گزینه‌های A و C).</p>
+          </article>
+        </div>
+
+        <article class="card step-card step-card-wide">
+          <div class="step-head">
+            <span class="step-num">3</span>
+            <h3>یک روش نصب انتخاب کنید</h3>
+          </div>
+
+          <div class="install-box">
+            <div class="install-tabs" role="tablist" aria-label="روش‌های نصب">
+              <button class="install-tab active" type="button" role="tab" aria-selected="true" data-install-tab="easy">
+                نصب یک‌خطی
+              </button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="pkgbuild">
+                A · بستهٔ Arch
+              </button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="binary">
+                B · دستی با ‎.tar.gz
+              </button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="cargo">
+                C · ساخت از کد منبع
+              </button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="manage">
+                به‌روزرسانی و حذف
+              </button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="docs">
+                نیازمندی‌ها و راهنماها
+              </button>
+            </div>
+
+            <div class="install-body">
+              <div class="install-panel active" data-install-panel="easy" role="tabpanel">
+                <p class="install-note">
+                  این یک دستور را در ترمینال Arch Linux بچسبانید. فایل <code>.tar.gz</code> و <code>.sha256</code> نسخهٔ v0.1.2 را دانلود و بررسی می‌کند، <code>archeasy</code> را در <code>~/.local/bin</code> نصب و آیکون منو را اضافه می‌کند.
+                </p>
+                <div class="code-block">
+                  <button class="copy-btn" type="button">کپی</button>
+                  <pre>curl -fLO https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz \
+  &amp;&amp; curl -fLO https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz.sha256 \
+  &amp;&amp; sha256sum -c archeasy-0.1.2-x86_64-linux.tar.gz.sha256 \
+  &amp;&amp; tar -xzf archeasy-0.1.2-x86_64-linux.tar.gz \
+  &amp;&amp; install -Dm755 archeasy-0.1.2-x86_64-linux/archeasy "$HOME/.local/bin/archeasy" \
+  &amp;&amp; bash archeasy-0.1.2-x86_64-linux/scripts/install-desktop.sh</pre>
+                </div>
+                <div class="install-foot">
+                  <span>مطمئن شوید <code>~/.local/bin</code> در <code>PATH</code> است، سپس ArchEasy را از منوی برنامه‌ها باز کنید</span>
+                  <a class="inline-link" href="https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz">دانلود ‎.tar.gz ↓</a>
+                </div>
+              </div>
+
+              <div class="install-panel" data-install-panel="pkgbuild" role="tabpanel">
+                <p class="install-note">پیشنهادی — با Pacman نصب می‌شود تا به‌روزرسانی و حذف تمیز بماند و همیشه آخرین کد ساخته شود.</p>
+                <ol class="step-list">
+                  <li>
+                    <p>کد منبع را دانلود کنید</p>
+                    <div class="code-block"><button class="copy-btn" type="button">کپی</button><pre>git clone https://github.com/danny19862025/ArchEasy.git</pre></div>
+                  </li>
+                  <li>
+                    <p>دستورساخت را در پوشهٔ جدای خودش کپی کنید</p>
+                    <div class="code-block"><button class="copy-btn" type="button">کپی</button><pre>mkdir -p ~/archeasy-package
+cp ArchEasy/scripts/PKGBUILD ~/archeasy-package/
+cd ~/archeasy-package</pre></div>
+                  </li>
+                  <li>
+                    <p>بسازید و نصب کنید — Pacman تأیید می‌خواهد و وابستگی‌های کم را نصب می‌کند</p>
+                    <div class="code-block"><button class="copy-btn" type="button">کپی</button><pre>makepkg -si</pre></div>
+                    <p class="step-text">هنگام ساخت، آزمون‌ها هم اجرا می‌شوند و چند ابزار اضافه می‌گیرند. برای رد کردن، از <code>makepkg -si --nocheck</code> استفاده کنید.</p>
+                  </li>
+                </ol>
+                <div class="install-foot">
+                  <span>فایل اجرایی، میان‌بر منو، آیکون و مجوزها را نصب می‌کند (هنوز در AUR نیست)</span>
+                  <a class="inline-link" href="https://github.com/danny19862025/ArchEasy/blob/main/scripts/PKGBUILD" target="_blank" rel="noopener noreferrer">دیدن scripts/PKGBUILD ←</a>
+                </div>
+              </div>
+
+              <div class="install-panel" data-install-panel="binary" role="tabpanel">
+                <p class="install-note">سریع‌ترین نصب دستی بدون کامپایل. شامل آخرین نسخهٔ منتشرشده است؛ افزوده‌های تازه‌تر گزینهٔ A یا C می‌خواهند.</p>
+                <ol class="step-list">
+                  <li>
+                    <p>آرشیو و checksum آن را دانلود کنید</p>
+                    <div class="code-block"><button class="copy-btn" type="button">کپی</button><pre>cd ~/Downloads
+curl -LO https://github.com/danny19862025/ArchEasy/releases/download/v0.1.2/archeasy-0.1.2-x86_64-linux.tar.gz
+curl -LO https://github.com/danny19862025/ArchEasy/releases/download/v0.1.2/archeasy-0.1.2-x86_64-linux.tar.gz.sha256</pre></div>
+                  </li>
+                  <li>
+                    <p>دانلود را بررسی کنید — باید <code>OK</code> چاپ شود</p>
+                    <div class="code-block"><button class="copy-btn" type="button">کپی</button><pre>sha256sum -c archeasy-0.1.2-x86_64-linux.tar.gz.sha256</pre></div>
+                  </li>
+                  <li>
+                    <p>بازش کنید و برنامه و میان‌بر را نصب کنید</p>
+                    <div class="code-block"><button class="copy-btn" type="button">کپی</button><pre>tar -xzf archeasy-0.1.2-x86_64-linux.tar.gz
+cd archeasy-0.1.2-x86_64-linux
+install -Dm755 archeasy "$HOME/.local/bin/archeasy"
+bash scripts/install-desktop.sh</pre></div>
+                  </li>
+                  <li>
+                    <p>اگر <code>archeasy</code> پیام «command not found» داد، <code>~/.local/bin</code> را به <code>PATH</code> اضافه کنید و دوباره وارد شوید</p>
+                    <div class="code-block"><button class="copy-btn" type="button">کپی</button><pre>fish_add_path ~/.local/bin                                      # Fish
+echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.bashrc       # Bash</pre></div>
+                  </li>
+                </ol>
+                <div class="install-foot">
+                  <span>ساخته‌شده روی Arch برای Arch · ‏GTK4 و Libadwaita همراهش نیست</span>
+                  <a class="inline-link" href="https://github.com/danny19862025/ArchEasy/releases/latest" target="_blank" rel="noopener noreferrer">نسخه‌های GitHub ←</a>
+                </div>
+              </div>
+
+              <div class="install-panel" data-install-panel="cargo" role="tabpanel">
+                <p class="install-note">برای توسعه‌دهندگانی که آخرین کد را مستقیم با Rust و Cargo می‌سازند.</p>
+                <ol class="step-list">
+                  <li>
+                    <p>نصب Rust</p>
+                    <div class="code-block"><button class="copy-btn" type="button">کپی</button><pre>sudo pacman -S --needed rust</pre></div>
+                  </li>
+                  <li>
+                    <p>دانلود، ساخت و نصب فایل اجرایی و میان‌بر</p>
+                    <div class="code-block"><button class="copy-btn" type="button">کپی</button><pre>git clone https://github.com/danny19862025/ArchEasy.git
+cd ArchEasy
+cargo install --path . --locked
+bash scripts/install-desktop.sh</pre></div>
+                  </li>
+                  <li>
+                    <p>اگر <code>archeasy</code> پیام «command not found» داد، <code>~/.cargo/bin</code> را به <code>PATH</code> اضافه کنید و دوباره وارد شوید</p>
+                    <div class="code-block"><button class="copy-btn" type="button">کپی</button><pre>fish_add_path ~/.cargo/bin                                      # Fish
+echo 'export PATH="$HOME/.cargo/bin:$PATH"' &gt;&gt; ~/.bashrc       # Bash</pre></div>
+                  </li>
+                </ol>
+                <div class="install-foot">
+                  <span>میان‌بر و آیکون در <code>~/.local/share</code> نصب می‌شوند</span>
+                  <a class="inline-link" href="https://github.com/danny19862025/ArchEasy/blob/main/docs/development.md" target="_blank" rel="noopener noreferrer">راهنمای توسعه و ساخت ←</a>
+                </div>
+              </div>
+
+              <div class="install-panel" data-install-panel="manage" role="tabpanel">
+                <div class="req-docs-grid">
+                  <div class="req-box">
+                    <h4>به‌روزرسانی</h4>
+                    <ul>
+                      <li>گزینهٔ A: در <code>~/archeasy-package</code> دوباره <code>makepkg -si</code> را اجرا کنید تا کد تازه بیاید</li>
+                      <li>گزینهٔ B: همان گزینهٔ B را با آرشیو نسخهٔ جدیدتر تکرار کنید</li>
+                      <li>گزینهٔ C: در <code>ArchEasy</code> اجرا کنید: <code>git pull &amp;&amp; cargo install --path . --locked --force</code></li>
+                      <li>در برنامه، About → Check for updates را باز کنید تا ببینید نسخهٔ تازه‌ای هست یا نه</li>
+                    </ul>
+                  </div>
+                  <div class="req-box">
+                    <h4>حذف</h4>
+                    <div class="code-block"><button class="copy-btn" type="button">کپی</button><pre># Option A
+sudo pacman -R archeasy-git
+
+# Options B and C
+rm -f ~/.local/bin/archeasy ~/.cargo/bin/archeasy
+rm -f ~/.local/share/applications/archeasy.desktop \
+      ~/.local/share/icons/hicolor/scalable/apps/archeasy.svg</pre></div>
+                    <p class="step-text">تنظیمات در <code>~/.config/archeasy</code> است؛ برای حذف کامل آن را هم پاک کنید.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="install-panel" data-install-panel="docs" role="tabpanel">
+                <div class="req-docs-grid">
+                  <div class="req-box">
+                    <h4>نیازمندی‌های سیستم</h4>
+                    <ul>
+                      <li>دسکتاپ Arch Linux ‏(x86_64 یا ساخت از منبع روی aarch64)</li>
+                      <li>GTK4 4.10+ and Libadwaita 1.2+</li>
+                      <li><code>pacman</code>، <code>curl</code>، <code>polkit</code> و یک ترمینال پشتیبانی‌شده (Ghostty، foot، Alacritty، WezTerm، Konsole، Kitty، GNOME Terminal، Xfce Terminal، xterm)</li>
+                      <li>Setup ArchEasy را در برنامه اجرا کنید تا Flatpak، Flathub و <code>paru</code> آماده شوند</li>
+                    </ul>
+                  </div>
+                  <div class="docs-links-box">
+                    <h4>راهنماهای مستندات</h4>
+                    <div class="mini-guides-grid">
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/workbench.md" target="_blank" rel="noopener noreferrer">میز کار ↗</a>
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/system-management.md" target="_blank" rel="noopener noreferrer">به‌روزرسانی سیستم ↗</a>
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/gaming.md" target="_blank" rel="noopener noreferrer">آماده‌سازی بازی ↗</a>
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/developer-tools.md" target="_blank" rel="noopener noreferrer">ابزار توسعه‌دهنده ↗</a>
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/github-releases.md" target="_blank" rel="noopener noreferrer">نسخه‌ها در GitHub ↗</a>
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/configs.md" target="_blank" rel="noopener noreferrer">پیکربندی و طرح‌ها ↗</a>
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/backups.md" target="_blank" rel="noopener noreferrer">پشتیبان و خروجی ↗</a>
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/ask-ai.md" target="_blank" rel="noopener noreferrer">پرسش از AI ↗</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="step-grid step-grid-bottom">
+          <article class="card step-card">
+            <div class="step-head">
+              <span class="step-num">4</span>
+              <h3>اجرای ArchEasy</h3>
+            </div>
+            <p class="step-text">ArchEasy را از منوی برنامه‌ها باز کنید یا اجرا کنید:</p>
+            <div class="code-block"><button class="copy-btn" type="button">کپی</button><pre>archeasy</pre></div>
+          </article>
+
+          <article class="card step-card">
+            <div class="step-head">
+              <span class="step-num">5</span>
+              <h3>راه‌اندازی بار اول</h3>
+            </div>
+            <p class="step-text">
+              در نوار بالا Setup ArchEasy را بزنید. سیستم را ارتقا می‌دهد، Flatpak، ابزار ساخت و Python را نصب می‌کند، پس از بازبینی PKGBUILD توسط شما <code>paru</code> را برای AUR می‌سازد و Flathub را اضافه می‌کند.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="more-apps">
+      <div class="container">
+        <div class="section-head">
+          <h2>ابزارهای متن‌باز دیگری که می‌سازم</h2>
+          <p class="section-lead">
+            برنامه‌های رایگان و متن‌باز با وب‌سایت خودشان؛ اول ابزارهای لینوکسی که با ArchEasy جورند.
+          </p>
+        </div>
+
+        <div class="dma-group">
+          <div class="dma-group-head">
+            <h3 class="dma-group-label">همراهان لینوکس و GTK 4</h3>
+            <span class="dma-group-sub">برنامه‌های بومی Rust و GTK 4 و پیکربندی‌های لینوکس، ساخته‌شده به همین روش</span>
+          </div>
+          <div class="dma-grid dma-grid-four">
+            <article class="card dma-card is-related">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.35-4.35" /></svg>
+                </div>
+                <span class="meta-label">همراه</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/spotlight/" target="_blank" rel="noopener noreferrer">Spotlight</a></h4>
+                <p>لانچر بومی لینوکس با Rust و GTK 4 برای برنامه، فایل، محاسبه، سنجاق کلیپ‌بورد و هوش مصنوعی محلی با یک میان‌بر.</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/spotlight" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">وب‌سایت ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card is-related">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5" /><line x1="12" y1="19" x2="20" y2="19" /></svg>
+                </div>
+                <span class="meta-label">همراه</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/dotfiles/" target="_blank" rel="noopener noreferrer">NixOS و Dotfiles</a></h4>
+                <p>پیکربندی اعلانی NixOS Flakes، Home Manager، دسکتاپ Hyprland و GNOME، پشتیبان خودکار و آزمایشگاه خانگی k3s.</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">NixOS · Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/dotfiles" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">وب‌سایت ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card is-related">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" /><path d="M12 3v6" /><path d="M19.8 16.5l-5.2-3" /><path d="M4.2 16.5l5.2-3" /></svg>
+                </div>
+                <span class="meta-label">همراه</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/FileWheel/" target="_blank" rel="noopener noreferrer">FileWheel</a></h4>
+                <p>مبدل دایره‌ای و چرخ ابزار بومی با Rust و GTK 4 برای تصویر، صدا، ویدیو، سند و آرشیو؛ با کشیدن و رها کردن.</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Linux · Windows</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">وب‌سایت ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card is-related">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><polyline points="7 13 10 10 7 7" /><line x1="12" y1="15" x2="17" y2="15" /></svg>
+                </div>
+                <span class="meta-label">همراه</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/fastfetch-studio/" target="_blank" rel="noopener noreferrer">Fastfetch Studio</a></h4>
+                <p>استودیوی یک‌کلیکی Fastfetch با پیش‌نمایش زندهٔ PTY، ‏5 بستهٔ جامعه، بارگذاری و تغییر اندازهٔ لوگوی PNG/SVG و پشتیبان.</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/fastfetch-studio" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">وب‌سایت ↗</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="dma-group">
+          <div class="dma-group-head">
+            <h3 class="dma-group-label">برنامه‌ها و وب‌سایت‌های دیگر</h3>
+            <span class="dma-group-sub">ویجت دسکتاپ، ابزار فایل و برنامه‌های ویندوز و لینوکس</span>
+          </div>
+          <div class="dma-grid">
+            <article class="card dma-card">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+                </div>
+                <span class="meta-label">فایل‌ها</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/orbit-file-manager/" target="_blank" rel="noopener noreferrer">Orbit File Manager</a></h4>
+                <p>مدیر فایل با زبانه، چند نما، جستجوی تقریبی فوری، پیش‌نمایش سریع، پوسته و پوشهٔ قفل‌شده.</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Windows · Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/orbit-file-manager" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">وب‌سایت ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4" /></svg>
+                </div>
+                <span class="meta-label">پایش سیستم</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/prism-monitor/" target="_blank" rel="noopener noreferrer">Prism Monitor</a></h4>
+                <p>ویجت آرام و همیشه‌رو برای FPS بازی، دمای CPU و GPU، سرعت فن و باتری بلوتوث.</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Windows · Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/prism-monitor" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">وب‌سایت ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16" /><path d="M5.5 9h1" /><path d="M5.5 13h1" /></svg>
+                </div>
+                <span class="meta-label">نوار کناری</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/sidestage/" target="_blank" rel="noopener noreferrer">Sidestage</a></h4>
+                <p>برنامه‌های محبوب و پیش‌نمایش پنجره‌های کوچک‌شده در یک نوار کنار صفحه، با الهام از Stage Manager.</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Windows · Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/sidestage" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">وب‌سایت ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M8 4v2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V4" /></svg>
+                </div>
+                <span class="meta-label">ناچ</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/easy-notch/" target="_blank" rel="noopener noreferrer">Easy Notch</a></h4>
+                <p>ناچ دسکتاپ برای ساعت، آب‌وهوا، پخش موسیقی، تایمر تمرکز، یادداشت، کلیپ‌بورد و میکسر صدای هر برنامه.</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Windows · Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">وب‌سایت ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                </div>
+                <span class="meta-label">ساعت</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/still-clock/" target="_blank" rel="noopener noreferrer">Still</a></h4>
+                <p>ویجت ساعت دسکتاپ، آرام و قابل تنظیم، با 16 طرح، بدون ارسال داده و بدون دسترسی مدیر.</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Windows · Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/still-clock" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">وب‌سایت ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card dma-card-all">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+                </div>
+                <span class="meta-label">@danny19862025</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">همهٔ پروژه‌ها در GitHub</a></h4>
+                <p>همهٔ مخزن‌ها، نسخه‌ها و آزمایش‌های متن‌باز را مستقیم در GitHub ببینید.</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">متن‌باز</span>
+                <div class="dma-links">
+                  <span class="dma-visit" aria-hidden="true">مرور ↗</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>ساختهٔ Danny Rudd · مجوز MIT · بدون وابستگی به Arch Linux</span>
+      <div class="footer-links">
+        <a href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">مخزن</a>
+        <a href="https://github.com/danny19862025/ArchEasy/releases" target="_blank" rel="noopener noreferrer">نسخه‌ها</a>
+        <a href="https://github.com/danny19862025/ArchEasy/issues" target="_blank" rel="noopener noreferrer">گزارش مشکل</a>
+        <a href="https://github.com/danny19862025/ArchEasy/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">مجوز</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox-modal" id="lightboxModal" hidden aria-modal="true" role="dialog" aria-label="پیش‌نمایش تصویر">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <figure class="lightbox-figure">
+      <button class="lightbox-close" id="lightboxCloseBtn" type="button" aria-label="بستن پیش‌نمایش">&times;</button>
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script type="application/json" id="js-text">{
+ "Click sound on": "صدای کلیک روشن",
+ "Click sound off": "صدای کلیک خاموش",
+ "Package Centre": "مرکز بسته",
+ "Unified four-source query": "جستجوی یکپارچه در چهار منبع",
+ "Software made simple for Arch Linux.": "نرم‌افزار ساده برای Arch Linux.",
+ "Search Pacman, AUR, Flatpak, and GitHub together in one native Rust and GTK4 desktop app. Queue packages across sources and run reviewed installs in your real terminal.": "Pacman، AUR، Flatpak و GitHub را در یک برنامهٔ بومی Rust و GTK4 با هم جستجو کنید. بسته‌ها را از چند منبع در صف بگذارید و نصب بازبینی‌شده را در ترمینال واقعی خودتان اجرا کنید.",
+ "Sources": "منابع",
+ "Fastfetch": "Fastfetch",
+ "Runtime": "محیط اجرا",
+ "Inspect sources": "دیدن منابع",
+ "Pacman official": "Pacman رسمی",
+ "Searches locally synced Arch repositories and installs through reviewed sudo pacman -Syu --needed.": "مخزن‌های همگام‌شدهٔ Arch را محلی جستجو و با sudo pacman ‎-Syu ‎--needed پس از بازبینی نصب می‌کند.",
+ "AUR via paru or yay": "AUR با paru یا yay",
+ "Queries the online AUR RPC API and builds with full PKGBUILD inspection inside your terminal.": "از API آنلاین AUR می‌پرسد و با بازبینی کامل PKGBUILD در ترمینال شما می‌سازد.",
+ "Flatpak & Flathub": "Flatpak و Flathub",
+ "Browses AppStream catalogs and lets you toggle per-user sandbox permissions visually.": "کاتالوگ AppStream را مرور می‌کند و مجوزهای هر کاربر را دیداری روشن و خاموش می‌کند.",
+ "GitHub & task search": "GitHub و جستجوی کار",
+ "Matches plain task queries like \"video editor like Premiere\" without AI calls and verifies SHA-256 releases.": "درخواست‌های ساده مثل \"video editor like Premiere\" را بدون هوش مصنوعی پیدا و نسخه‌ها را با SHA-256 بررسی می‌کند.",
+ "System Sidebar": "نوار کناری سیستم",
+ "Diagnostics & updates": "تشخیص و به‌روزرسانی",
+ "One sidebar for your entire Arch desktop.": "یک نوار کناری برای کل دسکتاپ Arch شما.",
+ "Every workbench module separates read-only hardware diagnostics, reviewed package updates, and guided manual recovery so nothing happens behind your back.": "هر ماژول میز کار، تشخیص فقط‌خواندنی سخت‌افزار، به‌روزرسانی بازبینی‌شده و بازیابی دستی راهنمایی‌شده را جدا می‌کند تا چیزی پنهانی رخ ندهد.",
+ "Modules": "ماژول",
+ "Check": "بررسی",
+ "Auth": "مجوز",
+ "Explore workbench": "دیدن میز کار",
+ "Reviewed updates": "به‌روزرسانی بازبینی‌شده",
+ "Runs pre-flight lock and space checks, fresh checkupdates previews, and optional snapshots before upgrading.": "پیش از ارتقا قفل و فضا را بررسی می‌کند، پیش‌نمایش تازهٔ checkupdates می‌دهد و در صورت تمایل snapshot می‌گیرد.",
+ "Live telemetry": "پایش زنده",
+ "Displays CPU, memory, GPU, swap, disk health, and failed systemd units in read-only views.": "CPU، حافظه، GPU، swap، سلامت دیسک و واحدهای ناموفق systemd را فقط‌خواندنی نشان می‌دهد.",
+ "Driver & kernel check": "بررسی درایور و کرنل",
+ "Detects linux, zen, lts, and hardened kernels plus matching DKMS headers without blind edits.": "کرنل‌های linux، zen، lts و hardened و هدرهای DKMS متناظر را بدون ویرایش کورکورانه شناسایی می‌کند.",
+ "AppCleaner & rescue": "AppCleaner و نجات",
+ "Scans leftover app folders into desktop Trash and keeps disk or boot recovery guided and manual.": "پوشه‌های باقی‌مانده را به سطل زباله می‌برد و بازیابی دیسک یا بوت را راهنمایی‌شده و دستی نگه می‌دارد.",
+ "Config Gallery": "گالری پیکربندی",
+ "164 commit-pinned layouts": "164 چیدمان با کامیت ثابت",
+ "Live-previewed on your real machine.": "پیش‌نمایش زنده روی دستگاه واقعی شما.",
+ "Browse Danny’s 2 built-in presets and 162 commit-pinned community layouts from ten sources. Preview real ANSI escape output, swap logos, and apply in one click with undo.": "2 طرح داخلی Danny و 162 چیدمان جامعه از ده منبع با کامیت ثابت را ببینید. خروجی واقعی ANSI را پیش‌نمایش کنید، لوگو را عوض و با یک کلیک اعمال کنید؛ با امکان بازگشت.",
+ "Configs": "پیکربندی",
+ "Images": "تصاویر",
+ "Open Fastfetch gallery": "باز کردن گالری Fastfetch",
+ "Live ANSI previews": "پیش‌نمایش زندهٔ ANSI",
+ "Renders your real machine fastfetch output with 16, 256, and 24-bit colour escapes, 4 cards at a time.": "خروجی واقعی fastfetch دستگاه شما را با رنگ 16، 256 و 24 بیتی نشان می‌دهد، هر بار 4 کارت.",
+ "One-click undo": "بازگشت با یک کلیک",
+ "Backs up ~/.config/fastfetch/config.jsonc automatically with an Undo toast and Restore action.": "از ‎~/.config/fastfetch/config.jsonc خودکار پشتیبان می‌گیرد، با پیام Undo و گزینهٔ Restore.",
+ "Commit-pinned": "کامیت ثابت",
+ "Pinned to exact commit SHAs; Git LFS logo assets are SHA-256 checked and paths rewritten cleanly.": "روی SHA دقیق کامیت ثابت است؛ فایل لوگوی Git LFS با SHA-256 بررسی و مسیرها تمیز بازنویسی می‌شوند.",
+ "Kitty image logos": "لوگوی تصویری Kitty",
+ "Renders custom PNG/SVG logo previews alongside output for Kitty, Ghostty, WezTerm, and Konsole.": "پیش‌نمایش لوگوی PNG/SVG دلخواه را کنار خروجی در Kitty، Ghostty، WezTerm و Konsole نشان می‌دهد.",
+ "Setup Presets": "طرح‌های آماده‌سازی",
+ "Gaming & Developer kits": "بسته‌های بازی و توسعه",
+ "Curated stacks with live terminal logs.": "مجموعه‌های گزیده با لاگ زندهٔ ترمینال.",
+ "Prepare an x86_64 Arch desktop for gaming or software development with matching 64/32-bit Vulkan libraries, container runtimes, and interactive log streaming.": "دسکتاپ Arch ‏x86_64 را با کتابخانه‌های Vulkan ‏64/32 بیتی، محیط کانتینر و لاگ تعاملی برای بازی یا توسعه آماده کنید.",
+ "Dev kits": "بستهٔ توسعه",
+ "Vulkan": "Vulkan",
+ "Shells": "پوسته‌ها",
+ "View install guide": "دیدن راهنمای نصب",
+ "Gaming & Creator": "بازی و تولید محتوا",
+ "Installs Steam, Heroic, Lutris, MangoHud, GameMode, and multilib Vulkan drivers with explicit approval.": "Steam، Heroic، Lutris، MangoHud، GameMode و درایورهای Vulkan ‏multilib را با تأیید صریح نصب می‌کند.",
+ "Developer presets": "طرح‌های توسعه",
+ "Provides Basic, Full Stack, Linux App, and AI Developer toolkits with environment version checks.": "مجموعه‌های Basic، Full Stack، Linux App و AI Developer با بررسی نسخهٔ محیط.",
+ "Retry incomplete": "تکرار ناتمام‌ها",
+ "Cancel mid-stage safely or retry only incomplete tools after an interrupted installation run.": "در میانهٔ کار با خیال راحت لغو کنید یا پس از قطع نصب فقط ابزارهای ناتمام را تکرار کنید.",
+ "Ask AI suggestions": "پیشنهادهای Ask AI",
+ "Optional ChatGPT, Gemini, or Claude suggestions stay read-only and are never auto-executed.": "پیشنهاد اختیاری ChatGPT، Gemini یا Claude فقط‌خواندنی است و هرگز خودکار اجرا نمی‌شود.",
+ "Backup & Rollback": "پشتیبان و بازگشت",
+ "Restic, diffs & Trash": "Restic، تفاوت‌ها و سطل زباله",
+ "Approachable, never a black box.": "آسان، نه جعبهٔ سیاه.",
+ "Pair Timeshift or Snapper filesystem snapshots with encrypted Restic file backups, Config Timeline diffs, and portable setup-my-pc.sh exports.": "snapshotهای Timeshift یا Snapper را با پشتیبان رمزشدهٔ Restic، تفاوت‌های Config Timeline و خروجی setup-my-pc.sh کنار هم داشته باشید.",
+ "Engine": "موتور",
+ "License": "مجوز",
+ "Read safety model": "خواندن مدل ایمنی",
+ "Snapshots & Restic": "Snapshot و Restic",
+ "Inspect Timeshift or Snapper providers and create encrypted Restic backups to local-mounted storage.": "Timeshift یا Snapper را بررسی کنید و پشتیبان رمزشدهٔ Restic روی حافظهٔ متصل محلی بسازید.",
+ "Config Timeline": "Config Timeline",
+ "Preview exact dry-run diffs, validate Fish syntax before saving, and roll back dated config versions.": "تفاوت دقیق را پیش‌نمایش کنید، نحو Fish را پیش از ذخیره بسنجید و به نسخه‌های تاریخ‌دار برگردید.",
+ "Portable exports": "خروجی قابل‌حمل",
+ "Export full setup archives to ZIP or Google Drive, or generate a portable setup-my-pc.sh script.": "آرشیو کامل را به ZIP یا Google Drive بفرستید یا اسکریپت setup-my-pc.sh بسازید.",
+ "Safe Trash cleanup": "پاک‌سازی امن با سطل زباله",
+ "AppCleaner and orphan checks move selected leftover folders to desktop Trash rather than rm -rf.": "AppCleaner و بررسی بسته‌های بی‌استفاده، پوشه‌های انتخابی را به‌جای rm ‎-rf به سطل زباله می‌برند.",
+ "Copied": "کپی شد",
+ "Select & copy": "انتخاب و کپی",
+ "Downloads, verifies SHA-256, extracts, and installs the desktop launcher": "دانلود، بررسی SHA-256، باز کردن و نصب میان‌بر دسکتاپ",
+ "Clones source, builds the release binary with Cargo, and registers the launcher": "کد را کلون، با Cargo می‌سازد و میان‌بر را ثبت می‌کند",
+ "Builds and installs a native Arch Linux package managed by Pacman": "بستهٔ بومی Arch Linux را می‌سازد و نصب می‌کند؛ مدیریت با Pacman",
+ "Non-linear video editor (KDE)": "ویرایشگر غیرخطی ویدیو (KDE)",
+ "Cross-platform video editor": "ویرایشگر ویدیوی چندسکویی",
+ "Professional editing & colour grading": "تدوین و اصلاح رنگ حرفه‌ای",
+ "Valve digital storefront & Proton runtime": "فروشگاه Valve و محیط Proton",
+ "Epic, GOG & Amazon launcher": "لانچر Epic، GOG و Amazon",
+ "Vulkan & OpenGL performance overlay": "نمایش کارایی Vulkan و OpenGL",
+ "GPU-accelerated native terminal": "ترمینال بومی با شتاب GPU",
+ "Minimal, fast shell prompt": "پرامپت ساده و سریع شل",
+ "Root PKGBUILD & verified release": "PKGBUILD اصلی و نسخهٔ تأییدشده",
+ "ArchEasy Software Centre with integrated workbench sidebar and multi-source search": "مرکز نرم‌افزار ArchEasy با نوار کناری میز کار و جستجوی چندمنبعی",
+ "Software Centre — unified Pacman, AUR, Flatpak, and GitHub search with the always-visible workbench sidebar": "مرکز نرم‌افزار — جستجوی یکپارچهٔ Pacman، AUR، Flatpak و GitHub با نوار کناری همیشه‌پیدای میز کار",
+ "ArchEasy Configs page with built-in presets, dry-run preview, and backup controls": "صفحهٔ Configs در ArchEasy با طرح‌های داخلی، پیش‌نمایش آزمایشی و پشتیبان",
+ "Configs & Presets — preview changes before applying, back up to ZIP or Google Drive, and browse Config Timeline diffs": "پیکربندی و طرح‌ها — پیش از اعمال تغییرات را ببینید، به ZIP یا Google Drive پشتیبان بگیرید و تفاوت‌های Config Timeline را مرور کنید",
+ "ArchEasy Installed tab showing source breakdown for Pacman, AUR, and Flatpak": "زبانهٔ Installed در ArchEasy با تفکیک منابع Pacman، AUR و Flatpak",
+ "Installed Software — source breakdown for Pacman, AUR, and Flatpak with instant filtering and removal": "نرم‌افزار نصب‌شده — تفکیک منابع Pacman، AUR و Flatpak با فیلتر و حذف فوری",
+ "System Updates & Health": "به‌روزرسانی و سلامت سیستم",
+ "Reviewed workflow": "روند بازبینی‌شده",
+ "Inspect live system health metrics and run reviewed official Arch upgrades with pre-flight safety checks, optional snapshots, and persistent logs.": "سلامت سیستم را زنده ببینید و ارتقای رسمی Arch را با بررسی پیش از اجرا، snapshot اختیاری و لاگ ماندگار انجام دهید.",
+ "Pre-flight lock, disk space, and repository checks": "بررسی قفل، فضای دیسک و مخزن‌ها پیش از اجرا",
+ "Fresh checkupdates preview before launching sudo pacman -Syu": "پیش‌نمایش تازهٔ checkupdates پیش از sudo pacman ‎-Syu",
+ "Optional Timeshift or Snapper snapshot before upgrading": "snapshot اختیاری Timeshift یا Snapper پیش از ارتقا",
+ "Follows up with paru or yay (-Sua) for AUR packages": "سپس paru یا yay ‏(‎-Sua) برای بسته‌های AUR",
+ "Separate Flatpak update workflow & persistent private logs": "روند جدای به‌روزرسانی Flatpak و لاگ خصوصی ماندگار",
+ "Live CPU, memory, GPU, swap, disk, and failed-unit viewers": "نمای زندهٔ CPU، حافظه، GPU، swap، دیسک و واحدهای ناموفق",
+ "Read System Management Guide": "خواندن راهنمای مدیریت سیستم",
+ "Gaming & Creator Studio": "استودیوی بازی و تولید محتوا",
+ "Reviewed install": "نصب بازبینی‌شده",
+ "Prepare an x86_64 Arch Linux desktop for gaming or content creation with matching 64/32-bit Vulkan libraries, live logs, and graphical polkit auth.": "دسکتاپ Arch Linux ‏x86_64 را با کتابخانه‌های Vulkan ‏64/32 بیتی، لاگ زنده و مجوز گرافیکی polkit برای بازی یا تولید محتوا آماده کنید.",
+ "Steam, Heroic, Lutris, MangoHud, GameMode, and Vulkan tools": "Steam، Heroic، Lutris، MangoHud، GameMode و ابزار Vulkan",
+ "Explicit approval and backup for multilib repository changes": "تأیید صریح و پشتیبان برای تغییر مخزن multilib",
+ "Prefers official Arch packages with approved Flathub fallbacks": "اولویت با بسته‌های رسمی Arch و جایگزین تأییدشده از Flathub",
+ "Creator Studio for video, audio, 3D, and streaming workflows": "Creator Studio برای ویدیو، صدا، سه‌بعدی و استریم",
+ "Stage cancellation, retry incomplete tools, and summary reports": "لغو مرحله، تکرار ابزار ناتمام و گزارش خلاصه",
+ "No third-party repos or hidden AUR helpers added automatically": "هیچ مخزن جانبی یا ابزار AUR پنهانی خودکار اضافه نمی‌شود",
+ "Read Gaming Setup Guide": "خواندن راهنمای بازی",
+ "Developer Tools": "ابزار توسعه‌دهنده",
+ "Bootstrap languages, editors, containers, databases, Linux GUI toolkits, and AI coding tools with customizable presets and environment checks.": "زبان‌ها، ویرایشگرها، کانتینر، پایگاه داده، ابزار رابط گرافیکی لینوکس و کدنویسی با AI را با طرح‌های قابل تنظیم و بررسی محیط راه بیندازید.",
+ "Presets: Basic, Full Stack, Linux App, and AI Developer": "طرح‌ها: Basic، Full Stack، Linux App و AI Developer",
+ "Environment check reports tool versions and missing deps": "بررسی محیط، نسخهٔ ابزارها و وابستگی‌های کم را گزارش می‌دهد",
+ "Review exact operations and package sources before installing": "پیش از نصب، کارهای دقیق و منبع بسته‌ها را ببینید",
+ "Expandable live logs with interactive prompt response field": "لاگ زندهٔ بازشو با کادر پاسخ تعاملی",
+ "Retry only incomplete tools after an interrupted run": "پس از قطع، فقط ابزارهای ناتمام را تکرار کنید",
+ "Never silently edits shell profiles, user groups, or services": "هرگز پروفایل شل، گروه‌ها یا سرویس‌ها را پنهانی تغییر نمی‌دهد",
+ "Read Developer Tools Guide": "خواندن راهنمای ابزار توسعه",
+ "Backup, Restore & Migration": "پشتیبان، بازیابی و مهاجرت",
+ "Reviewed & guided": "بازبینی و راهنمایی‌شده",
+ "Combine manual filesystem snapshots, encrypted Restic file backups, ZIP/Drive config archives, and portable setup-my-pc.sh exports.": "snapshot دستی فایل‌سیستم، پشتیبان رمزشدهٔ Restic، آرشیو ZIP/Drive و خروجی setup-my-pc.sh را با هم به کار ببرید.",
+ "Filesystem and snapshot provider inspection (Timeshift / Snapper)": "بررسی فایل‌سیستم و ابزار snapshot ‏(Timeshift / Snapper)",
+ "Encrypted Restic file backups to local-mounted repositories": "پشتیبان رمزشدهٔ Restic روی مخزن متصل محلی",
+ "Export my system: generates portable setup-my-pc.sh script": "Export my system: ساخت اسکریپت قابل‌حمل setup-my-pc.sh",
+ "Config Timeline with dated versions and side-by-side diffs": "Config Timeline با نسخه‌های تاریخ‌دار و مقایسهٔ کنار هم",
+ "Automatic Fish syntax validation and transaction rollback": "بررسی خودکار نحو Fish و بازگشت تراکنش",
+ "Root restore and snapshot scheduling stay guided for safety": "بازیابی root و زمان‌بندی snapshot برای ایمنی راهنمایی‌شده می‌ماند",
+ "Read Backups & Recovery Guide": "خواندن راهنمای پشتیبان و بازیابی",
+ "Hardware, Drivers & Laptop": "سخت‌افزار، درایور و لپ‌تاپ",
+ "Read-only + reviewed": "فقط‌خواندنی + بازبینی‌شده",
+ "Inspect your running kernel, GPU PCI devices, NVIDIA DKMS headers, power profiles, and display backlight without blind auto-configuration.": "کرنل فعال، GPUهای PCI، هدرهای NVIDIA DKMS، پروفایل انرژی و نور صفحه را بدون پیکربندی خودکار کورکورانه بررسی کنید.",
+ "Detects linux, linux-zen, linux-lts, and linux-hardened kernels": "شناسایی کرنل‌های linux، linux-zen، linux-lts و linux-hardened",
+ "Inspects GPU PCI info and distinguishes DKMS vs kernel drivers": "بررسی اطلاعات PCI کارت گرافیک و تفکیک درایور DKMS از کرنل",
+ "Verifies matching kernel headers for detected DKMS setups": "تأیید هدرهای متناظر کرنل برای DKMS",
+ "Laptop Optimisation: review existing power profiles & backlight": "بهینه‌سازی لپ‌تاپ: بازبینی پروفایل انرژی و نور صفحه",
+ "Desktop Customisation: GNOME colour preference with revert": "سفارشی‌سازی دسکتاپ: رنگ GNOME با امکان بازگشت",
+ "Direct links to Arch Wiki driver guides; no silent boot edits": "پیوند مستقیم به راهنمای درایور Arch Wiki؛ بدون ویرایش پنهانی بوت",
+ "Read Workbench Capability Matrix": "خواندن جدول توانایی‌های میز کار",
+ "Disk, Network & System Rescue": "دیسک، شبکه و نجات سیستم",
+ "Read-only + guided": "فقط‌خواندنی + راهنمایی‌شده",
+ "Diagnose storage health, network and firewall posture, orphan packages, and Pacman cache bloat while keeping destructive repairs guided and manual.": "سلامت حافظه، وضعیت شبکه و دیوار آتش، بسته‌های بی‌استفاده و کش Pacman را بررسی کنید؛ تعمیرهای مخرب راهنمایی‌شده و دستی می‌مانند.",
+ "Disk Manager & SMART hardware inspection (with smartmontools)": "مدیر دیسک و بررسی سخت‌افزار SMART (با smartmontools)",
+ "Network & Security read-only diagnostics for firewall & SSH": "تشخیص فقط‌خواندنی شبکه و امنیت برای دیوار آتش و SSH",
+ "Find orphan packages (pacman -Qdt) with re-checked removal": "یافتن بسته‌های بی‌استفاده (pacman ‎-Qdt) و حذف با بررسی دوباره",
+ "Clean Pacman cache safely with paccache --remove --keep 3": "پاک‌سازی امن کش Pacman با paccache ‎--remove ‎--keep 3",
+ "AppCleaner scans app caches & moves selected paths to Trash": "AppCleaner کش برنامه‌ها را می‌یابد و مسیرهای انتخابی را به سطل می‌برد",
+ "Boot/disk repair and hibernation remain guided, never risky": "تعمیر بوت/دیسک و خواب عمیق راهنمایی‌شده و بی‌خطر می‌ماند",
+ "Read Workbench & Rescue Guide": "خواندن راهنمای میز کار و نجات",
+ "Danny’s presets": "طرح‌های Danny",
+ "Built-in": "داخلی",
+ "Arch ASCII art paired with kernel, Hyprland, Fish, memory, and disk telemetry.": "هنر ASCII آرچ همراه اطلاعات کرنل، Hyprland، Fish، حافظه و دیسک.",
+ "8 themes": "8 پوسته",
+ "Box-framed Mocha palette from iamanuclearwarhead/fastfetch-configs (plus Tokyo Night, Gruvbox, and Nordic).": "پالت Mocha با قاب از iamanuclearwarhead/fastfetch-configs (به‌علاوهٔ Tokyo Night، Gruvbox و Nordic).",
+ "Git LFS": "Git LFS",
+ "One of 14 image-logo presets (01–14). Downloads its matching PNG via Git LFS with SHA-256 verification and rewrites paths cleanly.": "یکی از 14 طرح با لوگوی تصویری (01–14). فایل PNG را با Git LFS دانلود، با SHA-256 بررسی و مسیرها را تمیز بازنویسی می‌کند.",
+ "8 layouts": "8 چیدمان",
+ "Minimalist layout from LierB/fastfetch alongside small Arch logo, ASCII art, and ASCII cat presets.": "چیدمان ساده از LierB/fastfetch، همراه لوگوی کوچک Arch، هنر ASCII و گربهٔ ASCII.",
+ "Official examples": "نمونه‌های رسمی",
+ "31 upstream": "31 نمونهٔ اصلی",
+ "All 31 upstream fastfetch example configs pinned to an exact commit from fastfetch-cli/fastfetch.": "هر 31 نمونهٔ رسمی fastfetch، ثابت روی یک کامیت دقیق از fastfetch-cli/fastfetch.",
+ "Previews render fastfetch’s real output on your machine, loaded 4 at a time": "پیش‌نمایش‌ها خروجی واقعی fastfetch را روی دستگاه شما نشان می‌دهند، هر بار 4 تا",
+ "Applied {name} → ~/.config/fastfetch/config.jsonc (previous config backed up · Undo ready)": "{name} اعمال شد ← ‎~/.config/fastfetch/config.jsonc (از قبلی پشتیبان گرفته شد · Undo آماده است)",
+ "Restored the fastfetch config from before your last Apply": "پیکربندی fastfetch پیش از آخرین اعمال بازگردانده شد"
+}</script>
+  <script src="../i18n.js"></script>
+  <script src="../app.js?v=2"></script>
+</body>
+</html>

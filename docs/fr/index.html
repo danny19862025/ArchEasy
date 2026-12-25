@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArchEasy — Navigateur de logiciels et atelier système pour Arch Linux</title>
+  <meta
+    name="description"
+    content="ArchEasy est un navigateur de logiciels et atelier système natif en Rust et GTK4 pour Arch Linux. Cherchez à la fois dans Pacman, AUR, Flatpak et GitHub, et gérez mises à jour vérifiées, sauvegardes, configurations Fastfetch et postes de jeu ou de développement."
+  />
+  <meta property="og:title" content="ArchEasy — Les logiciels simplifiés pour Arch Linux" />
+  <meta
+    property="og:description"
+    content="Logithèque et atelier système natifs en Rust et GTK4/Libadwaita pour Arch Linux. Pacman, AUR, Flatpak, versions GitHub, mises à jour vérifiées, sauvegardes chiffrées et 164 configurations Fastfetch avec aperçu réel."
+  />
+  <meta property="og:image" content="https://danny19862025.github.io/ArchEasy/assets/software-centre.png" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#060b11" />
+  <link rel="icon" type="image/svg+xml" href="../assets/archeasy.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="canonical" href="https://danny19862025.github.io/ArchEasy/fr/">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="en" href="https://danny19862025.github.io/ArchEasy/">
+  <link rel="alternate" hreflang="fa" href="https://danny19862025.github.io/ArchEasy/fa/">
+  <link rel="alternate" hreflang="es" href="https://danny19862025.github.io/ArchEasy/es/">
+  <link rel="alternate" hreflang="fr" href="https://danny19862025.github.io/ArchEasy/fr/">
+  <link rel="alternate" hreflang="de" href="https://danny19862025.github.io/ArchEasy/de/">
+  <link rel="alternate" hreflang="pt-BR" href="https://danny19862025.github.io/ArchEasy/pt/">
+  <link rel="alternate" hreflang="ar" href="https://danny19862025.github.io/ArchEasy/ar/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://danny19862025.github.io/ArchEasy/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://danny19862025.github.io/ArchEasy/">
+  <!-- /hreflang -->
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../lang.css" />
+</head>
+<body>
+  <a class="skip-link" href="#overview">Aller au contenu</a>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#overview" aria-label="Accueil d’ArchEasy">
+        <img src="../assets/archeasy.svg" alt="" width="28" height="28" class="brand-mark" />
+        <span class="brand-word">ARCHEASY<sup>v0.1.2</sup></span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Navigation principale">
+        <a href="#interface">Interface</a>
+        <a href="#sources">Sources</a>
+        <a href="#workbench">Atelier</a>
+        <a href="#fastfetch">Fastfetch</a>
+        <a href="#install">Installer</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          class="nav-text-link"
+          href="https://github.com/danny19862025/ArchEasy"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+
+        <a
+          href="https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz"
+          class="header-cta"
+        >
+          <span>Télécharger .tar.gz</span>
+          <svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M0 5h16M12 1l4 4-4 4" />
+          </svg>
+        </a>
+
+        <!-- languages --><details class="lang" translate="no"><summary aria-label="Language: Français"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">Français</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../fa/" lang="fa" hreflang="fa">فارسی</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr" aria-current="true">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details><!-- /languages -->
+
+        <button
+          class="icon-btn nav-menu-btn"
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Ouvrir ou fermer le menu de navigation"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" hidden aria-label="Navigation mobile">
+      <a href="#interface">Interface</a>
+      <a href="#sources">Sources</a>
+      <a href="#workbench">Atelier</a>
+      <a href="#fastfetch">Fastfetch</a>
+      <a href="#install">Installer</a>
+      <a href="#more-apps">Autres applis</a>
+      <a href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="stage" id="overview" aria-label="Vue d’ensemble des modules d’ArchEasy">
+      <div class="bg" aria-hidden="true"></div>
+      <div class="matrix" id="matrix" aria-hidden="true"></div>
+      <canvas id="swarm" aria-hidden="true"></canvas>
+      <div class="noise" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <div class="stage-layout">
+        <section class="visual" id="visual" aria-label="Carte interactive des modules">
+          <div class="orbit-wrap" id="orbitWrap">
+            <svg class="orbit o1" viewBox="0 0 400 400" aria-hidden="true">
+              <circle cx="200" cy="200" r="197" stroke-width="1" />
+            </svg>
+            <svg class="orbit o3" viewBox="0 0 400 400" id="ticks" aria-hidden="true"></svg>
+          </div>
+
+          <div class="hud-br">
+            <div class="stat">
+              <span class="hud-k" id="stLabel1">Sources</span>
+              <span class="hud-v" id="stVal1">4</span>
+            </div>
+            <div class="stat">
+              <span class="hud-k" id="stLabel2">Fastfetch</span>
+              <span class="hud-v" id="stVal2">164</span>
+            </div>
+            <div class="stat">
+              <span class="hud-k" id="stLabel3">Moteur</span>
+              <span class="hud-v" id="stVal3">GTK4</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="content" id="content">
+          <div class="content-inner is-in" id="contentInner">
+            <div class="hero-title-row r" style="--d: 0">
+              <div class="title-num" aria-hidden="true">
+                <span class="tn-digits" id="idx">01</span>
+              </div>
+              <h1 class="hero-name" id="name" translate="no">STORE</h1>
+            </div>
+
+            <p class="hero-tagline r" style="--d: 1" id="tagline">
+              Les logiciels simplifiés pour Arch Linux.
+            </p>
+
+            <div class="brief r" style="--d: 2">
+              <div>
+                <h5><span id="role">Centre de paquets</span><i>/</i><span id="topoShort">Recherche unique dans quatre sources</span></h5>
+                <p id="desc">
+                  Cherchez à la fois dans Pacman, AUR, Flatpak et GitHub depuis une application native en Rust et GTK4. Mettez en file des paquets de plusieurs sources et lancez des installations vérifiées dans votre vrai terminal.
+                </p>
+              </div>
+            </div>
+
+            <div class="abilities r" style="--d: 3" id="abilities"></div>
+
+            <div class="ability-detail r" style="--d: 4" aria-live="polite">
+              <span class="ad-key" id="adKey">1</span>
+              <div>
+                <strong id="adName">Pacman officiel</strong>
+                <span id="adDesc">Cherche dans les dépôts Arch synchronisés et installe après vérification avec sudo pacman -Syu --needed.</span>
+              </div>
+            </div>
+
+            <div class="cta r" style="--d: 5">
+              <span class="deploy-wrap">
+                <a
+                  href="https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz"
+                  class="deploy"
+                >
+                  <span id="deployLabel">Télécharger v0.1.2</span>
+                  <svg viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M0 6h24M19 1l5 5-5 5" />
+                  </svg>
+                </a>
+              </span>
+              <a href="#sources" class="spec-link" id="jumpLink">Voir les sources</a>
+            </div>
+          </div>
+        </section>
+
+        <nav class="module-nav" id="moduleNav" aria-label="Modules d’ArchEasy"></nav>
+      </div>
+
+      <footer class="statusbar">
+        <div class="sb-meta">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Rust · GTK4 / Libadwaita · Arch Linux x86_64 · Sans Electron</span>
+        </div>
+
+        <div class="sb-controls">
+          <a href="#interface" class="sb-explore">Aller à l’interface</a>
+          <div class="sb-count">
+            <button class="sb-arrow" id="prev" type="button" aria-label="Module précédent">
+              <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" /></svg>
+            </button>
+            <span><b id="counter">01</b> / 05</span>
+            <button class="sb-arrow" id="next" type="button" aria-label="Module suivant">
+              <svg viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" /></svg>
+            </button>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <section class="section" id="interface">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <h2>Rapide, discrète et vraiment native</h2>
+            <p class="section-lead">
+              Écrite en Rust avec GTK4 et Libadwaita : répartition animée des sources et barre latérale toujours visible, sans le poids d’Electron.
+            </p>
+          </div>
+
+          <div class="segmented-tabs" role="tablist" aria-label="Captures de l’interface d’ArchEasy">
+            <button class="seg-tab active" type="button" role="tab" aria-selected="true" data-shot="software">
+              Logithèque
+            </button>
+            <button class="seg-tab" type="button" role="tab" aria-selected="false" data-shot="configs">
+              Configurations
+            </button>
+            <button class="seg-tab" type="button" role="tab" aria-selected="false" data-shot="installed">
+              Installés
+            </button>
+          </div>
+        </div>
+
+        <div class="gallery-stage">
+          <div
+            class="gallery-frame"
+            id="showcaseTrigger"
+            role="button"
+            tabindex="0"
+            aria-label="Agrandir la capture choisie"
+          >
+            <img
+              id="showcaseImg"
+              src="../assets/software-centre.png"
+              alt="Logithèque d’ArchEasy avec barre latérale et recherche multisource"
+              width="1200"
+              height="1080"
+            />
+          </div>
+
+          <div class="gallery-caption">
+            <span id="showcaseCaptionText">
+              Logithèque — recherche unique dans Pacman, AUR, Flatpak et GitHub avec la barre latérale toujours visible
+            </span>
+            <span class="caption-hint">Cliquez sur l’image pour l’agrandir</span>
+          </div>
+        </div>
+
+        <div class="cli-card">
+          <div class="cli-head">
+            <div class="cli-tabs" role="tablist" aria-label="Options d’installation rapide en ligne de commande">
+              <button class="cli-tab active" type="button" role="tab" aria-selected="true" data-quick-install="binary">
+                Binaire
+              </button>
+              <button class="cli-tab" type="button" role="tab" aria-selected="false" data-quick-install="cargo">
+                Code source
+              </button>
+              <button class="cli-tab" type="button" role="tab" aria-selected="false" data-quick-install="pkgbuild">
+                PKGBUILD
+              </button>
+            </div>
+            <button class="copy-btn" type="button" id="heroCopyBtn">Copier</button>
+          </div>
+          <pre class="cli-code" id="heroInstallCode"><code>curl -fLO https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz &amp;&amp; curl -fLO https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz.sha256 &amp;&amp; sha256sum -c archeasy-0.1.2-x86_64-linux.tar.gz.sha256 &amp;&amp; tar -xzf archeasy-0.1.2-x86_64-linux.tar.gz &amp;&amp; install -Dm755 archeasy-0.1.2-x86_64-linux/archeasy "$HOME/.local/bin/archeasy" &amp;&amp; bash archeasy-0.1.2-x86_64-linux/scripts/install-desktop.sh</code></pre>
+          <div class="cli-foot">
+            <span id="heroInstallHint">Télécharge, vérifie le SHA-256, extrait et installe le lanceur</span>
+            <a href="https://github.com/danny19862025/ArchEasy/archive/refs/heads/main.tar.gz" class="cli-source-link">
+              Sources .tar.gz
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sources">
+      <div class="container">
+        <div class="section-head">
+          <h2>Quatre écosystèmes Arch Linux dans une barre de recherche</h2>
+          <p class="section-lead">
+            Cherchez par nom de paquet ou par description comme « video editor like Premiere », sans appel à l’IA. Mettez en file des paquets de plusieurs sources et installez-les dans un seul terminal transparent.
+          </p>
+        </div>
+
+        <div class="sources-layout">
+          <div class="sources-list">
+            <article class="source-row">
+              <div class="row-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3 4 20l8-4 8 4-8-17Z" />
+                </svg>
+              </div>
+              <div>
+                <h3>Pacman officiel</h3>
+                <p>Cherche dans les dépôts Arch synchronisés et installe après vérification avec <code>sudo pacman -Syu --needed</code>.</p>
+              </div>
+            </article>
+
+            <article class="source-row">
+              <div class="row-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" />
+                  <path d="M12 12 4 7.5M12 12l8-4.5M12 12v9" />
+                </svg>
+              </div>
+              <div>
+                <h3>AUR via paru ou yay</h3>
+                <p>Interroge l’API en ligne d’AUR et compile avec relecture complète du PKGBUILD dans votre terminal.</p>
+              </div>
+            </article>
+
+            <article class="source-row">
+              <div class="row-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <path d="M3 12h18M12 3v18" />
+                </svg>
+              </div>
+              <div>
+                <h3>Flatpak et Flathub</h3>
+                <p>Parcourt les catalogues AppStream et règle visuellement les permissions par utilisateur.</p>
+              </div>
+            </article>
+
+            <article class="source-row">
+              <div class="row-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg>
+              </div>
+              <div>
+                <h3>Compilations et versions GitHub</h3>
+                <p>Relisez et compilez des PKGBUILD, ou installez AppImages et binaires Linux vérifiés par SHA-256.</p>
+              </div>
+            </article>
+          </div>
+
+          <aside class="panel search-demo-panel" aria-label="Aperçu interactif de la recherche">
+            <div class="panel-bar">
+              <span class="panel-bar-title">Aperçu de la recherche</span>
+              <span class="panel-bar-meta">Aucun appel à l’IA</span>
+            </div>
+            <div class="demo-chips" role="tablist" aria-label="Exemples de recherche">
+              <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-demo-query="video">
+                éditeur vidéo comme Premiere
+              </button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-demo-query="gaming">
+                steam et jeux
+              </button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-demo-query="terminal">
+                terminal ghostty
+              </button>
+            </div>
+            <div class="demo-results" id="demoResults"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workbench">
+      <div class="container">
+        <div class="section-head">
+          <h2>Une barre latérale pour tout votre bureau Arch</h2>
+          <p class="section-lead">
+            Chaque module sépare diagnostics en lecture seule, changements vérifiés et récupération manuelle guidée : rien ne se passe dans votre dos.
+          </p>
+        </div>
+
+        <div class="workbench-shell">
+          <aside class="wb-sidebar" role="tablist" aria-label="Modules de l’atelier">
+            <div class="wb-sidebar-label">Modules de l’atelier</div>
+            <button class="wb-nav-btn active" type="button" role="tab" aria-selected="true" data-wb="updates">
+              Mises à jour et santé
+            </button>
+            <button class="wb-nav-btn" type="button" role="tab" aria-selected="false" data-wb="gaming">
+              Jeu et création
+            </button>
+            <button class="wb-nav-btn" type="button" role="tab" aria-selected="false" data-wb="developer">
+              Outils de développement
+            </button>
+            <button class="wb-nav-btn" type="button" role="tab" aria-selected="false" data-wb="backups">
+              Sauvegarde, restauration, migration
+            </button>
+            <button class="wb-nav-btn" type="button" role="tab" aria-selected="false" data-wb="hardware">
+              Matériel, pilotes et portable
+            </button>
+            <button class="wb-nav-btn" type="button" role="tab" aria-selected="false" data-wb="rescue">
+              Disque, réseau et secours
+            </button>
+          </aside>
+
+          <div class="wb-panel" role="tabpanel">
+            <div>
+              <div class="wb-panel-head">
+                <h3 id="wbTitle">Mises à jour et santé</h3>
+                <span class="status-tag reviewed" id="wbBadge">Procédure vérifiée</span>
+              </div>
+              <p class="wb-lead" id="wbLead"></p>
+              <ul class="wb-points" id="wbPoints"></ul>
+            </div>
+
+            <div class="wb-panel-footer">
+              <span>Les diagnostics sont en lecture seule ; tout changement demande votre accord</span>
+              <a
+                id="wbDocLink"
+                href="https://github.com/danny19862025/ArchEasy/blob/main/docs/system-management.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Lire le guide de gestion du système →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fastfetch">
+      <div class="container">
+        <div class="section-head">
+          <h2>164 configurations Fastfetch, avec aperçu sur votre machine</h2>
+          <p class="section-lead">
+            Une page dédiée à Fastfetch juste au-dessus de Configs. Parcourez les 2 modèles de Danny et 162 modèles de la communauté figés à leur commit, issus de dix sources, voyez la vraie sortie ANSI, changez de logo et appliquez en un clic, avec annulation.
+          </p>
+        </div>
+
+        <div class="ff-shell">
+          <div class="ff-toolbar">
+            <div class="ff-filter-row" id="ffSourceFilters" role="tablist" aria-label="Filtrer les modèles Fastfetch par source">
+              <button class="filter-tab active" type="button" role="tab" aria-selected="true" data-ff-source="all">Toute la sélection</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-ff-source="danny">Modèles de Danny</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-ff-source="lierb">LierB/fastfetch</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-ff-source="maheswara">Maheswara660</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-ff-source="nuclear">iamanuclearwarhead</button>
+              <button class="filter-tab" type="button" role="tab" aria-selected="false" data-ff-source="official">Exemples officiels</button>
+            </div>
+            <span class="ff-meta-note">164 configurations · Commit figé · Git LFS SHA-256</span>
+          </div>
+
+          <div class="ff-workspace">
+            <div class="ff-list" id="ffPresetList" role="listbox" aria-label="Modèles Fastfetch en vedette"></div>
+
+            <div class="ff-preview-pane">
+              <div class="ff-preview-head">
+                <div>
+                  <h3 id="ffActiveName">Catppuccin Mocha</h3>
+                  <p id="ffActiveDesc"></p>
+                </div>
+                <div class="ff-preview-actions">
+                  <button class="btn btn-primary btn-sm" type="button" id="ffApplyBtn">Appliquer</button>
+                  <button class="btn btn-secondary btn-sm" type="button" id="ffRestoreBtn">Restaurer la précédente</button>
+                </div>
+              </div>
+
+              <div class="ff-terminal-wrap" translate="no">
+                <div class="ff-logo-card" id="ffLogoCard" hidden>
+                  <div class="ff-logo-art" aria-hidden="true">
+                    <img src="../assets/archlinux-logo.svg" alt="" width="44" height="44" />
+                  </div>
+                  <span id="ffLogoCaption">001.png · Kitty image logo</span>
+                </div>
+                <pre class="ff-terminal" id="ffTerminalOutput" aria-label="Simulated live fastfetch ANSI preview"></pre>
+              </div>
+
+              <div class="ff-status-bar">
+                <span id="ffStatusText">Les aperçus montrent la vraie sortie de fastfetch sur votre machine, 4 à la fois</span>
+                <a
+                  id="ffSourceLink"
+                  href="https://github.com/danny19862025/ArchEasy/blob/main/presets/fastfetch-gallery.json"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  JSON du catalogue ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="ff-highlights">
+            <div class="ff-hi-item">
+              <strong>Aperçus ANSI réels</strong>
+              <span>Affiche la sortie fastfetch de votre machine en couleurs 16, 256 et 24 bits, 4 cartes à la fois</span>
+            </div>
+            <div class="ff-hi-item">
+              <strong>Appliquer et annuler en un clic</strong>
+              <span>Sauvegarde <code>~/.config/fastfetch/config.jsonc</code> automatiquement, avec notification Undo et action Restore</span>
+            </div>
+            <div class="ff-hi-item">
+              <strong>Figé et vérifié</strong>
+              <span>Figé à des commits exacts ; les logos Git LFS sont contrôlés par SHA-256 et les chemins réécrits</span>
+            </div>
+            <div class="ff-hi-item">
+              <strong>Logos image Kitty</strong>
+              <span>Affiche le logo à côté de la sortie dans Kitty, Ghostty, WezTerm et Konsole</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="principles">
+      <div class="container">
+        <div class="section-head">
+          <h2>Accessible, jamais une boîte noire</h2>
+          <p class="section-lead">
+            Chaque action privilégiée reste visible, réversible si possible et confirmée par vous, avec changement de thème en direct sur cette page.
+          </p>
+        </div>
+
+        <div class="principles-rail">
+          <article class="principle-col">
+            <span class="principle-tag">Transparent</span>
+            <h3>Les vrais terminaux du gestionnaire</h3>
+            <p>Les installations s’ouvrent dans votre terminal avec les demandes habituelles : mot de passe, choix des dépendances, relecture des PKGBUILD d’AUR.</p>
+          </article>
+
+          <article class="principle-col">
+            <span class="principle-tag">Sûr par défaut</span>
+            <h3>Essais à blanc, sauvegardes et corbeille</h3>
+            <p>Les configurations montrent d’abord les différences exactes et sauvegardent l’existant. AppCleaner met les restes à la corbeille et Ask AI n’exécute jamais de commande seul.</p>
+          </article>
+
+          <article class="principle-col">
+            <span class="principle-tag">Natif et rapide</span>
+            <h3>Rust, GTK4 et palettes personnelles</h3>
+            <p>Sans le poids d’Electron. Thèmes System, Light, Dark, Stellar et palettes hex, avec son de clic en option.</p>
+          </article>
+        </div>
+
+        <div class="theme-studio">
+          <div class="theme-studio-info">
+            <span class="theme-studio-title">Studio de couleurs et de sons</span>
+            <p>Changez la palette d’ArchEasy sur toute la page ou activez le son de clic</p>
+          </div>
+
+          <div class="theme-studio-controls">
+            <div class="accent-swatches" id="accentSwatches" role="radiogroup" aria-label="Palettes des modules">
+              <button
+                class="swatch active"
+                type="button"
+                data-module-idx="0"
+                style="--sw: #3daee9"
+                title="Bleu Arch (Store)"
+                aria-label="Bleu Arch"
+                aria-checked="true"
+                role="radio"
+              ></button>
+              <button
+                class="swatch"
+                type="button"
+                data-module-idx="1"
+                style="--sw: #ff7a5c"
+                title="Corail (Workbench)"
+                aria-label="Corail"
+                aria-checked="false"
+                role="radio"
+              ></button>
+              <button
+                class="swatch"
+                type="button"
+                data-module-idx="2"
+                style="--sw: #34c98e"
+                title="Menthe (Fastfetch)"
+                aria-label="Menthe"
+                aria-checked="false"
+                role="radio"
+              ></button>
+              <button
+                class="swatch"
+                type="button"
+                data-module-idx="3"
+                style="--sw: #eab043"
+                title="Or ambré (Stacks)"
+                aria-label="Or ambré"
+                aria-checked="false"
+                role="radio"
+              ></button>
+              <button
+                class="swatch"
+                type="button"
+                data-module-idx="4"
+                style="--sw: #4ec6c0"
+                title="Bleu canard (Snapshots)"
+                aria-label="Bleu canard"
+                aria-checked="false"
+                role="radio"
+              ></button>
+            </div>
+
+            <button
+              class="btn btn-secondary btn-sm sound-btn"
+              id="soundToggleBtn"
+              type="button"
+              aria-pressed="false"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path class="sound-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <line class="sound-mute" x1="22" y1="9" x2="16" y2="15"></line>
+                <line class="sound-mute" x1="16" y1="9" x2="22" y2="15"></line>
+              </svg>
+              <span id="soundToggleLabel">Son de clic désactivé</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <h2>Installer ArchEasy, étape par étape</h2>
+            <p class="section-lead">
+              Utilisez la commande en une ligne, téléchargez le binaire <code>.tar.gz</code> ou les sources, ou suivez le guide en cinq étapes.
+            </p>
+          </div>
+
+          <div class="direct-downloads">
+            <a
+              class="btn btn-primary btn-sm"
+              href="https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz"
+            >
+              Binary .tar.gz (v0.1.2)
+            </a>
+            <a
+              class="btn btn-secondary btn-sm"
+              href="https://github.com/danny19862025/ArchEasy/archive/refs/heads/main.tar.gz"
+            >
+              Sources .tar.gz
+            </a>
+            <a
+              class="btn btn-ghost btn-sm"
+              href="https://github.com/danny19862025/ArchEasy/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Versions et SHA-256 ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="step-grid">
+          <article class="card step-card">
+            <div class="step-head">
+              <span class="step-num">1</span>
+              <h3>Vérifiez les prérequis</h3>
+            </div>
+            <ul class="step-checklist">
+              <li>Arch Linux (ou dérivée) avec un bureau graphique</li>
+              <li>GTK4 4.10+ and Libadwaita 1.2+</li>
+              <li>Un terminal compatible : Ghostty, foot, Alacritty, WezTerm, Konsole, Kitty, GNOME Terminal, Xfce Terminal ou xterm</li>
+              <li>Un accès <code>sudo</code> et des miroirs Pacman fonctionnels</li>
+            </ul>
+          </article>
+
+          <article class="card step-card">
+            <div class="step-head">
+              <span class="step-num">2</span>
+              <h3>Mettez à jour et installez les dépendances</h3>
+            </div>
+            <div class="code-block">
+              <button class="copy-btn" type="button">Copier</button>
+              <pre>sudo pacman -Syu --needed gtk4 libadwaita curl python polkit sudo git base-devel</pre>
+            </div>
+            <p class="step-text"><code>git</code> et <code>base-devel</code> servent à compiler (options A et C).</p>
+          </article>
+        </div>
+
+        <article class="card step-card step-card-wide">
+          <div class="step-head">
+            <span class="step-num">3</span>
+            <h3>Choisissez une méthode</h3>
+          </div>
+
+          <div class="install-box">
+            <div class="install-tabs" role="tablist" aria-label="Méthodes d’installation">
+              <button class="install-tab active" type="button" role="tab" aria-selected="true" data-install-tab="easy">
+                En une ligne
+              </button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="pkgbuild">
+                A · Paquet Arch
+              </button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="binary">
+                B · .tar.gz manuel
+              </button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="cargo">
+                C · Compiler
+              </button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="manage">
+                Mettre à jour, supprimer
+              </button>
+              <button class="install-tab" type="button" role="tab" aria-selected="false" data-install-tab="docs">
+                Prérequis et guides
+              </button>
+            </div>
+
+            <div class="install-body">
+              <div class="install-panel active" data-install-panel="easy" role="tabpanel">
+                <p class="install-note">
+                  Collez cette commande dans votre terminal Arch Linux. Elle télécharge le <code>.tar.gz</code> et le <code>.sha256</code> de v0.1.2, vérifie l’intégrité, installe <code>archeasy</code> dans <code>~/.local/bin</code> et ajoute l’icône au menu.
+                </p>
+                <div class="code-block">
+                  <button class="copy-btn" type="button">Copier</button>
+                  <pre>curl -fLO https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz \
+  &amp;&amp; curl -fLO https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz.sha256 \
+  &amp;&amp; sha256sum -c archeasy-0.1.2-x86_64-linux.tar.gz.sha256 \
+  &amp;&amp; tar -xzf archeasy-0.1.2-x86_64-linux.tar.gz \
+  &amp;&amp; install -Dm755 archeasy-0.1.2-x86_64-linux/archeasy "$HOME/.local/bin/archeasy" \
+  &amp;&amp; bash archeasy-0.1.2-x86_64-linux/scripts/install-desktop.sh</pre>
+                </div>
+                <div class="install-foot">
+                  <span>Vérifiez que <code>~/.local/bin</code> est dans votre <code>PATH</code>, puis ouvrez ArchEasy depuis le menu</span>
+                  <a class="inline-link" href="https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz">Télécharger .tar.gz ↓</a>
+                </div>
+              </div>
+
+              <div class="install-panel" data-install-panel="pkgbuild" role="tabpanel">
+                <p class="install-note">Recommandé : installation par Pacman, donc mises à jour et suppression propres, avec toujours le dernier code.</p>
+                <ol class="step-list">
+                  <li>
+                    <p>Téléchargez les sources</p>
+                    <div class="code-block"><button class="copy-btn" type="button">Copier</button><pre>git clone https://github.com/danny19862025/ArchEasy.git</pre></div>
+                  </li>
+                  <li>
+                    <p>Copiez la recette dans son propre dossier</p>
+                    <div class="code-block"><button class="copy-btn" type="button">Copier</button><pre>mkdir -p ~/archeasy-package
+cp ArchEasy/scripts/PKGBUILD ~/archeasy-package/
+cd ~/archeasy-package</pre></div>
+                  </li>
+                  <li>
+                    <p>Compilez et installez : Pacman demande confirmation et installe les dépendances manquantes</p>
+                    <div class="code-block"><button class="copy-btn" type="button">Copier</button><pre>makepkg -si</pre></div>
+                    <p class="step-text">La compilation lance les tests, qui demandent quelques outils de plus. Pour les ignorer : <code>makepkg -si --nocheck</code>.</p>
+                  </li>
+                </ol>
+                <div class="install-foot">
+                  <span>Installe le binaire, le lanceur, l’icône et les licences (pas encore sur AUR)</span>
+                  <a class="inline-link" href="https://github.com/danny19862025/ArchEasy/blob/main/scripts/PKGBUILD" target="_blank" rel="noopener noreferrer">Voir scripts/PKGBUILD →</a>
+                </div>
+              </div>
+
+              <div class="install-panel" data-install-panel="binary" role="tabpanel">
+                <p class="install-note">L’installation manuelle la plus rapide, sans compiler. Contient la dernière version publiée ; pour les nouveautés, option A ou C.</p>
+                <ol class="step-list">
+                  <li>
+                    <p>Téléchargez l’archive et sa somme de contrôle</p>
+                    <div class="code-block"><button class="copy-btn" type="button">Copier</button><pre>cd ~/Downloads
+curl -LO https://github.com/danny19862025/ArchEasy/releases/download/v0.1.2/archeasy-0.1.2-x86_64-linux.tar.gz
+curl -LO https://github.com/danny19862025/ArchEasy/releases/download/v0.1.2/archeasy-0.1.2-x86_64-linux.tar.gz.sha256</pre></div>
+                  </li>
+                  <li>
+                    <p>Vérifiez le téléchargement : <code>OK</code> doit s’afficher</p>
+                    <div class="code-block"><button class="copy-btn" type="button">Copier</button><pre>sha256sum -c archeasy-0.1.2-x86_64-linux.tar.gz.sha256</pre></div>
+                  </li>
+                  <li>
+                    <p>Extrayez, puis installez le programme et le lanceur</p>
+                    <div class="code-block"><button class="copy-btn" type="button">Copier</button><pre>tar -xzf archeasy-0.1.2-x86_64-linux.tar.gz
+cd archeasy-0.1.2-x86_64-linux
+install -Dm755 archeasy "$HOME/.local/bin/archeasy"
+bash scripts/install-desktop.sh</pre></div>
+                  </li>
+                  <li>
+                    <p>Si <code>archeasy</code> répond « command not found », ajoutez <code>~/.local/bin</code> au <code>PATH</code> et reconnectez-vous</p>
+                    <div class="code-block"><button class="copy-btn" type="button">Copier</button><pre>fish_add_path ~/.local/bin                                      # Fish
+echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.bashrc       # Bash</pre></div>
+                  </li>
+                </ol>
+                <div class="install-foot">
+                  <span>Compilé sur Arch pour Arch · GTK4 et Libadwaita non inclus</span>
+                  <a class="inline-link" href="https://github.com/danny19862025/ArchEasy/releases/latest" target="_blank" rel="noopener noreferrer">Versions GitHub →</a>
+                </div>
+              </div>
+
+              <div class="install-panel" data-install-panel="cargo" role="tabpanel">
+                <p class="install-note">Pour compiler le dernier code directement avec Rust et Cargo.</p>
+                <ol class="step-list">
+                  <li>
+                    <p>Installez Rust</p>
+                    <div class="code-block"><button class="copy-btn" type="button">Copier</button><pre>sudo pacman -S --needed rust</pre></div>
+                  </li>
+                  <li>
+                    <p>Téléchargez, compilez et installez le binaire et le lanceur</p>
+                    <div class="code-block"><button class="copy-btn" type="button">Copier</button><pre>git clone https://github.com/danny19862025/ArchEasy.git
+cd ArchEasy
+cargo install --path . --locked
+bash scripts/install-desktop.sh</pre></div>
+                  </li>
+                  <li>
+                    <p>Si <code>archeasy</code> répond « command not found », ajoutez <code>~/.cargo/bin</code> au <code>PATH</code> et reconnectez-vous</p>
+                    <div class="code-block"><button class="copy-btn" type="button">Copier</button><pre>fish_add_path ~/.cargo/bin                                      # Fish
+echo 'export PATH="$HOME/.cargo/bin:$PATH"' &gt;&gt; ~/.bashrc       # Bash</pre></div>
+                  </li>
+                </ol>
+                <div class="install-foot">
+                  <span>Le lanceur et l’icône vont dans <code>~/.local/share</code></span>
+                  <a class="inline-link" href="https://github.com/danny19862025/ArchEasy/blob/main/docs/development.md" target="_blank" rel="noopener noreferrer">Guide de développement et compilation →</a>
+                </div>
+              </div>
+
+              <div class="install-panel" data-install-panel="manage" role="tabpanel">
+                <div class="req-docs-grid">
+                  <div class="req-box">
+                    <h4>Mettre à jour</h4>
+                    <ul>
+                      <li>Option A : dans <code>~/archeasy-package</code>, relancez <code>makepkg -si</code> pour récupérer le dernier code</li>
+                      <li>Option B : refaites l’option B avec l’archive plus récente</li>
+                      <li>Option C : dans <code>ArchEasy</code>, lancez <code>git pull &amp;&amp; cargo install --path . --locked --force</code></li>
+                      <li>Dans l’application, About → Check for updates indique s’il existe une version plus récente</li>
+                    </ul>
+                  </div>
+                  <div class="req-box">
+                    <h4>Désinstaller</h4>
+                    <div class="code-block"><button class="copy-btn" type="button">Copier</button><pre># Option A
+sudo pacman -R archeasy-git
+
+# Options B and C
+rm -f ~/.local/bin/archeasy ~/.cargo/bin/archeasy
+rm -f ~/.local/share/applications/archeasy.desktop \
+      ~/.local/share/icons/hicolor/scalable/apps/archeasy.svg</pre></div>
+                    <p class="step-text">Les réglages sont dans <code>~/.config/archeasy</code> ; supprimez-les aussi pour une désinstallation propre.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="install-panel" data-install-panel="docs" role="tabpanel">
+                <div class="req-docs-grid">
+                  <div class="req-box">
+                    <h4>Configuration requise</h4>
+                    <ul>
+                      <li>Bureau Arch Linux (x86_64, ou aarch64 depuis les sources)</li>
+                      <li>GTK4 4.10+ and Libadwaita 1.2+</li>
+                      <li><code>pacman</code>, <code>curl</code>, <code>polkit</code> et un terminal compatible (Ghostty, foot, Alacritty, WezTerm, Konsole, Kitty, GNOME Terminal, Xfce Terminal, xterm)</li>
+                      <li>Lancez Setup ArchEasy dans l’application pour configurer Flatpak, Flathub et <code>paru</code></li>
+                    </ul>
+                  </div>
+                  <div class="docs-links-box">
+                    <h4>Guides de documentation</h4>
+                    <div class="mini-guides-grid">
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/workbench.md" target="_blank" rel="noopener noreferrer">Atelier ↗</a>
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/system-management.md" target="_blank" rel="noopener noreferrer">Mises à jour ↗</a>
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/gaming.md" target="_blank" rel="noopener noreferrer">Jeu ↗</a>
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/developer-tools.md" target="_blank" rel="noopener noreferrer">Développement ↗</a>
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/github-releases.md" target="_blank" rel="noopener noreferrer">Versions GitHub ↗</a>
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/configs.md" target="_blank" rel="noopener noreferrer">Configurations ↗</a>
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/backups.md" target="_blank" rel="noopener noreferrer">Sauvegardes et export ↗</a>
+                      <a href="https://github.com/danny19862025/ArchEasy/blob/main/docs/ask-ai.md" target="_blank" rel="noopener noreferrer">Ask AI ↗</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="step-grid step-grid-bottom">
+          <article class="card step-card">
+            <div class="step-head">
+              <span class="step-num">4</span>
+              <h3>Lancer ArchEasy</h3>
+            </div>
+            <p class="step-text">Ouvrez ArchEasy depuis le menu des applis, ou lancez :</p>
+            <div class="code-block"><button class="copy-btn" type="button">Copier</button><pre>archeasy</pre></div>
+          </article>
+
+          <article class="card step-card">
+            <div class="step-head">
+              <span class="step-num">5</span>
+              <h3>Faire la première configuration</h3>
+            </div>
+            <p class="step-text">
+              Cliquez sur Setup ArchEasy en haut. Il met le système à niveau, installe Flatpak, les outils de compilation et Python, compile <code>paru</code> pour AUR après relecture de son PKGBUILD et ajoute Flathub.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="more-apps">
+      <div class="container">
+        <div class="section-head">
+          <h2>Mes autres outils open source</h2>
+          <p class="section-lead">
+            Des applications gratuites et open source avec leur propre site, à commencer par les outils Linux qui vont le mieux avec ArchEasy.
+          </p>
+        </div>
+
+        <div class="dma-group">
+          <div class="dma-group-head">
+            <h3 class="dma-group-label">Compagnons Linux et GTK 4</h3>
+            <span class="dma-group-sub">Applis natives en Rust et GTK 4 et configurations Linux faites de la même façon</span>
+          </div>
+          <div class="dma-grid dma-grid-four">
+            <article class="card dma-card is-related">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.35-4.35" /></svg>
+                </div>
+                <span class="meta-label">Compagnon</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/spotlight/" target="_blank" rel="noopener noreferrer">Spotlight</a></h4>
+                <p>Lanceur Linux natif en Rust et GTK 4 pour applis, fichiers, calculs, presse-papiers et IA locale, d’un raccourci.</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/spotlight" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">Site ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card is-related">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5" /><line x1="12" y1="19" x2="20" y2="19" /></svg>
+                </div>
+                <span class="meta-label">Compagnon</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/dotfiles/" target="_blank" rel="noopener noreferrer">NixOS et Dotfiles</a></h4>
+                <p>Flakes NixOS déclaratifs, Home Manager, Hyprland et GNOME, sauvegardes automatiques et homelab k3s.</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">NixOS · Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/dotfiles" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">Site ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card is-related">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" /><path d="M12 3v6" /><path d="M19.8 16.5l-5.2-3" /><path d="M4.2 16.5l5.2-3" /></svg>
+                </div>
+                <span class="meta-label">Compagnon</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/FileWheel/" target="_blank" rel="noopener noreferrer">FileWheel</a></h4>
+                <p>Convertisseur radial et roue d’outils natifs en Rust et GTK 4 pour images, audio, vidéo, documents et archives.</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Linux · Windows</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">Site ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card is-related">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><polyline points="7 13 10 10 7 7" /><line x1="12" y1="15" x2="17" y2="15" /></svg>
+                </div>
+                <span class="meta-label">Compagnon</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/fastfetch-studio/" target="_blank" rel="noopener noreferrer">Fastfetch Studio</a></h4>
+                <p>Studio Fastfetch en un clic avec aperçu PTY, 5 packs de la communauté, logos PNG/SVG personnels et sauvegardes.</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/fastfetch-studio" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">Site ↗</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="dma-group">
+          <div class="dma-group-head">
+            <h3 class="dma-group-label">Autres applis et sites</h3>
+            <span class="dma-group-sub">Widgets, outils de fichiers et utilitaires Windows et Linux</span>
+          </div>
+          <div class="dma-grid">
+            <article class="card dma-card">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+                </div>
+                <span class="meta-label">Fichiers</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/orbit-file-manager/" target="_blank" rel="noopener noreferrer">Orbit File Manager</a></h4>
+                <p>Gestionnaire de fichiers avec onglets, plusieurs vues, recherche approximative, aperçu rapide, thèmes et dossiers verrouillés.</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Windows · Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/orbit-file-manager" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">Site ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4" /></svg>
+                </div>
+                <span class="meta-label">Surveillance</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/prism-monitor/" target="_blank" rel="noopener noreferrer">Prism Monitor</a></h4>
+                <p>Widget discret toujours visible : FPS du jeu, températures CPU et GPU, ventilateurs et batteries Bluetooth.</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Windows · Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/prism-monitor" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">Site ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M9 4v16" /><path d="M5.5 9h1" /><path d="M5.5 13h1" /></svg>
+                </div>
+                <span class="meta-label">Barre latérale</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/sidestage/" target="_blank" rel="noopener noreferrer">Sidestage</a></h4>
+                <p>Applis favorites et aperçus de fenêtres réduites dans une barre latérale, inspirée de Stage Manager.</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Windows · Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/sidestage" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">Site ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M8 4v2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V4" /></svg>
+                </div>
+                <span class="meta-label">Encoche</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/easy-notch/" target="_blank" rel="noopener noreferrer">Easy Notch</a></h4>
+                <p>Encoche de bureau : horloge, météo, musique, minuteur, notes, presse-papiers et mixeur par application.</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Windows · Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">Site ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                </div>
+                <span class="meta-label">Horloge</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://danny19862025.github.io/still-clock/" target="_blank" rel="noopener noreferrer">Still</a></h4>
+                <p>Widget d’horloge discret et personnalisable, 16 modèles, sans télémétrie ni droits administrateur.</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Windows · Linux</span>
+                <div class="dma-links">
+                  <a class="dma-repo-link" href="https://github.com/danny19862025/still-clock" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <span class="dma-visit" aria-hidden="true">Site ↗</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card dma-card dma-card-all">
+              <div class="dma-card-top">
+                <div class="card-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+                </div>
+                <span class="meta-label">@danny19862025</span>
+              </div>
+              <div class="dma-card-body">
+                <h4><a class="dma-primary-link" href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">Tous les projets sur GitHub</a></h4>
+                <p>Parcourez tous les dépôts, versions et essais open source sur GitHub.</p>
+              </div>
+              <div class="dma-card-foot">
+                <span class="dma-platforms">Open source</span>
+                <div class="dma-links">
+                  <span class="dma-visit" aria-hidden="true">Explorer ↗</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Créé par Danny Rudd · Licence MIT · Sans lien avec Arch Linux</span>
+      <div class="footer-links">
+        <a href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">Dépôt</a>
+        <a href="https://github.com/danny19862025/ArchEasy/releases" target="_blank" rel="noopener noreferrer">Versions</a>
+        <a href="https://github.com/danny19862025/ArchEasy/issues" target="_blank" rel="noopener noreferrer">Tickets</a>
+        <a href="https://github.com/danny19862025/ArchEasy/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licence</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox-modal" id="lightboxModal" hidden aria-modal="true" role="dialog" aria-label="Aperçu de la capture">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <figure class="lightbox-figure">
+      <button class="lightbox-close" id="lightboxCloseBtn" type="button" aria-label="Fermer l’aperçu">&times;</button>
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <script type="application/json" id="js-text">{
+ "Click sound on": "Son de clic activé",
+ "Click sound off": "Son de clic désactivé",
+ "Package Centre": "Centre de paquets",
+ "Unified four-source query": "Recherche unique dans quatre sources",
+ "Software made simple for Arch Linux.": "Les logiciels simplifiés pour Arch Linux.",
+ "Search Pacman, AUR, Flatpak, and GitHub together in one native Rust and GTK4 desktop app. Queue packages across sources and run reviewed installs in your real terminal.": "Cherchez à la fois dans Pacman, AUR, Flatpak et GitHub depuis une application native en Rust et GTK4. Mettez en file des paquets de plusieurs sources et lancez des installations vérifiées dans votre vrai terminal.",
+ "Sources": "Sources",
+ "Fastfetch": "Fastfetch",
+ "Runtime": "Moteur",
+ "Inspect sources": "Voir les sources",
+ "Pacman official": "Pacman officiel",
+ "Searches locally synced Arch repositories and installs through reviewed sudo pacman -Syu --needed.": "Cherche dans les dépôts Arch synchronisés et installe après vérification avec sudo pacman -Syu --needed.",
+ "AUR via paru or yay": "AUR via paru ou yay",
+ "Queries the online AUR RPC API and builds with full PKGBUILD inspection inside your terminal.": "Interroge l’API en ligne d’AUR et compile avec relecture complète du PKGBUILD dans votre terminal.",
+ "Flatpak & Flathub": "Flatpak et Flathub",
+ "Browses AppStream catalogs and lets you toggle per-user sandbox permissions visually.": "Parcourt les catalogues AppStream et règle visuellement les permissions par utilisateur.",
+ "GitHub & task search": "GitHub et recherche par tâche",
+ "Matches plain task queries like \"video editor like Premiere\" without AI calls and verifies SHA-256 releases.": "Comprend des requêtes comme \"video editor like Premiere\" sans IA et vérifie les versions par SHA-256.",
+ "System Sidebar": "Barre système",
+ "Diagnostics & updates": "Diagnostics et mises à jour",
+ "One sidebar for your entire Arch desktop.": "Une barre latérale pour tout votre bureau Arch.",
+ "Every workbench module separates read-only hardware diagnostics, reviewed package updates, and guided manual recovery so nothing happens behind your back.": "Chaque module sépare diagnostic matériel en lecture seule, mises à jour vérifiées et récupération manuelle guidée : rien ne se passe dans votre dos.",
+ "Modules": "Modules",
+ "Check": "Contrôle",
+ "Auth": "Accès",
+ "Explore workbench": "Explorer l’atelier",
+ "Reviewed updates": "Mises à jour vérifiées",
+ "Runs pre-flight lock and space checks, fresh checkupdates previews, and optional snapshots before upgrading.": "Contrôle verrous et espace, affiche checkupdates à jour et propose un instantané avant la mise à niveau.",
+ "Live telemetry": "Télémétrie en direct",
+ "Displays CPU, memory, GPU, swap, disk health, and failed systemd units in read-only views.": "Affiche CPU, mémoire, GPU, swap, santé du disque et unités systemd en échec, en lecture seule.",
+ "Driver & kernel check": "Pilotes et noyau",
+ "Detects linux, zen, lts, and hardened kernels plus matching DKMS headers without blind edits.": "Détecte les noyaux linux, zen, lts et hardened et leurs en-têtes DKMS, sans modification à l’aveugle.",
+ "AppCleaner & rescue": "AppCleaner et secours",
+ "Scans leftover app folders into desktop Trash and keeps disk or boot recovery guided and manual.": "Met les dossiers résiduels à la corbeille et garde la récupération disque ou démarrage guidée et manuelle.",
+ "Config Gallery": "Galerie de configs",
+ "164 commit-pinned layouts": "164 modèles à commit figé",
+ "Live-previewed on your real machine.": "Aperçu réel sur votre machine.",
+ "Browse Danny’s 2 built-in presets and 162 commit-pinned community layouts from ten sources. Preview real ANSI escape output, swap logos, and apply in one click with undo.": "Parcourez les 2 modèles de Danny et 162 modèles de la communauté figés à leur commit, issus de dix sources. Voyez la vraie sortie ANSI, changez de logo et appliquez en un clic, avec annulation.",
+ "Configs": "Config",
+ "Images": "Images",
+ "Open Fastfetch gallery": "Ouvrir la galerie Fastfetch",
+ "Live ANSI previews": "Aperçus ANSI réels",
+ "Renders your real machine fastfetch output with 16, 256, and 24-bit colour escapes, 4 cards at a time.": "Affiche la sortie fastfetch de votre machine en couleurs 16, 256 et 24 bits, 4 cartes à la fois.",
+ "One-click undo": "Annulation en un clic",
+ "Backs up ~/.config/fastfetch/config.jsonc automatically with an Undo toast and Restore action.": "Sauvegarde ~/.config/fastfetch/config.jsonc automatiquement, avec notification Undo et action Restore.",
+ "Commit-pinned": "Commit figé",
+ "Pinned to exact commit SHAs; Git LFS logo assets are SHA-256 checked and paths rewritten cleanly.": "Figé à des commits exacts ; les logos Git LFS sont contrôlés par SHA-256 et les chemins réécrits.",
+ "Kitty image logos": "Logos image Kitty",
+ "Renders custom PNG/SVG logo previews alongside output for Kitty, Ghostty, WezTerm, and Konsole.": "Affiche des logos PNG/SVG personnels à côté de la sortie dans Kitty, Ghostty, WezTerm et Konsole.",
+ "Setup Presets": "Postes préparés",
+ "Gaming & Developer kits": "Kits jeu et développement",
+ "Curated stacks with live terminal logs.": "Des ensembles choisis avec journaux en direct.",
+ "Prepare an x86_64 Arch desktop for gaming or software development with matching 64/32-bit Vulkan libraries, container runtimes, and interactive log streaming.": "Préparez un bureau Arch x86_64 pour le jeu ou le développement : bibliothèques Vulkan 64/32 bits, conteneurs et journaux interactifs.",
+ "Dev kits": "Kits dev",
+ "Vulkan": "Vulkan",
+ "Shells": "Terminaux",
+ "View install guide": "Voir le guide d’installation",
+ "Gaming & Creator": "Jeu et création",
+ "Installs Steam, Heroic, Lutris, MangoHud, GameMode, and multilib Vulkan drivers with explicit approval.": "Installe Steam, Heroic, Lutris, MangoHud, GameMode et les pilotes Vulkan multilib avec votre accord.",
+ "Developer presets": "Kits de développement",
+ "Provides Basic, Full Stack, Linux App, and AI Developer toolkits with environment version checks.": "Ensembles Basic, Full Stack, Linux App et AI Developer avec contrôle des versions.",
+ "Retry incomplete": "Reprendre l’inachevé",
+ "Cancel mid-stage safely or retry only incomplete tools after an interrupted installation run.": "Annulez en cours de route sans risque, ou relancez seulement les outils incomplets.",
+ "Ask AI suggestions": "Suggestions Ask AI",
+ "Optional ChatGPT, Gemini, or Claude suggestions stay read-only and are never auto-executed.": "Les suggestions facultatives de ChatGPT, Gemini ou Claude restent en lecture seule et ne s’exécutent jamais seules.",
+ "Backup & Rollback": "Sauvegarde et retour arrière",
+ "Restic, diffs & Trash": "Restic, différences et corbeille",
+ "Approachable, never a black box.": "Accessible, jamais une boîte noire.",
+ "Pair Timeshift or Snapper filesystem snapshots with encrypted Restic file backups, Config Timeline diffs, and portable setup-my-pc.sh exports.": "Associez instantanés Timeshift ou Snapper, sauvegardes Restic chiffrées, différences Config Timeline et exports setup-my-pc.sh.",
+ "Engine": "Moteur",
+ "License": "Licence",
+ "Read safety model": "Lire le modèle de sécurité",
+ "Snapshots & Restic": "Instantanés et Restic",
+ "Inspect Timeshift or Snapper providers and create encrypted Restic backups to local-mounted storage.": "Examinez Timeshift ou Snapper et créez des sauvegardes Restic chiffrées sur un stockage monté localement.",
+ "Config Timeline": "Config Timeline",
+ "Preview exact dry-run diffs, validate Fish syntax before saving, and roll back dated config versions.": "Voyez les différences exactes, validez la syntaxe Fish avant d’enregistrer et revenez à une version datée.",
+ "Portable exports": "Exports portables",
+ "Export full setup archives to ZIP or Google Drive, or generate a portable setup-my-pc.sh script.": "Exportez le tout en ZIP ou vers Google Drive, ou générez un script portable setup-my-pc.sh.",
+ "Safe Trash cleanup": "Nettoyage sans risque",
+ "AppCleaner and orphan checks move selected leftover folders to desktop Trash rather than rm -rf.": "AppCleaner et la recherche d’orphelins mettent les dossiers choisis à la corbeille au lieu d’un rm -rf.",
+ "Copied": "Copié",
+ "Select & copy": "Sélectionnez et copiez",
+ "Downloads, verifies SHA-256, extracts, and installs the desktop launcher": "Télécharge, vérifie le SHA-256, extrait et installe le lanceur",
+ "Clones source, builds the release binary with Cargo, and registers the launcher": "Clone les sources, compile avec Cargo et enregistre le lanceur",
+ "Builds and installs a native Arch Linux package managed by Pacman": "Compile et installe un paquet Arch Linux natif géré par Pacman",
+ "Non-linear video editor (KDE)": "Éditeur vidéo non linéaire (KDE)",
+ "Cross-platform video editor": "Éditeur vidéo multiplateforme",
+ "Professional editing & colour grading": "Montage et étalonnage professionnels",
+ "Valve digital storefront & Proton runtime": "Boutique Valve et moteur Proton",
+ "Epic, GOG & Amazon launcher": "Lanceur Epic, GOG et Amazon",
+ "Vulkan & OpenGL performance overlay": "Affichage des performances Vulkan et OpenGL",
+ "GPU-accelerated native terminal": "Terminal natif accéléré par le GPU",
+ "Minimal, fast shell prompt": "Invite de shell minimale et rapide",
+ "Root PKGBUILD & verified release": "PKGBUILD et version vérifiée",
+ "ArchEasy Software Centre with integrated workbench sidebar and multi-source search": "Logithèque d’ArchEasy avec barre latérale et recherche multisource",
+ "Software Centre — unified Pacman, AUR, Flatpak, and GitHub search with the always-visible workbench sidebar": "Logithèque — recherche unique dans Pacman, AUR, Flatpak et GitHub avec la barre latérale toujours visible",
+ "ArchEasy Configs page with built-in presets, dry-run preview, and backup controls": "Page Configs d’ArchEasy avec modèles intégrés, essai à blanc et sauvegardes",
+ "Configs & Presets — preview changes before applying, back up to ZIP or Google Drive, and browse Config Timeline diffs": "Configurations — voyez les changements avant de les appliquer, sauvegardez en ZIP ou sur Google Drive et parcourez les différences Config Timeline",
+ "ArchEasy Installed tab showing source breakdown for Pacman, AUR, and Flatpak": "Onglet Installed d’ArchEasy avec la répartition Pacman, AUR et Flatpak",
+ "Installed Software — source breakdown for Pacman, AUR, and Flatpak with instant filtering and removal": "Logiciels installés — répartition Pacman, AUR et Flatpak avec filtre et suppression immédiats",
+ "System Updates & Health": "Mises à jour et santé",
+ "Reviewed workflow": "Procédure vérifiée",
+ "Inspect live system health metrics and run reviewed official Arch upgrades with pre-flight safety checks, optional snapshots, and persistent logs.": "Suivez la santé du système en direct et mettez Arch à niveau avec contrôles préalables, instantanés facultatifs et journaux conservés.",
+ "Pre-flight lock, disk space, and repository checks": "Contrôle préalable des verrous, de l’espace et des dépôts",
+ "Fresh checkupdates preview before launching sudo pacman -Syu": "Aperçu checkupdates avant de lancer sudo pacman -Syu",
+ "Optional Timeshift or Snapper snapshot before upgrading": "Instantané Timeshift ou Snapper facultatif avant la mise à niveau",
+ "Follows up with paru or yay (-Sua) for AUR packages": "Puis paru ou yay (-Sua) pour les paquets AUR",
+ "Separate Flatpak update workflow & persistent private logs": "Procédure Flatpak séparée et journaux privés conservés",
+ "Live CPU, memory, GPU, swap, disk, and failed-unit viewers": "CPU, mémoire, GPU, swap, disque et unités en échec en direct",
+ "Read System Management Guide": "Lire le guide de gestion du système",
+ "Gaming & Creator Studio": "Jeu et création",
+ "Reviewed install": "Installation vérifiée",
+ "Prepare an x86_64 Arch Linux desktop for gaming or content creation with matching 64/32-bit Vulkan libraries, live logs, and graphical polkit auth.": "Préparez un bureau Arch Linux x86_64 pour le jeu ou la création : bibliothèques Vulkan 64/32 bits, journaux en direct et autorisation polkit.",
+ "Steam, Heroic, Lutris, MangoHud, GameMode, and Vulkan tools": "Steam, Heroic, Lutris, MangoHud, GameMode et outils Vulkan",
+ "Explicit approval and backup for multilib repository changes": "Accord et sauvegarde avant de modifier le dépôt multilib",
+ "Prefers official Arch packages with approved Flathub fallbacks": "Préfère les paquets officiels Arch, avec repli approuvé sur Flathub",
+ "Creator Studio for video, audio, 3D, and streaming workflows": "Creator Studio pour vidéo, audio, 3D et streaming",
+ "Stage cancellation, retry incomplete tools, and summary reports": "Annulation d’étape, reprise de l’inachevé et bilan",
+ "No third-party repos or hidden AUR helpers added automatically": "Aucun dépôt tiers ni assistant AUR ajouté en cachette",
+ "Read Gaming Setup Guide": "Lire le guide du jeu",
+ "Developer Tools": "Outils de développement",
+ "Bootstrap languages, editors, containers, databases, Linux GUI toolkits, and AI coding tools with customizable presets and environment checks.": "Mettez en place langages, éditeurs, conteneurs, bases de données, kits d’interface et outils d’IA avec des ensembles modifiables et un contrôle de l’environnement.",
+ "Presets: Basic, Full Stack, Linux App, and AI Developer": "Ensembles : Basic, Full Stack, Linux App et AI Developer",
+ "Environment check reports tool versions and missing deps": "Rapport des versions et dépendances manquantes",
+ "Review exact operations and package sources before installing": "Relisez opérations et sources exactes avant d’installer",
+ "Expandable live logs with interactive prompt response field": "Journaux dépliables avec champ de réponse",
+ "Retry only incomplete tools after an interrupted run": "Relance seulement les outils incomplets après une interruption",
+ "Never silently edits shell profiles, user groups, or services": "Ne modifie jamais en silence profils de shell, groupes ou services",
+ "Read Developer Tools Guide": "Lire le guide des outils de développement",
+ "Backup, Restore & Migration": "Sauvegarde, restauration, migration",
+ "Reviewed & guided": "Vérifié et guidé",
+ "Combine manual filesystem snapshots, encrypted Restic file backups, ZIP/Drive config archives, and portable setup-my-pc.sh exports.": "Combinez instantanés manuels, sauvegardes Restic chiffrées, archives ZIP/Drive et exports setup-my-pc.sh.",
+ "Filesystem and snapshot provider inspection (Timeshift / Snapper)": "Examen du système de fichiers et des instantanés (Timeshift / Snapper)",
+ "Encrypted Restic file backups to local-mounted repositories": "Sauvegardes Restic chiffrées sur dépôts montés localement",
+ "Export my system: generates portable setup-my-pc.sh script": "Export my system : génère un script portable setup-my-pc.sh",
+ "Config Timeline with dated versions and side-by-side diffs": "Config Timeline : versions datées et comparaison côte à côte",
+ "Automatic Fish syntax validation and transaction rollback": "Validation automatique de Fish et retour arrière",
+ "Root restore and snapshot scheduling stay guided for safety": "Restauration de root et planification des instantanés restent guidées",
+ "Read Backups & Recovery Guide": "Lire le guide des sauvegardes",
+ "Hardware, Drivers & Laptop": "Matériel, pilotes et portable",
+ "Read-only + reviewed": "Lecture seule + vérifié",
+ "Inspect your running kernel, GPU PCI devices, NVIDIA DKMS headers, power profiles, and display backlight without blind auto-configuration.": "Examinez noyau, GPU PCI, en-têtes NVIDIA DKMS, profils d’énergie et rétroéclairage, sans configuration automatique à l’aveugle.",
+ "Detects linux, linux-zen, linux-lts, and linux-hardened kernels": "Détecte les noyaux linux, linux-zen, linux-lts et linux-hardened",
+ "Inspects GPU PCI info and distinguishes DKMS vs kernel drivers": "Examine le GPU PCI et distingue pilotes DKMS et noyau",
+ "Verifies matching kernel headers for detected DKMS setups": "Vérifie les en-têtes du noyau pour DKMS",
+ "Laptop Optimisation: review existing power profiles & backlight": "Portable : profils d’énergie et rétroéclairage",
+ "Desktop Customisation: GNOME colour preference with revert": "Bureau : couleur GNOME avec retour en arrière",
+ "Direct links to Arch Wiki driver guides; no silent boot edits": "Liens vers Arch Wiki ; aucune modification cachée du démarrage",
+ "Read Workbench Capability Matrix": "Lire le tableau des fonctions de l’atelier",
+ "Disk, Network & System Rescue": "Disque, réseau et secours du système",
+ "Read-only + guided": "Lecture seule + guidé",
+ "Diagnose storage health, network and firewall posture, orphan packages, and Pacman cache bloat while keeping destructive repairs guided and manual.": "Diagnostiquez stockage, réseau et pare-feu, paquets orphelins et cache Pacman ; les réparations destructrices restent guidées et manuelles.",
+ "Disk Manager & SMART hardware inspection (with smartmontools)": "Gestionnaire de disques et examen SMART (avec smartmontools)",
+ "Network & Security read-only diagnostics for firewall & SSH": "Diagnostic réseau et sécurité en lecture seule : pare-feu et SSH",
+ "Find orphan packages (pacman -Qdt) with re-checked removal": "Trouve les orphelins (pacman -Qdt) et les revérifie avant suppression",
+ "Clean Pacman cache safely with paccache --remove --keep 3": "Nettoie le cache Pacman avec paccache --remove --keep 3",
+ "AppCleaner scans app caches & moves selected paths to Trash": "AppCleaner cherche les caches et met votre choix à la corbeille",
+ "Boot/disk repair and hibernation remain guided, never risky": "Démarrage, disque et hibernation restent guidés, sans risque",
+ "Read Workbench & Rescue Guide": "Lire le guide de l’atelier et du secours",
+ "Danny’s presets": "Modèles de Danny",
+ "Built-in": "Intégré",
+ "Arch ASCII art paired with kernel, Hyprland, Fish, memory, and disk telemetry.": "Art ASCII d’Arch avec noyau, Hyprland, Fish, mémoire et disque.",
+ "8 themes": "8 thèmes",
+ "Box-framed Mocha palette from iamanuclearwarhead/fastfetch-configs (plus Tokyo Night, Gruvbox, and Nordic).": "Palette Mocha encadrée de iamanuclearwarhead/fastfetch-configs (et Tokyo Night, Gruvbox, Nordic).",
+ "Git LFS": "Git LFS",
+ "One of 14 image-logo presets (01–14). Downloads its matching PNG via Git LFS with SHA-256 verification and rewrites paths cleanly.": "L’un des 14 modèles à logo image (01–14). Télécharge son PNG par Git LFS, le vérifie par SHA-256 et réécrit les chemins.",
+ "8 layouts": "8 modèles",
+ "Minimalist layout from LierB/fastfetch alongside small Arch logo, ASCII art, and ASCII cat presets.": "Modèle minimaliste de LierB/fastfetch, avec petit logo Arch, art ASCII et chat ASCII.",
+ "Official examples": "Exemples officiels",
+ "31 upstream": "31 officiels",
+ "All 31 upstream fastfetch example configs pinned to an exact commit from fastfetch-cli/fastfetch.": "Les 31 exemples officiels de fastfetch, figés à un commit exact de fastfetch-cli/fastfetch.",
+ "Previews render fastfetch’s real output on your machine, loaded 4 at a time": "Les aperçus montrent la vraie sortie de fastfetch sur votre machine, 4 à la fois",
+ "Applied {name} → ~/.config/fastfetch/config.jsonc (previous config backed up · Undo ready)": "{name} appliqué → ~/.config/fastfetch/config.jsonc (ancienne configuration sauvegardée · Undo prêt)",
+ "Restored the fastfetch config from before your last Apply": "Configuration fastfetch d’avant votre dernier changement restaurée"
+}</script>
+  <script src="../i18n.js"></script>
+  <script src="../app.js?v=2"></script>
+</body>
+</html>

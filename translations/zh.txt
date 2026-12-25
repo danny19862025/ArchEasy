@@ -1,0 +1,363 @@
+1 | ArchEasy — 适用于 Arch Linux 的软件浏览器与系统工作台
+2 | ArchEasy 是用 Rust 和 GTK4 打造的原生软件浏览器与系统工作台，面向 Arch Linux。可同时搜索 Pacman、AUR、Flatpak 和 GitHub，并管理经审阅的更新、备份、Fastfetch 预设以及游戏或开发环境。
+3 | ArchEasy — 让 Arch Linux 软件更简单
+4 | 用 Rust 和 GTK4/Libadwaita 打造的 Arch Linux 原生软件中心与系统工作台。支持 Pacman、AUR、Flatpak、GitHub 版本、经审阅的更新、加密备份和 164 个可实时预览的 Fastfetch 配置。
+5 | 跳到正文
+7 | ArchEasy 首页
+8 | 界面
+9 | 来源
+10 | 工作台
+12 | 安装
+13 | 主导航
+15 | 下载 .tar.gz
+16 | 切换导航菜单
+17 | 更多应用
+18 | 移动端导航
+19 | 运行环境
+21 | 互动模块图
+22 | 让 Arch Linux 软件更简单。
+23 | 软件包中心
+24 | 四个来源统一查询
+25 | 在一款原生 Rust 和 GTK4 桌面应用中同时搜索 Pacman、AUR、Flatpak 和 GitHub。可跨来源排队软件包，并在真实终端中运行经审阅的安装。
+26 | Pacman 官方仓库
+27 | 搜索本地同步的 Arch 仓库，经审阅后通过 sudo pacman -Syu --needed 安装。
+28 | 下载 v0.1.2
+29 | 查看来源
+30 | ArchEasy 模块
+31 | Rust · GTK4 / Libadwaita · Arch Linux x86_64 · 没有 Electron
+32 | 滚动到界面
+33 | 上一个模块
+34 | 下一个模块
+35 | ArchEasy 子系统概览
+36 | 快速、安静，纯正原生
+37 | 用 Rust、GTK4 和 Libadwaita 构建，带动态来源占比和始终可见的工作台侧边栏，没有 Electron 的负担。
+38 | 软件中心
+39 | 配置与预设
+40 | 已安装概览
+41 | ArchEasy 界面截图
+42 | ArchEasy 软件中心，带集成的工作台侧边栏和多来源搜索
+43 | 放大所选截图
+44 | 软件中心 — 统一搜索 Pacman、AUR、Flatpak 和 GitHub，工作台侧边栏始终可见
+45 | 点击图片放大
+46 | 二进制
+47 | 源代码
+49 | 命令行快速安装选项
+50 | 复制
+51 | 下载、校验 SHA-256、解压并安装桌面启动项
+52 | 源码 .tar.gz
+53 | 一个搜索框，四个 Arch Linux 生态
+54 | 可按软件包名称搜索，也可用“video editor like Premiere”这样的描述搜索，不调用 AI。跨来源排队软件包，并在一个透明的终端中安装。
+55 | 搜索本地同步的 Arch 仓库，经审阅后通过 <1>sudo pacman -Syu --needed</1> 安装。
+56 | 通过 paru 或 yay 使用 AUR
+57 | 查询 AUR 在线接口，并在终端中完整检查 PKGBUILD 后构建。
+58 | Flatpak 与 Flathub
+59 | 浏览 AppStream 目录，并可直观地切换每个用户的沙箱权限。
+60 | GitHub 构建与版本
+61 | 审阅并构建 PKGBUILD，或安装经 SHA-256 校验的 AppImage 和 Linux 程序。
+62 | 任务搜索预览
+63 | 不调用 AI
+64 | 类似 Premiere 的视频编辑器
+65 | steam 与游戏
+66 | ghostty 终端
+67 | 搜索示例
+68 | 互动任务搜索预览
+69 | 一个侧边栏，管理整个 Arch 桌面
+70 | 每个模块都把只读诊断、经审阅的更改和有指引的手动恢复分开，不会背着你做任何事。
+71 | 工作台模块
+72 | 系统更新与健康
+73 | 游戏与创作工作室
+74 | 开发者工具
+75 | 备份、恢复与迁移
+76 | 硬件、驱动与笔记本
+77 | 磁盘、网络与救援
+78 | 经审阅的流程
+79 | 诊断只读；系统更改始终需要审阅
+80 | 阅读系统管理指南 →
+81 | 164 个 Fastfetch 配置，在你的机器上实时预览
+82 | Configs 上方专设 Fastfetch 页面。浏览 Danny 的 2 个内置预设和来自十个来源、固定提交的 162 个社区布局，预览真实 ANSI 输出，更换发行版或自定义徽标，一键应用并可撤销。
+83 | 全部精选
+84 | Danny 的预设
+88 | 官方示例
+89 | 按来源筛选精选 Fastfetch 预设
+90 | 164 个目录配置 · 固定提交 · Git LFS SHA-256
+91 | 精选 Fastfetch 预设
+93 | 应用
+94 | 恢复上一个
+95 | 001.png · Kitty 图片徽标
+96 | 模拟的 fastfetch ANSI 实时预览
+97 | 预览会在你的机器上渲染 fastfetch 的真实输出，每次加载 4 个
+98 | 目录 JSON ↗
+99 | 实时 ANSI 预览
+100 | 以 16 色、256 色和 24 位色渲染你机器上的真实 fastfetch 输出，每次 4 张卡片
+101 | 一键应用与撤销
+102 | 自动备份 <1>~/.config/fastfetch/config.jsonc</1>，并提供 Undo 提示和 Restore 操作
+103 | 固定且经校验
+104 | 固定到确切的提交 SHA；Git LFS 徽标图片经 SHA-256 校验，路径也会正确改写
+105 | Kitty 图片徽标
+106 | 在 Kitty、Ghostty、WezTerm 和 Konsole 终端的输出旁显示徽标预览
+107 | 平易近人，绝非黑箱
+108 | 每个需要权限的操作都可见、尽可能可逆，并由你直接确认；本页还可实时切换主题。
+109 | 透明
+110 | 真实的软件包管理器终端
+111 | 安装和升级在你设定的终端中打开，照常提示密码、选择依赖并审阅 AUR 的 PKGBUILD。
+112 | 默认安全
+113 | 试运行、备份与回收站
+114 | 配置预设会先显示确切差异，并自动备份现有文件。AppCleaner 把残留移到桌面回收站，Ask AI 绝不自动执行命令。
+115 | 原生且快速
+116 | Rust、GTK4 与自定义配色
+117 | 没有 Electron 的负担。支持 System、Light、Dark、Stellar 和自定义十六进制配色，可选点击音效。
+118 | 实时配色与音效工作室
+119 | 在整个页面切换 ArchEasy 的配色，或开关点击音效
+120 | Arch 蓝（Store）
+121 | Arch 蓝
+122 | 珊瑚色（Workbench）
+123 | 珊瑚色
+124 | 薄荷绿（Fastfetch）
+125 | 薄荷绿
+126 | 琥珀金（Stacks）
+127 | 琥珀金
+128 | 青绿色（Snapshots）
+129 | 青绿色
+130 | 子系统配色预设
+131 | 点击音效已关闭
+132 | 逐步安装 ArchEasy
+133 | 使用一行终端命令，直接下载 <1>.tar.gz</1> 二进制或源码包，或按照下面的五步指南操作。
+135 | 版本与 SHA-256 ↗
+136 | 检查要求
+137 | 带图形桌面的 Arch Linux（或基于 Arch 的发行版）
+139 | 受支持的终端：Ghostty、foot、Alacritty、WezTerm、Konsole、Kitty、GNOME Terminal、Xfce Terminal 或 xterm
+140 | <1>sudo</1> 权限和可用的 Pacman 镜像
+141 | 更新并安装依赖
+142 | 从源码构建（方案 A 和 C）需要 <1>git</1> 和 <2>base-devel</2>。
+143 | 选择一种安装方式
+144 | 一行安装
+145 | A · Arch 软件包
+146 | B · 手动 .tar.gz
+147 | C · 从源码构建
+148 | 更新与卸载
+149 | 要求与指南
+150 | 安装方式
+151 | 把这一条命令粘贴到 Arch Linux 终端。它会下载 v0.1.2 的 <1>.tar.gz</1> 和 <2>.sha256</2>，校验完整性，把 <3>archeasy</3> 安装到 <4>~/.local/bin</4>，并添加应用菜单图标。
+152 | 确保 <1>~/.local/bin</1> 在 <2>PATH</2> 中，然后从应用菜单启动 ArchEasy
+153 | 下载 .tar.gz ↓
+154 | 推荐：通过 Pacman 安装，更新和移除都很干净，并始终构建最新代码。
+155 | 下载源码
+156 | 把配方复制到单独的构建文件夹
+157 | 构建并安装：Pacman 会请求确认并安装缺少的依赖
+158 | 构建时会运行测试，需要额外的几个测试工具。要跳过测试，请使用 <1>makepkg -si --nocheck</1>。
+159 | 安装程序、应用菜单启动项、图标和许可证（尚未上架 AUR）
+160 | 查看 scripts/PKGBUILD →
+161 | 最快的手动安装，无需编译。包含最新发布版本；更新的内容请用方案 A 或 C。
+162 | 下载压缩包及其校验和
+163 | 校验下载：必须显示 <1>OK</1>
+164 | 解压并安装程序和启动项
+165 | 如果 <1>archeasy</1> 提示“command not found”，请把 <2>~/.local/bin</2> 加入 <3>PATH</3> 并重新登录
+166 | 在 Arch 上为 Arch 构建 · 不包含 GTK4 和 Libadwaita
+167 | GitHub 版本 →
+168 | 适合直接用 Rust 和 Cargo 构建最新代码的开发者。
+169 | 安装 Rust
+170 | 下载、构建并安装程序和启动项
+171 | 如果 <1>archeasy</1> 提示“command not found”，请把 <2>~/.cargo/bin</2> 加入 <3>PATH</3> 并重新登录
+172 | 启动项和图标安装在 <1>~/.local/share</1> 下
+173 | 开发与构建指南 →
+174 | 更新
+175 | 方案 A：在 <1>~/archeasy-package</1> 中再次运行 <2>makepkg -si</2> 获取最新代码
+176 | 方案 B：用更新的版本压缩包重复方案 B
+177 | 方案 C：在 <1>ArchEasy</1> 中运行 <2>git pull && cargo install --path . --locked --force</2>
+178 | 在应用中打开 About → Check for updates，查看是否有新版本
+179 | 卸载
+180 | 设置位于 <1>~/.config/archeasy</1>，要彻底卸载请一并删除。
+181 | 系统要求
+182 | Arch Linux 桌面（x86_64，或从源码构建的 aarch64）
+183 | <1>pacman</1>、<2>curl</2>、<3>polkit</3> 和受支持的终端（Ghostty、foot、Alacritty、WezTerm、Konsole、Kitty、GNOME Terminal、Xfce Terminal、xterm）
+184 | 在应用中运行 Setup ArchEasy，配置 Flatpak、Flathub 和 <1>paru</1>
+185 | 文档指南
+186 | 工作台 ↗
+187 | 系统更新 ↗
+188 | 游戏设置 ↗
+189 | 开发者工具 ↗
+190 | GitHub 发布页 ↗
+191 | 配置与预设 ↗
+192 | 备份与导出 ↗
+193 | 询问 AI ↗
+194 | 启动 ArchEasy
+195 | 从应用菜单打开 ArchEasy，或运行：
+196 | 运行首次设置
+197 | 点击顶栏的 Setup ArchEasy。它会升级系统，安装 Flatpak、构建工具和 Python，在你审阅 PKGBUILD 后构建 <1>paru</1> 以支持 AUR，并添加 Flathub。
+198 | 我做的其他开源工具
+199 | 免费开源、各有独立网站的应用，先从最适合搭配 ArchEasy 的 Linux 工具开始。
+200 | Linux 与 GTK 4 伙伴应用
+201 | 以同样方式打造的原生 Rust 和 GTK 4 应用与 Linux 配置
+202 | 伙伴
+204 | 原生 Rust 和 GTK 4 Linux 启动器：应用、文件、计算、剪贴板和本地 AI，一个快捷键搞定。
+206 | 网站 ↗
+207 | NixOS 与 Dotfiles
+208 | 声明式 NixOS Flakes、Home Manager、Hyprland 和 GNOME 桌面配置、自动备份和 k3s 家庭实验室。
+209 | NixOS · Linux
+211 | 原生 Rust 和 GTK 4 环形拖放转换器与工具轮盘，支持图片、音频、视频、文档和压缩包。
+214 | 一键式 Fastfetch 配置工作室，带实时 PTY 预览、5 个社区包、自定义 PNG/SVG 徽标上传缩放和备份。
+215 | 更多应用与网站
+216 | 桌面小组件、文件工具以及 Windows 和 Linux 实用程序
+217 | 文件
+219 | 文件管理器，支持标签页、多种视图、即时模糊搜索、快速预览、主题和锁定文件夹。
+221 | 系统监测
+223 | 始终置顶的安静小组件，显示游戏 FPS、CPU 和 GPU 温度、风扇转速和蓝牙电量。
+224 | 侧边栏
+226 | 常用应用和最小化窗口预览收在一个边缘侧边栏里，灵感来自 Stage Manager。
+227 | 刘海
+229 | 桌面刘海：时钟、天气、正在播放、专注计时、笔记、剪贴板和分应用音量混合器。
+230 | 时钟
+232 | 安静可定制的桌面时钟小组件，16 款预设，没有遥测，无需管理员权限。
+234 | GitHub 上的所有项目
+235 | 直接在 GitHub 上浏览所有仓库、发布程序和开源实验。
+236 | 开源
+237 | 浏览 ↗
+238 | 由 Danny Rudd 制作 · MIT 许可 · 与 Arch Linux 无关联
+239 | 仓库
+240 | 版本发布
+241 | 问题反馈
+242 | 许可证
+243 | 关闭预览
+244 | 截图预览
+245 | 点击音效已开启
+246 | GitHub 与任务搜索
+247 | 无需 AI 即可匹配 "video editor like Premiere" 这样的查询，并用 SHA-256 校验版本。
+248 | 系统侧边栏
+249 | 诊断与更新
+250 | 一个侧边栏，管理整个 Arch 桌面。
+251 | 每个工作台模块都把只读硬件诊断、经审阅的软件包更新和有指引的手动恢复分开，不会背着你做任何事。
+252 | 模块
+253 | 检查
+254 | 授权
+255 | 浏览工作台
+256 | 经审阅的更新
+257 | 升级前检查锁和空间，显示最新的 checkupdates 预览，并可选创建快照。
+258 | 实时监测
+259 | 以只读方式显示 CPU、内存、GPU、交换空间、磁盘健康和失败的 systemd 单元。
+260 | 驱动与内核检查
+261 | 检测 linux、zen、lts 和 hardened 内核及对应的 DKMS 头文件，不做盲目修改。
+262 | AppCleaner 与救援
+263 | 把残留的应用文件夹移到桌面回收站，磁盘或启动恢复始终有指引并手动进行。
+264 | 配置画廊
+265 | 164 个固定提交的布局
+266 | 在你的真实机器上实时预览。
+267 | 浏览 Danny 的 2 个内置预设和来自十个来源、固定提交的 162 个社区布局。预览真实 ANSI 输出，更换徽标，一键应用并可撤销。
+268 | 配置
+269 | 图片
+270 | 打开 Fastfetch 画廊
+271 | 以 16 色、256 色和 24 位色渲染你机器上的真实 fastfetch 输出，每次 4 张卡片。
+272 | 一键撤销
+273 | 自动备份 ~/.config/fastfetch/config.jsonc，并提供 Undo 提示和 Restore 操作。
+274 | 固定提交
+275 | 固定到确切的提交 SHA；Git LFS 徽标文件经 SHA-256 校验，路径也会正确改写。
+276 | 在 Kitty、Ghostty、WezTerm 和 Konsole 的输出旁显示自定义 PNG/SVG 徽标预览。
+277 | 环境预设
+278 | 游戏与开发套件
+279 | 精选组合，附实时终端日志。
+280 | 为游戏或软件开发准备 x86_64 Arch 桌面：匹配的 64/32 位 Vulkan 库、容器运行时和互动日志。
+281 | 开发套件
+283 | 终端
+284 | 查看安装指南
+285 | 游戏与创作
+286 | 在你明确同意后安装 Steam、Heroic、Lutris、MangoHud、GameMode 和 multilib Vulkan 驱动。
+287 | 开发者预设
+288 | 提供 Basic、Full Stack、Linux App 和 AI Developer 工具包，并检查环境版本。
+289 | 重试未完成项
+290 | 可在中途安全取消，或在安装中断后只重试未完成的工具。
+291 | Ask AI 建议
+292 | 可选的 ChatGPT、Gemini 或 Claude 建议仅供阅读，绝不自动执行。
+293 | 备份与回滚
+294 | Restic、差异与回收站
+295 | 平易近人，绝非黑箱。
+296 | 把 Timeshift 或 Snapper 文件系统快照与加密的 Restic 备份、Config Timeline 差异和可移植的 setup-my-pc.sh 导出结合使用。
+297 | 引擎
+298 | 阅读安全模型
+299 | 快照与 Restic
+300 | 检查 Timeshift 或 Snapper，并在本地挂载的存储上创建加密的 Restic 备份。
+301 | Config Timeline
+302 | 预览确切的试运行差异，保存前验证 Fish 语法，并可回滚到带日期的版本。
+303 | 可移植导出
+304 | 把完整配置导出为 ZIP 或到 Google Drive，或生成可移植的 setup-my-pc.sh 脚本。
+305 | 安全清理到回收站
+306 | AppCleaner 和孤立包检查会把所选残留文件夹移到桌面回收站，而不是 rm -rf。
+307 | 已复制
+308 | 选中并复制
+309 | 克隆源码，用 Cargo 构建发布版本，并注册启动项
+310 | 构建并安装由 Pacman 管理的原生 Arch Linux 软件包
+311 | 非线性视频编辑器（KDE）
+312 | 跨平台视频编辑器
+313 | 专业剪辑与调色
+314 | Valve 数字商店与 Proton 运行时
+315 | Epic、GOG 和 Amazon 启动器
+316 | Vulkan 与 OpenGL 性能叠加层
+317 | GPU 加速的原生终端
+318 | 极简快速的 shell 提示符
+319 | PKGBUILD 与经校验的版本
+320 | ArchEasy 的 Configs 页面，带内置预设、试运行预览和备份控制
+321 | 配置与预设 — 应用前预览更改，备份到 ZIP 或 Google Drive，并浏览 Config Timeline 差异
+322 | ArchEasy 的 Installed 标签页，显示 Pacman、AUR 和 Flatpak 的来源占比
+323 | 已安装软件 — 按 Pacman、AUR 和 Flatpak 分类，可即时筛选和移除
+324 | 查看实时系统健康指标，并在预先安全检查、可选快照和持久日志的保障下运行经审阅的 Arch 官方升级。
+325 | 预先检查锁、磁盘空间和仓库
+326 | 运行 sudo pacman -Syu 前显示最新 checkupdates 预览
+327 | 升级前可选创建 Timeshift 或 Snapper 快照
+328 | 随后用 paru 或 yay (-Sua) 更新 AUR 软件包
+329 | 独立的 Flatpak 更新流程和持久的私有日志
+330 | 实时查看 CPU、内存、GPU、交换空间、磁盘和失败单元
+331 | 阅读系统管理指南
+332 | 经审阅的安装
+333 | 为游戏或内容创作准备 x86_64 Arch Linux 桌面：匹配的 64/32 位 Vulkan 库、实时日志和图形化 polkit 授权。
+334 | Steam、Heroic、Lutris、MangoHud、GameMode 和 Vulkan 工具
+335 | 更改 multilib 仓库前需明确同意并备份
+336 | 优先使用 Arch 官方软件包，经同意可改用 Flathub
+337 | 面向视频、音频、3D 和直播的 Creator Studio
+338 | 取消阶段、重试未完成工具和总结报告
+339 | 不会自动添加第三方仓库或隐藏的 AUR 助手
+340 | 阅读游戏设置指南
+341 | 用可定制的预设和环境检查，配置语言、编辑器、容器、数据库、Linux 图形工具包和 AI 编程工具。
+342 | 预设：Basic、Full Stack、Linux App 和 AI Developer
+343 | 环境检查会报告工具版本和缺少的依赖
+344 | 安装前审阅确切操作和软件包来源
+345 | 可展开的实时日志，带互动回复框
+346 | 中断后只重试未完成的工具
+347 | 绝不悄悄修改 shell 配置、用户组或服务
+348 | 阅读开发者工具指南
+349 | 经审阅且有指引
+350 | 结合手动文件系统快照、加密的 Restic 备份、ZIP/Drive 配置归档和可移植的 setup-my-pc.sh 导出。
+351 | 检查文件系统和快照工具（Timeshift / Snapper）
+352 | 把加密的 Restic 备份存到本地挂载的仓库
+353 | Export my system：生成可移植的 setup-my-pc.sh 脚本
+354 | Config Timeline 提供带日期的版本和并排差异
+355 | 自动验证 Fish 语法并回滚事务
+356 | 为安全起见，root 恢复和快照计划保持指引式操作
+357 | 阅读备份与恢复指南
+358 | 只读 + 经审阅
+359 | 查看运行中的内核、GPU PCI 设备、NVIDIA DKMS 头文件、电源配置和屏幕背光，不做盲目的自动配置。
+360 | 检测 linux、linux-zen、linux-lts 和 linux-hardened 内核
+361 | 查看 GPU PCI 信息，区分 DKMS 与内核驱动
+362 | 为检测到的 DKMS 验证匹配的内核头文件
+363 | 笔记本优化：查看现有电源配置和背光
+364 | 桌面定制：GNOME 颜色偏好，可还原
+365 | 直达 Arch Wiki 驱动指南；不会悄悄修改启动项
+366 | 阅读工作台功能对照表
+367 | 磁盘、网络与系统救援
+368 | 只读 + 有指引
+369 | 诊断存储健康、网络和防火墙状态、孤立软件包和 Pacman 缓存膨胀；破坏性修复始终有指引并手动进行。
+370 | 磁盘管理与 SMART 硬件检查（需 smartmontools）
+371 | 防火墙和 SSH 的只读网络与安全诊断
+372 | 查找孤立软件包 (pacman -Qdt)，移除前再次检查
+373 | 用 paccache --remove --keep 3 安全清理 Pacman 缓存
+374 | AppCleaner 扫描应用缓存，把所选路径移到回收站
+375 | 启动/磁盘修复和休眠始终有指引，绝不冒险
+376 | 阅读工作台与救援指南
+377 | 内置
+378 | Arch ASCII 艺术，搭配内核、Hyprland、Fish、内存和磁盘信息。
+379 | 8 款主题
+380 | 来自 iamanuclearwarhead/fastfetch-configs 的带框 Mocha 配色（另有 Tokyo Night、Gruvbox 和 Nordic）。
+382 | 14 个图片徽标预设（01–14）之一。通过 Git LFS 下载对应 PNG，用 SHA-256 校验，并正确改写路径。
+383 | 8 种布局
+384 | 来自 LierB/fastfetch 的极简布局，另有小号 Arch 徽标、ASCII 艺术和 ASCII 猫预设。
+385 | 31 个官方示例
+386 | 全部 31 个 fastfetch 官方示例配置，固定到 fastfetch-cli/fastfetch 的确切提交。
+387 | 已应用 {name} → ~/.config/fastfetch/config.jsonc（已备份之前的配置 · 可 Undo）
+388 | 已恢复上次应用前的 fastfetch 配置

@@ -23,7 +23,20 @@
     href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
+  <link rel="canonical" href="https://danny19862025.github.io/ArchEasy/">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="en" href="https://danny19862025.github.io/ArchEasy/">
+  <link rel="alternate" hreflang="fa" href="https://danny19862025.github.io/ArchEasy/fa/">
+  <link rel="alternate" hreflang="es" href="https://danny19862025.github.io/ArchEasy/es/">
+  <link rel="alternate" hreflang="fr" href="https://danny19862025.github.io/ArchEasy/fr/">
+  <link rel="alternate" hreflang="de" href="https://danny19862025.github.io/ArchEasy/de/">
+  <link rel="alternate" hreflang="pt-BR" href="https://danny19862025.github.io/ArchEasy/pt/">
+  <link rel="alternate" hreflang="ar" href="https://danny19862025.github.io/ArchEasy/ar/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://danny19862025.github.io/ArchEasy/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://danny19862025.github.io/ArchEasy/">
+  <!-- /hreflang -->
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="lang.css" />
 </head>
 <body>
   <a class="skip-link" href="#overview">Skip to content</a>
@@ -62,6 +75,8 @@
             <path d="M0 5h16M12 1l4 4-4 4" />
           </svg>
         </a>
+
+        <!-- languages --><details class="lang" translate="no"><summary aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">English</span></summary><ul><li><a href="./" lang="en" hreflang="en" aria-current="true">English</a></li><li><a href="fa/" lang="fa" hreflang="fa">فارسی</a></li><li><a href="es/" lang="es" hreflang="es">Español</a></li><li><a href="fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="pt/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details><!-- /languages -->
 
         <button
           class="icon-btn nav-menu-btn"
@@ -130,7 +145,7 @@
               <div class="title-num" aria-hidden="true">
                 <span class="tn-digits" id="idx">01</span>
               </div>
-              <h1 class="hero-name" id="name">STORE</h1>
+              <h1 class="hero-name" id="name" translate="no">STORE</h1>
             </div>
 
             <p class="hero-tagline r" style="--d: 1" id="tagline">
@@ -451,7 +466,7 @@
                 </div>
               </div>
 
-              <div class="ff-terminal-wrap">
+              <div class="ff-terminal-wrap" translate="no">
                 <div class="ff-logo-card" id="ffLogoCard" hidden>
                   <div class="ff-logo-art" aria-hidden="true">
                     <img src="assets/archlinux-logo.svg" alt="" width="44" height="44" />
@@ -1124,6 +1139,7 @@ rm -f ~/.local/share/applications/archeasy.desktop \
     </figure>
   </div>
 
-  <script src="app.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

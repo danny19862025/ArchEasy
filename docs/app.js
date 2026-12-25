@@ -1,6 +1,8 @@
 (() => {
   'use strict';
 
+  // Pages in language folders share this script, so image paths start from it.
+  const ASSETS = new URL('assets/', document.currentScript.src).href;
   const root = document.documentElement;
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (selector) => document.querySelector(selector);
@@ -16,7 +18,7 @@
     if (!soundToggleBtn) return;
     soundToggleBtn.setAttribute('aria-pressed', String(soundEnabled));
     if (soundToggleLabel) {
-      soundToggleLabel.textContent = soundEnabled ? 'Click sound on' : 'Click sound off';
+      soundToggleLabel.textContent = soundEnabled ? tr('Click sound on') : tr('Click sound off');
     }
   }
 
@@ -88,107 +90,107 @@
   const MODULES = [
     {
       name: 'STORE',
-      role: 'Package Centre',
-      topo: 'Unified four-source query',
-      tagline: 'Software made simple for Arch Linux.',
-      desc: 'Search Pacman, AUR, Flatpak, and GitHub together in one native Rust and GTK4 desktop app. Queue packages across sources and run reviewed installs in your real terminal.',
+      role: tr('Package Centre'),
+      topo: tr('Unified four-source query'),
+      tagline: tr('Software made simple for Arch Linux.'),
+      desc: tr('Search Pacman, AUR, Flatpak, and GitHub together in one native Rust and GTK4 desktop app. Queue packages across sources and run reviewed installs in your real terminal.'),
       stats: [
-        ['Sources', '4'],
-        ['Fastfetch', '164'],
-        ['Runtime', 'GTK4']
+        [tr('Sources'), '4'],
+        [tr('Fastfetch'), '164'],
+        [tr('Runtime'), 'GTK4']
       ],
       jumpHref: '#sources',
-      jumpLabel: 'Inspect sources',
+      jumpLabel: tr('Inspect sources'),
       theme: { c1: '#3daee9', c2: '#9ad8f8', c3: '#ebf7fe', bg1: '#060b11', bg2: '#0d2233' },
       abilities: [
-        ['arch', 'Pacman official', 'Searches locally synced Arch repositories and installs through reviewed sudo pacman -Syu --needed.'],
-        ['cube', 'AUR via paru or yay', 'Queries the online AUR RPC API and builds with full PKGBUILD inspection inside your terminal.'],
-        ['layers', 'Flatpak & Flathub', 'Browses AppStream catalogs and lets you toggle per-user sandbox permissions visually.'],
-        ['code', 'GitHub & task search', 'Matches plain task queries like "video editor like Premiere" without AI calls and verifies SHA-256 releases.']
+        ['arch', tr('Pacman official'), tr('Searches locally synced Arch repositories and installs through reviewed sudo pacman -Syu --needed.')],
+        ['cube', tr('AUR via paru or yay'), tr('Queries the online AUR RPC API and builds with full PKGBUILD inspection inside your terminal.')],
+        ['layers', tr('Flatpak & Flathub'), tr('Browses AppStream catalogs and lets you toggle per-user sandbox permissions visually.')],
+        ['code', tr('GitHub & task search'), tr('Matches plain task queries like "video editor like Premiere" without AI calls and verifies SHA-256 releases.')]
       ]
     },
     {
       name: 'WORKBENCH',
-      role: 'System Sidebar',
-      topo: 'Diagnostics & updates',
-      tagline: 'One sidebar for your entire Arch desktop.',
-      desc: 'Every workbench module separates read-only hardware diagnostics, reviewed package updates, and guided manual recovery so nothing happens behind your back.',
+      role: tr('System Sidebar'),
+      topo: tr('Diagnostics & updates'),
+      tagline: tr('One sidebar for your entire Arch desktop.'),
+      desc: tr('Every workbench module separates read-only hardware diagnostics, reviewed package updates, and guided manual recovery so nothing happens behind your back.'),
       stats: [
-        ['Modules', '6'],
-        ['Check', 'Pre-flight'],
-        ['Auth', 'Polkit']
+        [tr('Modules'), '6'],
+        [tr('Check'), 'Pre-flight'],
+        [tr('Auth'), 'Polkit']
       ],
       jumpHref: '#workbench',
-      jumpLabel: 'Explore workbench',
+      jumpLabel: tr('Explore workbench'),
       theme: { c1: '#ff7a5c', c2: '#ffb5a3', c3: '#fff1ed', bg1: '#0e0807', bg2: '#2a1410' },
       abilities: [
-        ['loop', 'Reviewed updates', 'Runs pre-flight lock and space checks, fresh checkupdates previews, and optional snapshots before upgrading.'],
-        ['pulse', 'Live telemetry', 'Displays CPU, memory, GPU, swap, disk health, and failed systemd units in read-only views.'],
-        ['shield', 'Driver & kernel check', 'Detects linux, zen, lts, and hardened kernels plus matching DKMS headers without blind edits.'],
-        ['sliders', 'AppCleaner & rescue', 'Scans leftover app folders into desktop Trash and keeps disk or boot recovery guided and manual.']
+        ['loop', tr('Reviewed updates'), tr('Runs pre-flight lock and space checks, fresh checkupdates previews, and optional snapshots before upgrading.')],
+        ['pulse', tr('Live telemetry'), tr('Displays CPU, memory, GPU, swap, disk health, and failed systemd units in read-only views.')],
+        ['shield', tr('Driver & kernel check'), tr('Detects linux, zen, lts, and hardened kernels plus matching DKMS headers without blind edits.')],
+        ['sliders', tr('AppCleaner & rescue'), tr('Scans leftover app folders into desktop Trash and keeps disk or boot recovery guided and manual.')]
       ]
     },
     {
       name: 'FASTFETCH',
-      role: 'Config Gallery',
-      topo: '164 commit-pinned layouts',
-      tagline: 'Live-previewed on your real machine.',
-      desc: 'Browse Danny’s 2 built-in presets and 162 commit-pinned community layouts from ten sources. Preview real ANSI escape output, swap logos, and apply in one click with undo.',
+      role: tr('Config Gallery'),
+      topo: tr('164 commit-pinned layouts'),
+      tagline: tr('Live-previewed on your real machine.'),
+      desc: tr('Browse Danny’s 2 built-in presets and 162 commit-pinned community layouts from ten sources. Preview real ANSI escape output, swap logos, and apply in one click with undo.'),
       stats: [
-        ['Configs', '164'],
-        ['Sources', '10'],
-        ['Images', 'SHA-256']
+        [tr('Configs'), '164'],
+        [tr('Sources'), '10'],
+        [tr('Images'), 'SHA-256']
       ],
       jumpHref: '#fastfetch',
-      jumpLabel: 'Open Fastfetch gallery',
+      jumpLabel: tr('Open Fastfetch gallery'),
       theme: { c1: '#34c98e', c2: '#92e8c4', c3: '#ebfdf5', bg1: '#050d0a', bg2: '#0c291d' },
       abilities: [
-        ['terminal', 'Live ANSI previews', 'Renders your real machine fastfetch output with 16, 256, and 24-bit colour escapes, 4 cards at a time.'],
-        ['eye', 'One-click undo', 'Backs up ~/.config/fastfetch/config.jsonc automatically with an Undo toast and Restore action.'],
-        ['lock', 'Commit-pinned', 'Pinned to exact commit SHAs; Git LFS logo assets are SHA-256 checked and paths rewritten cleanly.'],
-        ['image', 'Kitty image logos', 'Renders custom PNG/SVG logo previews alongside output for Kitty, Ghostty, WezTerm, and Konsole.']
+        ['terminal', tr('Live ANSI previews'), tr('Renders your real machine fastfetch output with 16, 256, and 24-bit colour escapes, 4 cards at a time.')],
+        ['eye', tr('One-click undo'), tr('Backs up ~/.config/fastfetch/config.jsonc automatically with an Undo toast and Restore action.')],
+        ['lock', tr('Commit-pinned'), tr('Pinned to exact commit SHAs; Git LFS logo assets are SHA-256 checked and paths rewritten cleanly.')],
+        ['image', tr('Kitty image logos'), tr('Renders custom PNG/SVG logo previews alongside output for Kitty, Ghostty, WezTerm, and Konsole.')]
       ]
     },
     {
       name: 'STACKS',
-      role: 'Setup Presets',
-      topo: 'Gaming & Developer kits',
-      tagline: 'Curated stacks with live terminal logs.',
-      desc: 'Prepare an x86_64 Arch desktop for gaming or software development with matching 64/32-bit Vulkan libraries, container runtimes, and interactive log streaming.',
+      role: tr('Setup Presets'),
+      topo: tr('Gaming & Developer kits'),
+      tagline: tr('Curated stacks with live terminal logs.'),
+      desc: tr('Prepare an x86_64 Arch desktop for gaming or software development with matching 64/32-bit Vulkan libraries, container runtimes, and interactive log streaming.'),
       stats: [
-        ['Dev kits', '4'],
-        ['Vulkan', '64/32-bit'],
-        ['Shells', '9 terms']
+        [tr('Dev kits'), '4'],
+        [tr('Vulkan'), '64/32-bit'],
+        [tr('Shells'), '9 terms']
       ],
       jumpHref: '#install',
-      jumpLabel: 'View install guide',
+      jumpLabel: tr('View install guide'),
       theme: { c1: '#eab043', c2: '#f8d794', c3: '#fef8eb', bg1: '#0d0a04', bg2: '#291e09' },
       abilities: [
-        ['gamepad', 'Gaming & Creator', 'Installs Steam, Heroic, Lutris, MangoHud, GameMode, and multilib Vulkan drivers with explicit approval.'],
-        ['fork', 'Developer presets', 'Provides Basic, Full Stack, Linux App, and AI Developer toolkits with environment version checks.'],
-        ['filter', 'Retry incomplete', 'Cancel mid-stage safely or retry only incomplete tools after an interrupted installation run.'],
-        ['code', 'Ask AI suggestions', 'Optional ChatGPT, Gemini, or Claude suggestions stay read-only and are never auto-executed.']
+        ['gamepad', tr('Gaming & Creator'), tr('Installs Steam, Heroic, Lutris, MangoHud, GameMode, and multilib Vulkan drivers with explicit approval.')],
+        ['fork', tr('Developer presets'), tr('Provides Basic, Full Stack, Linux App, and AI Developer toolkits with environment version checks.')],
+        ['filter', tr('Retry incomplete'), tr('Cancel mid-stage safely or retry only incomplete tools after an interrupted installation run.')],
+        ['code', tr('Ask AI suggestions'), tr('Optional ChatGPT, Gemini, or Claude suggestions stay read-only and are never auto-executed.')]
       ]
     },
     {
       name: 'SNAPSHOTS',
-      role: 'Backup & Rollback',
-      topo: 'Restic, diffs & Trash',
-      tagline: 'Approachable, never a black box.',
-      desc: 'Pair Timeshift or Snapper filesystem snapshots with encrypted Restic file backups, Config Timeline diffs, and portable setup-my-pc.sh exports.',
+      role: tr('Backup & Rollback'),
+      topo: tr('Restic, diffs & Trash'),
+      tagline: tr('Approachable, never a black box.'),
+      desc: tr('Pair Timeshift or Snapper filesystem snapshots with encrypted Restic file backups, Config Timeline diffs, and portable setup-my-pc.sh exports.'),
       stats: [
-        ['Engine', 'Restic'],
-        ['Configs', 'Diff + Undo'],
-        ['License', 'MIT']
+        [tr('Engine'), 'Restic'],
+        [tr('Configs'), 'Diff + Undo'],
+        [tr('License'), 'MIT']
       ],
       jumpHref: '#principles',
-      jumpLabel: 'Read safety model',
+      jumpLabel: tr('Read safety model'),
       theme: { c1: '#4ec6c0', c2: '#a4e4e1', c3: '#eefbfa', bg1: '#050c0d', bg2: '#0d2629' },
       abilities: [
-        ['shield', 'Snapshots & Restic', 'Inspect Timeshift or Snapper providers and create encrypted Restic backups to local-mounted storage.'],
-        ['merge', 'Config Timeline', 'Preview exact dry-run diffs, validate Fish syntax before saving, and roll back dated config versions.'],
-        ['layers', 'Portable exports', 'Export full setup archives to ZIP or Google Drive, or generate a portable setup-my-pc.sh script.'],
-        ['trash', 'Safe Trash cleanup', 'AppCleaner and orphan checks move selected leftover folders to desktop Trash rather than rm -rf.']
+        ['shield', tr('Snapshots & Restic'), tr('Inspect Timeshift or Snapper providers and create encrypted Restic backups to local-mounted storage.')],
+        ['merge', tr('Config Timeline'), tr('Preview exact dry-run diffs, validate Fish syntax before saving, and roll back dated config versions.')],
+        ['layers', tr('Portable exports'), tr('Export full setup archives to ZIP or Google Drive, or generate a portable setup-my-pc.sh script.')],
+        ['trash', tr('Safe Trash cleanup'), tr('AppCleaner and orphan checks move selected leftover folders to desktop Trash rather than rm -rf.')]
       ]
     }
   ];
@@ -972,7 +974,7 @@
     try {
       await navigator.clipboard.writeText(text.trim());
       const prev = btn.textContent;
-      btn.textContent = 'Copied';
+      btn.textContent = tr('Copied');
       btn.classList.add('copied');
       playClick(760);
       setTimeout(() => {
@@ -981,7 +983,7 @@
       }, 1600);
     } catch (err) {
       console.warn('Clipboard copy failed:', err);
-      btn.textContent = 'Select & copy';
+      btn.textContent = tr('Select & copy');
     }
   }
 
@@ -996,15 +998,15 @@
   const quickInstallData = {
     binary: {
       code: 'curl -fLO https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz && curl -fLO https://github.com/danny19862025/ArchEasy/releases/latest/download/archeasy-0.1.2-x86_64-linux.tar.gz.sha256 && sha256sum -c archeasy-0.1.2-x86_64-linux.tar.gz.sha256 && tar -xzf archeasy-0.1.2-x86_64-linux.tar.gz && install -Dm755 archeasy-0.1.2-x86_64-linux/archeasy "$HOME/.local/bin/archeasy" && bash archeasy-0.1.2-x86_64-linux/scripts/install-desktop.sh',
-      hint: 'Downloads, verifies SHA-256, extracts, and installs the desktop launcher'
+      hint: tr('Downloads, verifies SHA-256, extracts, and installs the desktop launcher')
     },
     cargo: {
       code: 'git clone https://github.com/danny19862025/ArchEasy.git && cd ArchEasy && cargo install --path . --locked && bash scripts/install-desktop.sh',
-      hint: 'Clones source, builds the release binary with Cargo, and registers the launcher'
+      hint: tr('Clones source, builds the release binary with Cargo, and registers the launcher')
     },
     pkgbuild: {
       code: 'git clone https://github.com/danny19862025/ArchEasy.git && mkdir -p ~/archeasy-package && cp ArchEasy/scripts/PKGBUILD ~/archeasy-package/ && cd ~/archeasy-package && makepkg -si',
-      hint: 'Builds and installs a native Arch Linux package managed by Pacman'
+      hint: tr('Builds and installs a native Arch Linux package managed by Pacman')
     }
   };
 
@@ -1037,19 +1039,19 @@
   /* Task Search Preview */
   const demoQueries = {
     video: [
-      { name: 'kdenlive', desc: 'Non-linear video editor (KDE)', src: 'Pacman' },
-      { name: 'shotcut', desc: 'Cross-platform video editor', src: 'Flatpak' },
-      { name: 'davinci-resolve', desc: 'Professional editing & colour grading', src: 'AUR' }
+      { name: 'kdenlive', desc: tr('Non-linear video editor (KDE)'), src: 'Pacman' },
+      { name: 'shotcut', desc: tr('Cross-platform video editor'), src: 'Flatpak' },
+      { name: 'davinci-resolve', desc: tr('Professional editing & colour grading'), src: 'AUR' }
     ],
     gaming: [
-      { name: 'steam', desc: 'Valve digital storefront & Proton runtime', src: 'Pacman' },
-      { name: 'heroic-games-launcher-bin', desc: 'Epic, GOG & Amazon launcher', src: 'AUR' },
-      { name: 'mangohud', desc: 'Vulkan & OpenGL performance overlay', src: 'Pacman' }
+      { name: 'steam', desc: tr('Valve digital storefront & Proton runtime'), src: 'Pacman' },
+      { name: 'heroic-games-launcher-bin', desc: tr('Epic, GOG & Amazon launcher'), src: 'AUR' },
+      { name: 'mangohud', desc: tr('Vulkan & OpenGL performance overlay'), src: 'Pacman' }
     ],
     terminal: [
-      { name: 'ghostty', desc: 'GPU-accelerated native terminal', src: 'Pacman' },
-      { name: 'starship', desc: 'Minimal, fast shell prompt', src: 'Pacman' },
-      { name: 'danny19862025/ArchEasy', desc: 'Root PKGBUILD & verified release', src: 'GitHub' }
+      { name: 'ghostty', desc: tr('GPU-accelerated native terminal'), src: 'Pacman' },
+      { name: 'starship', desc: tr('Minimal, fast shell prompt'), src: 'Pacman' },
+      { name: 'danny19862025/ArchEasy', desc: tr('Root PKGBUILD & verified release'), src: 'GitHub' }
     ]
   };
 
@@ -1097,19 +1099,19 @@
   /* Screenshot Gallery & Lightbox */
   const screenshots = {
     software: {
-      src: 'assets/software-centre.png',
-      alt: 'ArchEasy Software Centre with integrated workbench sidebar and multi-source search',
-      caption: 'Software Centre — unified Pacman, AUR, Flatpak, and GitHub search with the always-visible workbench sidebar'
+      src: ASSETS + 'software-centre.png',
+      alt: tr('ArchEasy Software Centre with integrated workbench sidebar and multi-source search'),
+      caption: tr('Software Centre — unified Pacman, AUR, Flatpak, and GitHub search with the always-visible workbench sidebar')
     },
     configs: {
-      src: 'assets/configs-workbench.png',
-      alt: 'ArchEasy Configs page with built-in presets, dry-run preview, and backup controls',
-      caption: 'Configs & Presets — preview changes before applying, back up to ZIP or Google Drive, and browse Config Timeline diffs'
+      src: ASSETS + 'configs-workbench.png',
+      alt: tr('ArchEasy Configs page with built-in presets, dry-run preview, and backup controls'),
+      caption: tr('Configs & Presets — preview changes before applying, back up to ZIP or Google Drive, and browse Config Timeline diffs')
     },
     installed: {
-      src: 'assets/installed.png',
-      alt: 'ArchEasy Installed tab showing source breakdown for Pacman, AUR, and Flatpak',
-      caption: 'Installed Software — source breakdown for Pacman, AUR, and Flatpak with instant filtering and removal'
+      src: ASSETS + 'installed.png',
+      alt: tr('ArchEasy Installed tab showing source breakdown for Pacman, AUR, and Flatpak'),
+      caption: tr('Installed Software — source breakdown for Pacman, AUR, and Flatpak with instant filtering and removal')
     }
   };
 
@@ -1180,99 +1182,99 @@
   /* Integrated Workbench Explorer */
   const wbModules = {
     updates: {
-      title: 'System Updates & Health',
-      badgeText: 'Reviewed workflow',
+      title: tr('System Updates & Health'),
+      badgeText: tr('Reviewed workflow'),
       badgeClass: 'reviewed',
-      lead: 'Inspect live system health metrics and run reviewed official Arch upgrades with pre-flight safety checks, optional snapshots, and persistent logs.',
+      lead: tr('Inspect live system health metrics and run reviewed official Arch upgrades with pre-flight safety checks, optional snapshots, and persistent logs.'),
       points: [
-        'Pre-flight lock, disk space, and repository checks',
-        'Fresh checkupdates preview before launching sudo pacman -Syu',
-        'Optional Timeshift or Snapper snapshot before upgrading',
-        'Follows up with paru or yay (-Sua) for AUR packages',
-        'Separate Flatpak update workflow & persistent private logs',
-        'Live CPU, memory, GPU, swap, disk, and failed-unit viewers'
+        tr('Pre-flight lock, disk space, and repository checks'),
+        tr('Fresh checkupdates preview before launching sudo pacman -Syu'),
+        tr('Optional Timeshift or Snapper snapshot before upgrading'),
+        tr('Follows up with paru or yay (-Sua) for AUR packages'),
+        tr('Separate Flatpak update workflow & persistent private logs'),
+        tr('Live CPU, memory, GPU, swap, disk, and failed-unit viewers')
       ],
-      docLabel: 'Read System Management Guide',
+      docLabel: tr('Read System Management Guide'),
       docUrl: 'https://github.com/danny19862025/ArchEasy/blob/main/docs/system-management.md'
     },
     gaming: {
-      title: 'Gaming & Creator Studio',
-      badgeText: 'Reviewed install',
+      title: tr('Gaming & Creator Studio'),
+      badgeText: tr('Reviewed install'),
       badgeClass: 'reviewed',
-      lead: 'Prepare an x86_64 Arch Linux desktop for gaming or content creation with matching 64/32-bit Vulkan libraries, live logs, and graphical polkit auth.',
+      lead: tr('Prepare an x86_64 Arch Linux desktop for gaming or content creation with matching 64/32-bit Vulkan libraries, live logs, and graphical polkit auth.'),
       points: [
-        'Steam, Heroic, Lutris, MangoHud, GameMode, and Vulkan tools',
-        'Explicit approval and backup for multilib repository changes',
-        'Prefers official Arch packages with approved Flathub fallbacks',
-        'Creator Studio for video, audio, 3D, and streaming workflows',
-        'Stage cancellation, retry incomplete tools, and summary reports',
-        'No third-party repos or hidden AUR helpers added automatically'
+        tr('Steam, Heroic, Lutris, MangoHud, GameMode, and Vulkan tools'),
+        tr('Explicit approval and backup for multilib repository changes'),
+        tr('Prefers official Arch packages with approved Flathub fallbacks'),
+        tr('Creator Studio for video, audio, 3D, and streaming workflows'),
+        tr('Stage cancellation, retry incomplete tools, and summary reports'),
+        tr('No third-party repos or hidden AUR helpers added automatically')
       ],
-      docLabel: 'Read Gaming Setup Guide',
+      docLabel: tr('Read Gaming Setup Guide'),
       docUrl: 'https://github.com/danny19862025/ArchEasy/blob/main/docs/gaming.md'
     },
     developer: {
-      title: 'Developer Tools',
-      badgeText: 'Reviewed install',
+      title: tr('Developer Tools'),
+      badgeText: tr('Reviewed install'),
       badgeClass: 'reviewed',
-      lead: 'Bootstrap languages, editors, containers, databases, Linux GUI toolkits, and AI coding tools with customizable presets and environment checks.',
+      lead: tr('Bootstrap languages, editors, containers, databases, Linux GUI toolkits, and AI coding tools with customizable presets and environment checks.'),
       points: [
-        'Presets: Basic, Full Stack, Linux App, and AI Developer',
-        'Environment check reports tool versions and missing deps',
-        'Review exact operations and package sources before installing',
-        'Expandable live logs with interactive prompt response field',
-        'Retry only incomplete tools after an interrupted run',
-        'Never silently edits shell profiles, user groups, or services'
+        tr('Presets: Basic, Full Stack, Linux App, and AI Developer'),
+        tr('Environment check reports tool versions and missing deps'),
+        tr('Review exact operations and package sources before installing'),
+        tr('Expandable live logs with interactive prompt response field'),
+        tr('Retry only incomplete tools after an interrupted run'),
+        tr('Never silently edits shell profiles, user groups, or services')
       ],
-      docLabel: 'Read Developer Tools Guide',
+      docLabel: tr('Read Developer Tools Guide'),
       docUrl: 'https://github.com/danny19862025/ArchEasy/blob/main/docs/developer-tools.md'
     },
     backups: {
-      title: 'Backup, Restore & Migration',
-      badgeText: 'Reviewed & guided',
+      title: tr('Backup, Restore & Migration'),
+      badgeText: tr('Reviewed & guided'),
       badgeClass: 'reviewed',
-      lead: 'Combine manual filesystem snapshots, encrypted Restic file backups, ZIP/Drive config archives, and portable setup-my-pc.sh exports.',
+      lead: tr('Combine manual filesystem snapshots, encrypted Restic file backups, ZIP/Drive config archives, and portable setup-my-pc.sh exports.'),
       points: [
-        'Filesystem and snapshot provider inspection (Timeshift / Snapper)',
-        'Encrypted Restic file backups to local-mounted repositories',
-        'Export my system: generates portable setup-my-pc.sh script',
-        'Config Timeline with dated versions and side-by-side diffs',
-        'Automatic Fish syntax validation and transaction rollback',
-        'Root restore and snapshot scheduling stay guided for safety'
+        tr('Filesystem and snapshot provider inspection (Timeshift / Snapper)'),
+        tr('Encrypted Restic file backups to local-mounted repositories'),
+        tr('Export my system: generates portable setup-my-pc.sh script'),
+        tr('Config Timeline with dated versions and side-by-side diffs'),
+        tr('Automatic Fish syntax validation and transaction rollback'),
+        tr('Root restore and snapshot scheduling stay guided for safety')
       ],
-      docLabel: 'Read Backups & Recovery Guide',
+      docLabel: tr('Read Backups & Recovery Guide'),
       docUrl: 'https://github.com/danny19862025/ArchEasy/blob/main/docs/backups.md'
     },
     hardware: {
-      title: 'Hardware, Drivers & Laptop',
-      badgeText: 'Read-only + reviewed',
+      title: tr('Hardware, Drivers & Laptop'),
+      badgeText: tr('Read-only + reviewed'),
       badgeClass: 'readonly',
-      lead: 'Inspect your running kernel, GPU PCI devices, NVIDIA DKMS headers, power profiles, and display backlight without blind auto-configuration.',
+      lead: tr('Inspect your running kernel, GPU PCI devices, NVIDIA DKMS headers, power profiles, and display backlight without blind auto-configuration.'),
       points: [
-        'Detects linux, linux-zen, linux-lts, and linux-hardened kernels',
-        'Inspects GPU PCI info and distinguishes DKMS vs kernel drivers',
-        'Verifies matching kernel headers for detected DKMS setups',
-        'Laptop Optimisation: review existing power profiles & backlight',
-        'Desktop Customisation: GNOME colour preference with revert',
-        'Direct links to Arch Wiki driver guides; no silent boot edits'
+        tr('Detects linux, linux-zen, linux-lts, and linux-hardened kernels'),
+        tr('Inspects GPU PCI info and distinguishes DKMS vs kernel drivers'),
+        tr('Verifies matching kernel headers for detected DKMS setups'),
+        tr('Laptop Optimisation: review existing power profiles & backlight'),
+        tr('Desktop Customisation: GNOME colour preference with revert'),
+        tr('Direct links to Arch Wiki driver guides; no silent boot edits')
       ],
-      docLabel: 'Read Workbench Capability Matrix',
+      docLabel: tr('Read Workbench Capability Matrix'),
       docUrl: 'https://github.com/danny19862025/ArchEasy/blob/main/docs/workbench.md'
     },
     rescue: {
-      title: 'Disk, Network & System Rescue',
-      badgeText: 'Read-only + guided',
+      title: tr('Disk, Network & System Rescue'),
+      badgeText: tr('Read-only + guided'),
       badgeClass: 'guided',
-      lead: 'Diagnose storage health, network and firewall posture, orphan packages, and Pacman cache bloat while keeping destructive repairs guided and manual.',
+      lead: tr('Diagnose storage health, network and firewall posture, orphan packages, and Pacman cache bloat while keeping destructive repairs guided and manual.'),
       points: [
-        'Disk Manager & SMART hardware inspection (with smartmontools)',
-        'Network & Security read-only diagnostics for firewall & SSH',
-        'Find orphan packages (pacman -Qdt) with re-checked removal',
-        'Clean Pacman cache safely with paccache --remove --keep 3',
-        'AppCleaner scans app caches & moves selected paths to Trash',
-        'Boot/disk repair and hibernation remain guided, never risky'
+        tr('Disk Manager & SMART hardware inspection (with smartmontools)'),
+        tr('Network & Security read-only diagnostics for firewall & SSH'),
+        tr('Find orphan packages (pacman -Qdt) with re-checked removal'),
+        tr('Clean Pacman cache safely with paccache --remove --keep 3'),
+        tr('AppCleaner scans app caches & moves selected paths to Trash'),
+        tr('Boot/disk repair and hibernation remain guided, never risky')
       ],
-      docLabel: 'Read Workbench & Rescue Guide',
+      docLabel: tr('Read Workbench & Rescue Guide'),
       docUrl: 'https://github.com/danny19862025/ArchEasy/blob/main/docs/workbench.md'
     }
   };
@@ -1307,7 +1309,7 @@
       });
     }
     if (wbDocLink) {
-      wbDocLink.textContent = `${mod.docLabel} →`;
+      wbDocLink.textContent = `${mod.docLabel} ${document.dir === 'rtl' ? '←' : '→'}`;
       wbDocLink.href = mod.docUrl;
     }
   }
@@ -1325,10 +1327,10 @@
     {
       id: 'danny-ascii',
       source: 'danny',
-      sourceLabel: 'Danny’s presets',
+      sourceLabel: tr('Danny’s presets'),
       name: 'Arch ASCII Compact',
-      badge: 'Built-in',
-      desc: 'Arch ASCII art paired with kernel, Hyprland, Fish, memory, and disk telemetry.',
+      badge: tr('Built-in'),
+      desc: tr('Arch ASCII art paired with kernel, Hyprland, Fish, memory, and disk telemetry.'),
       logo: null,
       url: 'https://github.com/danny19862025/ArchEasy/blob/main/presets/fastfetch-gallery.json',
       output: `<span class="ff-c-sky">       /\\</span>        <span class="ff-c-sky ff-b">danny</span><span class="ff-c-dim">@</span><span class="ff-c-mint ff-b">archlinux</span>
@@ -1345,8 +1347,8 @@
       source: 'nuclear',
       sourceLabel: 'iamanuclearwarhead',
       name: 'Catppuccin Mocha',
-      badge: '8 themes',
-      desc: 'Box-framed Mocha palette from iamanuclearwarhead/fastfetch-configs (plus Tokyo Night, Gruvbox, and Nordic).',
+      badge: tr('8 themes'),
+      desc: tr('Box-framed Mocha palette from iamanuclearwarhead/fastfetch-configs (plus Tokyo Night, Gruvbox, and Nordic).'),
       logo: null,
       url: 'https://github.com/iamanuclearwarhead/fastfetch-configs',
       output: `<div class="ff-box"><span class="ff-box-title">Catppuccin Mocha</span><span class="ff-c-sky">OS</span>      Arch Linux x86_64
@@ -1360,8 +1362,8 @@
       source: 'maheswara',
       sourceLabel: 'Maheswara660',
       name: 'Maheswara660 · Preset 01',
-      badge: 'Git LFS',
-      desc: 'One of 14 image-logo presets (01–14). Downloads its matching PNG via Git LFS with SHA-256 verification and rewrites paths cleanly.',
+      badge: tr('Git LFS'),
+      desc: tr('One of 14 image-logo presets (01–14). Downloads its matching PNG via Git LFS with SHA-256 verification and rewrites paths cleanly.'),
       logo: '001.png · Kitty image logo',
       url: 'https://github.com/Maheswara660/fastfetch',
       output: `<span class="ff-c-pink ff-b">┌─ System</span>
@@ -1378,8 +1380,8 @@
       source: 'lierb',
       sourceLabel: 'LierB/fastfetch',
       name: 'LierB · Minimal',
-      badge: '8 layouts',
-      desc: 'Minimalist layout from LierB/fastfetch alongside small Arch logo, ASCII art, and ASCII cat presets.',
+      badge: tr('8 layouts'),
+      desc: tr('Minimalist layout from LierB/fastfetch alongside small Arch logo, ASCII art, and ASCII cat presets.'),
       logo: null,
       url: 'https://github.com/LierB/fastfetch',
       output: `  <span class="ff-c-sky ff-b">os</span>      Arch Linux
@@ -1393,10 +1395,10 @@
     {
       id: 'official-ex13',
       source: 'official',
-      sourceLabel: 'Official examples',
+      sourceLabel: tr('Official examples'),
       name: 'Official · Example 13',
-      badge: '31 upstream',
-      desc: 'All 31 upstream fastfetch example configs pinned to an exact commit from fastfetch-cli/fastfetch.',
+      badge: tr('31 upstream'),
+      desc: tr('All 31 upstream fastfetch example configs pinned to an exact commit from fastfetch-cli/fastfetch.'),
       logo: null,
       url: 'https://github.com/fastfetch-cli/fastfetch/tree/dev/presets/examples',
       output: `<span class="ff-c-mint ff-b">Hardware Information</span>
@@ -1474,7 +1476,7 @@
       btn.addEventListener('click', () => {
         renderFfPreview(preset);
         if (ffStatusText) {
-          ffStatusText.textContent = 'Previews render fastfetch’s real output on your machine, loaded 4 at a time';
+          ffStatusText.textContent = tr('Previews render fastfetch’s real output on your machine, loaded 4 at a time');
         }
         playClick(620);
       });
@@ -1501,14 +1503,14 @@
   ffApplyBtn?.addEventListener('click', () => {
     const found = ffPresets.find((p) => p.id === ffCurrentId);
     if (found && ffStatusText) {
-      ffStatusText.textContent = `Applied ${found.name} → ~/.config/fastfetch/config.jsonc (previous config backed up · Undo ready)`;
+      ffStatusText.textContent = tr('Applied {name} → ~/.config/fastfetch/config.jsonc (previous config backed up · Undo ready)').replace('{name}', found.name);
     }
     playClick(720);
   });
 
   ffRestoreBtn?.addEventListener('click', () => {
     if (ffStatusText) {
-      ffStatusText.textContent = 'Restored the fastfetch config from before your last Apply';
+      ffStatusText.textContent = tr('Restored the fastfetch config from before your last Apply');
     }
     playClick(540);
   });

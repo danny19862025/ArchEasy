@@ -1,0 +1,363 @@
+1 | ArchEasy — Softwarebrowser und Systemwerkbank für Arch Linux
+2 | ArchEasy ist ein nativer Softwarebrowser und eine Systemwerkbank mit Rust und GTK4 für Arch Linux. Durchsuche Pacman, AUR, Flatpak und GitHub gemeinsam und verwalte geprüfte Updates, Backups, Fastfetch-Vorlagen und Setups für Spiele oder Entwicklung.
+3 | ArchEasy — Software einfach gemacht für Arch Linux
+4 | Native Softwarezentrale und Systemwerkbank mit Rust und GTK4/Libadwaita für Arch Linux. Pacman, AUR, Flatpak, GitHub-Versionen, geprüfte Updates, verschlüsselte Backups und 164 Fastfetch-Konfigurationen mit Live-Vorschau.
+5 | Zum Inhalt springen
+7 | Startseite von ArchEasy
+8 | Oberfläche
+9 | Quellen
+10 | Werkbank
+12 | Installieren
+13 | Hauptnavigation
+15 | .tar.gz laden
+16 | Navigationsmenü umschalten
+17 | Weitere Apps
+18 | Mobile Navigation
+19 | Laufzeit
+21 | Interaktive Modulkarte
+22 | Software einfach gemacht für Arch Linux.
+23 | Paketzentrale
+24 | Eine Suche für vier Quellen
+25 | Durchsuche Pacman, AUR, Flatpak und GitHub gemeinsam in einer nativen App mit Rust und GTK4. Reihe Pakete aus mehreren Quellen ein und starte geprüfte Installationen in deinem echten Terminal.
+26 | Pacman offiziell
+27 | Durchsucht synchronisierte Arch-Repositorys und installiert nach Prüfung mit sudo pacman -Syu --needed.
+28 | v0.1.2 laden
+29 | Quellen ansehen
+30 | ArchEasy-Module
+31 | Rust · GTK4 / Libadwaita · Arch Linux x86_64 · Ohne Electron
+32 | Zur Oberfläche
+33 | Voriges Modul
+34 | Nächstes Modul
+35 | Überblick der ArchEasy-Module
+36 | Schnell, ruhig und unverkennbar nativ
+37 | In Rust mit GTK4 und Libadwaita gebaut, mit animierter Quellenübersicht und stets sichtbarer Seitenleiste, ganz ohne Electron-Ballast.
+38 | Softwarezentrale
+39 | Konfigurationen
+40 | Installiert
+41 | Screenshots der ArchEasy-Oberfläche
+42 | ArchEasy-Softwarezentrale mit Seitenleiste und Suche über mehrere Quellen
+43 | Gewählten Screenshot vergrößern
+44 | Softwarezentrale — gemeinsame Suche in Pacman, AUR, Flatpak und GitHub mit stets sichtbarer Seitenleiste
+45 | Zum Vergrößern auf das Bild klicken
+46 | Binärdatei
+47 | Quellcode
+49 | Schnellinstallation über die Befehlszeile
+50 | Kopieren
+51 | Lädt, prüft SHA-256, entpackt und installiert den Starter
+52 | Quellcode .tar.gz
+53 | Vier Arch-Linux-Welten in einem Suchfeld
+54 | Such nach Paketnamen oder einfachen Beschreibungen wie „video editor like Premiere“, ohne KI-Aufrufe. Reihe Pakete aus mehreren Quellen ein und installiere sie in einem einzigen, offenen Terminal.
+55 | Durchsucht synchronisierte Arch-Repositorys und installiert nach Prüfung mit <1>sudo pacman -Syu --needed</1>.
+56 | AUR über paru oder yay
+57 | Fragt die Online-API von AUR ab und baut mit vollständiger PKGBUILD-Prüfung in deinem Terminal.
+58 | Flatpak und Flathub
+59 | Zeigt AppStream-Kataloge und lässt dich Berechtigungen je Benutzer sichtbar schalten.
+60 | GitHub-Builds und Versionen
+61 | Prüfe und baue PKGBUILDs oder installiere per SHA-256 geprüfte AppImages und Linux-Binärdateien.
+62 | Vorschau der Aufgabensuche
+63 | Keine KI-Aufrufe
+64 | Videoeditor wie Premiere
+65 | steam und Spiele
+66 | ghostty-Terminal
+67 | Beispielsuchen
+68 | Interaktive Vorschau der Aufgabensuche
+69 | Eine Seitenleiste für deinen ganzen Arch-Desktop
+70 | Jedes Modul trennt lesende Diagnose, geprüfte Änderungen und geführte Handarbeit, damit nichts hinter deinem Rücken passiert.
+71 | Module der Werkbank
+72 | Updates und Systemzustand
+73 | Spiele und Kreativstudio
+74 | Entwicklerwerkzeuge
+75 | Backup, Wiederherstellung, Umzug
+76 | Hardware, Treiber und Laptop
+77 | Datenträger, Netz und Rettung
+78 | Geprüfter Ablauf
+79 | Diagnose liest nur; Änderungen brauchen immer deine Prüfung
+80 | Anleitung zur Systemverwaltung lesen →
+81 | 164 Fastfetch-Konfigurationen, live auf deinem Rechner
+82 | Eine eigene Fastfetch-Seite direkt über Configs. Stöbere in Dannys 2 Vorlagen und 162 auf Commits festgelegten Community-Layouts aus zehn Quellen, sieh echte ANSI-Ausgabe, tausche Logos und übernimm alles mit einem Klick, samt Rückgängig.
+83 | Alle Empfehlungen
+84 | Dannys Vorlagen
+88 | Offizielle Beispiele
+89 | Fastfetch-Vorlagen nach Quelle filtern
+90 | 164 Konfigurationen · Fester Commit · Git LFS SHA-256
+91 | Empfohlene Fastfetch-Vorlagen
+93 | Anwenden
+94 | Vorige wiederherstellen
+95 | 001.png · Kitty-Bildlogo
+96 | Nachgestellte ANSI-Live-Vorschau von fastfetch
+97 | Vorschauen zeigen die echte fastfetch-Ausgabe deines Rechners, je 4 auf einmal
+98 | Katalog-JSON ↗
+99 | Echte ANSI-Vorschau
+100 | Zeigt die fastfetch-Ausgabe deines Rechners mit 16, 256 und 24-Bit-Farben, 4 Karten auf einmal
+101 | Mit einem Klick übernehmen und zurück
+102 | Sichert <1>~/.config/fastfetch/config.jsonc</1> automatisch, mit Undo-Hinweis und Restore
+103 | Festgelegt und geprüft
+104 | Auf exakte Commits festgelegt; Git-LFS-Logos werden per SHA-256 geprüft und Pfade sauber umgeschrieben
+105 | Kitty-Bildlogos
+106 | Zeigt Logos neben der Ausgabe in Kitty, Ghostty, WezTerm und Konsole
+107 | Zugänglich, nie eine Blackbox
+108 | Jede Aktion mit Rechten bleibt sichtbar, möglichst umkehrbar und von dir bestätigt, mit Themewechsel live auf dieser Seite.
+109 | Transparent
+110 | Echte Terminals der Paketverwaltung
+111 | Installationen öffnen sich in deinem Terminal mit normaler Passwortabfrage, Wahl der Abhängigkeiten und PKGBUILD-Prüfung für AUR.
+112 | Von Haus aus sicher
+113 | Probeläufe, Backups und Papierkorb
+114 | Vorlagen zeigen zuerst die genauen Unterschiede und sichern Bestehendes. AppCleaner verschiebt Reste in den Papierkorb, und Ask AI führt nie selbst Befehle aus.
+115 | Nativ und schnell
+116 | Rust, GTK4 und eigene Paletten
+117 | Kein Electron-Ballast. Themes System, Light, Dark, Stellar und eigene Hex-Paletten, dazu optionaler Klickton.
+118 | Farb- und Tonstudio live
+119 | Wechsle ArchEasys Palette auf der ganzen Seite oder schalte den Klickton um
+120 | Arch-Blau (Store)
+121 | Arch-Blau
+122 | Koralle (Workbench)
+123 | Koralle
+124 | Minze (Fastfetch)
+125 | Minze
+126 | Bernsteingold (Stacks)
+127 | Bernsteingold
+128 | Petrol (Snapshots)
+129 | Petrol
+130 | Paletten der Module
+131 | Klickton aus
+132 | ArchEasy Schritt für Schritt installieren
+133 | Nutze den Einzeiler, lade die <1>.tar.gz</1>-Binärdatei oder den Quellcode, oder folge der Anleitung in fünf Schritten.
+135 | Versionen und SHA-256 ↗
+136 | Voraussetzungen prüfen
+137 | Arch Linux (oder darauf basierend) mit grafischem Desktop
+139 | Ein unterstütztes Terminal: Ghostty, foot, Alacritty, WezTerm, Konsole, Kitty, GNOME Terminal, Xfce Terminal oder xterm
+140 | <1>sudo</1>-Zugriff und funktionierende Pacman-Spiegel
+141 | Aktualisieren und Abhängigkeiten installieren
+142 | <1>git</1> und <2>base-devel</2> brauchst du zum Bauen (Optionen A und C).
+143 | Installationsweg wählen
+144 | Einzeiler
+145 | A · Arch-Paket
+146 | B · .tar.gz von Hand
+147 | C · Selbst bauen
+148 | Aktualisieren, entfernen
+149 | Voraussetzungen und Hilfe
+150 | Installationswege
+151 | Füg diesen einen Befehl in dein Arch-Terminal ein. Er lädt <1>.tar.gz</1> und <2>.sha256</2> von v0.1.2, prüft sie, installiert <3>archeasy</3> nach <4>~/.local/bin</4> und legt das Menüsymbol an.
+152 | Prüf, dass <1>~/.local/bin</1> in deinem <2>PATH</2> steht, und starte ArchEasy aus dem Menü
+153 | .tar.gz laden ↓
+154 | Empfohlen: Installation über Pacman, damit Aktualisieren und Entfernen sauber bleiben, immer mit dem neuesten Code.
+155 | Quellcode laden
+156 | Das Rezept in einen eigenen Ordner kopieren
+157 | Bauen und installieren: Pacman fragt nach und holt fehlende Abhängigkeiten
+158 | Beim Bauen laufen die Tests, die ein paar Werkzeuge mehr brauchen. Zum Überspringen: <1>makepkg -si --nocheck</1>.
+159 | Installiert Programm, Menüeintrag, Symbol und Lizenzen (noch nicht im AUR)
+160 | scripts/PKGBUILD ansehen →
+161 | Der schnellste Weg von Hand, ohne Kompilieren. Enthält die letzte veröffentlichte Version; Neueres gibt es mit A oder C.
+162 | Archiv und Prüfsumme laden
+163 | Download prüfen: Es muss <1>OK</1> erscheinen
+164 | Entpacken, dann Programm und Starter installieren
+165 | Meldet <1>archeasy</1> „command not found“, füg <2>~/.local/bin</2> zum <3>PATH</3> hinzu und melde dich neu an
+166 | Auf Arch für Arch gebaut · GTK4 und Libadwaita nicht enthalten
+167 | GitHub-Versionen →
+168 | Für alle, die den neuesten Code direkt mit Rust und Cargo bauen.
+169 | Rust installieren
+170 | Laden, bauen, Programm und Starter installieren
+171 | Meldet <1>archeasy</1> „command not found“, füg <2>~/.cargo/bin</2> zum <3>PATH</3> hinzu und melde dich neu an
+172 | Starter und Symbol liegen unter <1>~/.local/share</1>
+173 | Entwicklungsanleitung →
+174 | Aktualisieren
+175 | Option A: in <1>~/archeasy-package</1> erneut <2>makepkg -si</2> ausführen, um den neuesten Code zu holen
+176 | Option B: Option B mit dem neueren Archiv wiederholen
+177 | Option C: in <1>ArchEasy</1> ausführen: <2>git pull && cargo install --path . --locked --force</2>
+178 | In der App zeigt About → Check for updates, ob es eine neuere Version gibt
+179 | Entfernen
+180 | Einstellungen liegen in <1>~/.config/archeasy</1>; lösch sie mit, wenn alles weg soll.
+181 | Systemvoraussetzungen
+182 | Arch-Linux-Desktop (x86_64, oder aarch64 aus dem Quellcode)
+183 | <1>pacman</1>, <2>curl</2>, <3>polkit</3> und ein unterstütztes Terminal (Ghostty, foot, Alacritty, WezTerm, Konsole, Kitty, GNOME Terminal, Xfce Terminal, xterm)
+184 | Starte Setup ArchEasy in der App, um Flatpak, Flathub und <1>paru</1> einzurichten
+185 | Anleitungen
+186 | Werkbank ↗
+187 | Systemupdates ↗
+188 | Spiele ↗
+189 | Entwicklung ↗
+190 | GitHub-Versionen ↗
+191 | Konfigurationen ↗
+192 | Backups und Export ↗
+193 | Ask AI ↗
+194 | ArchEasy starten
+195 | Öffne ArchEasy aus dem App-Menü oder führ aus:
+196 | Ersteinrichtung ausführen
+197 | Klick oben auf Setup ArchEasy. Es aktualisiert dein System, installiert Flatpak, Bauwerkzeuge und Python, baut <1>paru</1> für AUR, nachdem du das PKGBUILD geprüft hast, und fügt Flathub hinzu.
+198 | Weitere Open-Source-Werkzeuge von mir
+199 | Kostenlose Open-Source-Apps mit eigener Website; zuerst die Linux-Werkzeuge, die am besten zu ArchEasy passen.
+200 | Begleiter für Linux und GTK 4
+201 | Native Apps mit Rust und GTK 4 und Linux-Konfigurationen, genauso gebaut
+202 | Begleiter
+204 | Nativer Linux-Launcher mit Rust und GTK 4 für Apps, Dateien, Rechnen, Zwischenablage und lokale KI per Kürzel.
+206 | Website ↗
+207 | NixOS und Dotfiles
+208 | Deklarative NixOS-Flakes, Home Manager, Hyprland und GNOME, automatische Backups und k3s-Homelab.
+209 | NixOS · Linux
+211 | Nativer radialer Konverter mit Werkzeugrad in Rust und GTK 4 für Bilder, Audio, Video, Dokumente und Archive.
+214 | Fastfetch-Studio mit einem Klick, PTY-Vorschau, 5 Community-Paketen, eigenen PNG/SVG-Logos und Backups.
+215 | Weitere Apps und Websites
+216 | Widgets, Dateiwerkzeuge und Programme für Windows und Linux
+217 | Dateien
+219 | Dateimanager mit Tabs, mehreren Ansichten, unscharfer Suche, Schnellvorschau, Themes und gesperrten Ordnern.
+221 | Systemwerte
+223 | Ruhiges Widget im Vordergrund: Spiel-FPS, CPU- und GPU-Temperatur, Lüfter und Bluetooth-Akkus.
+224 | Seitenleiste
+226 | Lieblings-Apps und Vorschauen minimierter Fenster in einer Randleiste, inspiriert von Stage Manager.
+227 | Notch
+229 | Desktop-Notch für Uhr, Wetter, Musik, Fokus-Timer, Notizen, Zwischenablage und Mixer pro App.
+230 | Uhr
+232 | Ruhiges, anpassbares Uhren-Widget mit 16 Vorlagen, ohne Telemetrie und ohne Administratorrechte.
+234 | Alle Projekte auf GitHub
+235 | Alle Repositorys, Versionen und Open-Source-Experimente direkt auf GitHub.
+236 | Open Source
+237 | Ansehen ↗
+238 | Von Danny Rudd · MIT-Lizenz · Nicht mit Arch Linux verbunden
+239 | Repository
+240 | Versionen
+241 | Issues
+242 | Lizenz
+243 | Vorschau schließen
+244 | Screenshot-Vorschau
+245 | Klickton an
+246 | GitHub und Aufgabensuche
+247 | Versteht Anfragen wie "video editor like Premiere" ohne KI und prüft Versionen per SHA-256.
+248 | Systemleiste
+249 | Diagnose und Updates
+250 | Eine Seitenleiste für deinen ganzen Arch-Desktop.
+251 | Jedes Modul trennt lesende Hardwarediagnose, geprüfte Paketupdates und geführte Handarbeit, damit nichts hinter deinem Rücken passiert.
+252 | Module
+253 | Prüfung
+254 | Rechte
+255 | Werkbank ansehen
+256 | Geprüfte Updates
+257 | Prüft Sperren und Platz, zeigt frische checkupdates und bietet vor dem Upgrade einen Snapshot an.
+258 | Live-Telemetrie
+259 | Zeigt CPU, Speicher, GPU, Swap, Plattenzustand und fehlgeschlagene systemd-Units, nur lesend.
+260 | Treiber und Kernel
+261 | Erkennt linux, zen, lts und hardened samt DKMS-Headern, ohne blinde Eingriffe.
+262 | AppCleaner und Rettung
+263 | Schiebt übrige App-Ordner in den Papierkorb; Platten- und Bootrettung bleiben geführt und manuell.
+264 | Konfiggalerie
+265 | 164 Layouts mit festem Commit
+266 | Live-Vorschau auf deinem echten Rechner.
+267 | Stöbere in Dannys 2 Vorlagen und 162 auf Commits festgelegten Community-Layouts aus zehn Quellen. Sieh echte ANSI-Ausgabe, tausche Logos und übernimm alles mit einem Klick, samt Rückgängig.
+268 | Konfig
+269 | Bilder
+270 | Fastfetch-Galerie öffnen
+271 | Zeigt die fastfetch-Ausgabe deines Rechners mit 16, 256 und 24-Bit-Farben, 4 Karten auf einmal.
+272 | Rückgängig per Klick
+273 | Sichert ~/.config/fastfetch/config.jsonc automatisch, mit Undo-Hinweis und Restore.
+274 | Fester Commit
+275 | Auf exakte Commits festgelegt; Git-LFS-Logos werden per SHA-256 geprüft und Pfade sauber umgeschrieben.
+276 | Zeigt eigene PNG/SVG-Logos neben der Ausgabe in Kitty, Ghostty, WezTerm und Konsole.
+277 | Fertige Setups
+278 | Kits für Spiele und Entwicklung
+279 | Ausgewählte Pakete mit Live-Protokoll.
+280 | Richte einen Arch-Desktop (x86_64) für Spiele oder Entwicklung ein, mit passenden 64/32-Bit-Vulkan-Bibliotheken, Containern und interaktivem Protokoll.
+281 | Dev-Kits
+283 | Terminals
+284 | Zur Installationsanleitung
+285 | Spiele und Kreatives
+286 | Installiert Steam, Heroic, Lutris, MangoHud, GameMode und Vulkan-Treiber aus multilib, nur mit deiner Zustimmung.
+287 | Entwicklerkits
+288 | Basic, Full Stack, Linux App und AI Developer mit Versionsprüfung.
+289 | Unfertiges wiederholen
+290 | Brich mittendrin sicher ab oder wiederhole nach einer Unterbrechung nur das Unfertige.
+291 | Vorschläge von Ask AI
+292 | Optionale Vorschläge von ChatGPT, Gemini oder Claude bleiben lesend und laufen nie von selbst.
+293 | Backup und Rückkehr
+294 | Restic, Unterschiede, Papierkorb
+295 | Zugänglich, nie eine Blackbox.
+296 | Verbinde Snapshots von Timeshift oder Snapper mit verschlüsselten Restic-Backups, Unterschieden aus Config Timeline und setup-my-pc.sh.
+297 | Technik
+298 | Sicherheitsmodell lesen
+299 | Snapshots und Restic
+300 | Prüfe Timeshift oder Snapper und leg verschlüsselte Restic-Backups auf lokal eingebundenem Speicher an.
+301 | Config Timeline
+302 | Sieh genaue Unterschiede, prüfe Fish-Syntax vor dem Speichern und kehr zu datierten Versionen zurück.
+303 | Portable Exporte
+304 | Exportiere alles als ZIP oder zu Google Drive oder erzeuge das Skript setup-my-pc.sh.
+305 | Sicher aufräumen
+306 | AppCleaner und die Suche nach Waisen verschieben Gewähltes in den Papierkorb statt rm -rf.
+307 | Kopiert
+308 | Markieren und kopieren
+309 | Klont den Quellcode, baut mit Cargo und registriert den Starter
+310 | Baut und installiert ein natives Arch-Paket, verwaltet von Pacman
+311 | Nichtlinearer Videoeditor (KDE)
+312 | Plattformübergreifender Videoeditor
+313 | Profischnitt und Farbkorrektur
+314 | Valve-Shop und Proton-Laufzeit
+315 | Launcher für Epic, GOG und Amazon
+316 | Leistungsanzeige für Vulkan und OpenGL
+317 | GPU-beschleunigtes natives Terminal
+318 | Schlanker, schneller Shell-Prompt
+319 | PKGBUILD und geprüfte Version
+320 | ArchEasy-Seite Configs mit Vorlagen, Probelauf und Backups
+321 | Konfigurationen — Änderungen vorher ansehen, als ZIP oder in Google Drive sichern und Unterschiede in Config Timeline durchgehen
+322 | ArchEasy-Tab Installed mit Aufteilung nach Pacman, AUR und Flatpak
+323 | Installierte Software — Aufteilung nach Pacman, AUR und Flatpak mit sofortigem Filtern und Entfernen
+324 | Sieh den Systemzustand live und aktualisiere Arch mit Vorabprüfung, optionalem Snapshot und bleibenden Protokollen.
+325 | Vorabprüfung von Sperren, Platz und Repositorys
+326 | Frische checkupdates vor dem Start von sudo pacman -Syu
+327 | Optionaler Snapshot mit Timeshift oder Snapper vor dem Upgrade
+328 | Danach paru oder yay (-Sua) für AUR-Pakete
+329 | Eigener Ablauf für Flatpak und private Protokolle
+330 | CPU, Speicher, GPU, Swap, Platte und fehlgeschlagene Units live
+331 | Anleitung zur Systemverwaltung lesen
+332 | Geprüfte Installation
+333 | Richte einen Arch-Desktop (x86_64) für Spiele oder Kreatives ein, mit 64/32-Bit-Vulkan, Live-Protokoll und grafischer polkit-Freigabe.
+334 | Steam, Heroic, Lutris, MangoHud, GameMode und Vulkan-Werkzeuge
+335 | Zustimmung und Backup vor Änderungen an multilib
+336 | Bevorzugt offizielle Arch-Pakete, sonst freigegebene von Flathub
+337 | Creator Studio für Video, Audio, 3D und Streaming
+338 | Schritte abbrechen, Unfertiges wiederholen, Bericht am Ende
+339 | Keine fremden Repositorys oder versteckten AUR-Helfer
+340 | Anleitung für Spiele lesen
+341 | Richte Sprachen, Editoren, Container, Datenbanken, GUI-Toolkits und KI-Werkzeuge ein, mit anpassbaren Paketen und Umgebungsprüfung.
+342 | Pakete: Basic, Full Stack, Linux App und AI Developer
+343 | Bericht über Versionen und fehlende Abhängigkeiten
+344 | Genaue Schritte und Quellen vor der Installation prüfen
+345 | Aufklappbares Live-Protokoll mit Antwortfeld
+346 | Nach Unterbrechung nur Unfertiges wiederholen
+347 | Ändert nie still Shell-Profile, Gruppen oder Dienste
+348 | Anleitung für Entwicklerwerkzeuge lesen
+349 | Geprüft und geführt
+350 | Kombiniere manuelle Snapshots, verschlüsselte Restic-Backups, ZIP/Drive-Archive und setup-my-pc.sh.
+351 | Prüfung von Dateisystem und Snapshots (Timeshift / Snapper)
+352 | Verschlüsselte Restic-Backups auf lokal eingebundenem Speicher
+353 | Export my system: erzeugt das portable Skript setup-my-pc.sh
+354 | Config Timeline mit datierten Versionen und Vergleich nebeneinander
+355 | Automatische Fish-Prüfung und Zurückrollen
+356 | Root-Wiederherstellung und Snapshot-Zeitplan bleiben geführt
+357 | Anleitung zu Backups lesen
+358 | Nur lesend + geprüft
+359 | Prüfe Kernel, GPU, NVIDIA-DKMS-Header, Energieprofile und Helligkeit ohne blinde Automatik.
+360 | Erkennt linux, linux-zen, linux-lts und linux-hardened
+361 | Prüft GPU-Daten und trennt DKMS- von Kerneltreibern
+362 | Prüft passende Kernel-Header für DKMS
+363 | Laptop: Energieprofile und Helligkeit prüfen
+364 | Desktop: GNOME-Farbe mit Rückkehr
+365 | Links zum Arch Wiki; keine stillen Eingriffe beim Booten
+366 | Funktionsübersicht der Werkbank lesen
+367 | Datenträger, Netz und Systemrettung
+368 | Nur lesend + geführt
+369 | Untersuche Speicher, Netz und Firewall, verwaiste Pakete und den Pacman-Cache; riskante Reparaturen bleiben geführt und manuell.
+370 | Datenträger und SMART-Prüfung (mit smartmontools)
+371 | Lesende Diagnose für Netz und Sicherheit: Firewall und SSH
+372 | Findet Waisen (pacman -Qdt) und prüft vor dem Entfernen erneut
+373 | Leert den Pacman-Cache mit paccache --remove --keep 3
+374 | AppCleaner findet Caches und schiebt Gewähltes in den Papierkorb
+375 | Boot, Platte und Ruhezustand bleiben geführt, nie riskant
+376 | Anleitung zu Werkbank und Rettung lesen
+377 | Eingebaut
+378 | Arch-ASCII-Kunst mit Kernel, Hyprland, Fish, Speicher und Platte.
+379 | 8 Themes
+380 | Gerahmte Mocha-Palette aus iamanuclearwarhead/fastfetch-configs (dazu Tokyo Night, Gruvbox und Nordic).
+382 | Eine von 14 Vorlagen mit Bildlogo (01–14). Lädt das PNG über Git LFS, prüft es per SHA-256 und schreibt Pfade sauber um.
+383 | 8 Layouts
+384 | Schlichtes Layout aus LierB/fastfetch neben kleinem Arch-Logo, ASCII-Kunst und ASCII-Katze.
+385 | 31 offizielle
+386 | Alle 31 offiziellen fastfetch-Beispiele, festgelegt auf einen Commit aus fastfetch-cli/fastfetch.
+387 | {name} übernommen → ~/.config/fastfetch/config.jsonc (vorige gesichert · Undo bereit)
+388 | Die fastfetch-Konfiguration vor deiner letzten Änderung ist zurück
